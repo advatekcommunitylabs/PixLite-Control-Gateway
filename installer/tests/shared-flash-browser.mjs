@@ -131,6 +131,14 @@ try {
     assert(await unsupported.locator('#flash [data-confirm]').isDisabled())
     assert.equal(await unsupported.locator('esp-web-install-button').count(), 0)
     await unsupported.close()
+
+    // A failed integrity check happens before the USB picker. Never suggest
+    // recovery when the user only needs to retry a download.
+    await page.route('**/firmware-factory.bin', route => route.fulfill({ body: 'invalid firmware' }))
+    await page.locator('#flash [data-confirm]').check()
+    await page.getByText(/Nothing was written/).waitFor()
+    assert.equal(await page.locator('esp-web-install-button').count(), 0)
+    await page.unroute('**/firmware-factory.bin')
   }
 
   // For a staged SONOFF release use the actual catalogue and download.
