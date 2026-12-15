@@ -30,7 +30,7 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
  }
  let boards=[],epoch=0,urls=[],installEvents;
  const clear=()=>{installEvents?.abort();connect.replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls=[];};
- const error=()=>{status.textContent=isDongle?'The browser installer is unavailable. Use the SONOFF recovery guide.':
+ const error=()=>{status.textContent=isDongle?'The installer could not load or verify its files. Nothing was written. Check your connection and reload this page. If it happens again, stop and try later.':
   'The browser installer is unavailable. Use the Arduino guide.';};
  const available=()=>window.isSecureContext&&('serial'in navigator||'usb'in navigator);
  const prepare=async()=>{
