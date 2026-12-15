@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel installation | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-install.md" download>Download Markdown</a>
+    </div><h1 id="initial-installation">Initial installation</h1>
+<p><strong>Portworld YC-SM43P, hardware profile 395HSD, ESP32-S3, 4-inch 480 × 480.</strong>
+Check the model and variant on the hardware before choosing a package.</p>
+<table>
+<thead>
+<tr>
+<th>Your panel</th>
+<th>Installation path</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fresh from Portworld</td>
+<td><a href="#fresh-from-portworld">Check first-install availability</a> before connecting USB.</td>
+</tr>
+<tr>
+<td>Running a supported Advatek release</td>
+<td><a href="#browser-usb-update">Check for a browser USB update</a> or review <a href="touch-panel-updates.html">Ethernet updates</a>.</td>
+</tr>
+<tr>
+<td>Unable to start a confirmed release</td>
+<td>Ask the release maintainer for exact-board recovery. Keep the original backup and the last reported status.</td>
+</tr>
+</tbody></table>
+<h2 id="fresh-from-portworld">Fresh from Portworld</h2>
+<p>Choose <strong>Factory Portworld firmware</strong> in the Gateway installer. If first installation is pending, leave the original firmware installed. The signed updater requires a panel already running Advatek firmware.</p>
+<p>First installation needs a backup of this panel and a unique device identity. Never use another panel&#39;s backup or identity.</p>
+<p>The panel reserves two 5 MiB slots for firmware. The first installation puts the same signed version in both. Future updates reuse one slot and keep the working version in the other in case the update fails to start. Export cues and settings separately from <strong>Backup</strong>.</p>
+<p>If verification fails, keep the last status and stop. If the panel reports missing recovery firmware, ask the release maintainer to check both boot slots before saving cues.</p>
+<h2 id="browser-usb-update">Browser USB update</h2>
+<p>Use desktop Chrome or Edge with an approved package. The package must match the
+bootloader, layout, application signing key and confirmed Advatek release
+already on the panel. If the Gateway installer does not offer a matching release, keep the installed firmware.</p>
+<ol>
+<li>Export the configuration in <strong>Backup</strong>. Keep the panel model and running release.</li>
+<li>Unplug Ethernet and connect the panel directly to the computer with a USB data cable.</li>
+<li>In the Gateway installer choose <strong>Advatek firmware installed</strong>, then <strong>Check panel over USB</strong>. Select the native USB serial port.</li>
+<li>Choose <strong>Install signed update</strong> after the installer identifies the current release.
+Keep power and USB connected while it writes and reads back the inactive app.</li>
+<li>Reconnect power. Check the running release, touchscreen and saved configuration.
+Continue with <a href="touch-panel-setup.html">Connect and configure</a>.</li>
+</ol>
+<h2 id="after-an-update">After an update</h2>
+<p>If installation is interrupted, check the running release before trying
+again. This updater retains the current confirmed app, identity and
+configuration. Installing replaces the previous fallback app.</p>
+<p>Keep the original firmware backup for this panel and its configuration export until you have
+confirmed the running release, saved cues and network settings after restart.</p>
+<p>Touch Panel uses ESP-IDF. Contact Trigger’s Arduino firmware and USB bundles
+are for different hardware.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

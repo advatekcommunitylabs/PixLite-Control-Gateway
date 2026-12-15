@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Configure Dongle-M | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="installer.css">
+  <script type="module" src="theme.mjs"></script>
+  <script type="module" src="setup.mjs"></script>
+</head>
+<body class="setup-page">
+  <header class="app-header">
+    <div class="wordmark">
+      <img class="brand-light" src="advatek-logo-standard.webp" width="160" height="33" alt="Advatek">
+      <img class="brand-dark" src="advatek-logo-white.webp" width="160" height="33" alt="Advatek">
+    </div>
+    <div class="project-name">Dongle-M<span>Community Labs · USB configuration</span></div>
+    <div class="setup-bar-actions">
+      <p id="usb-state" class="usb-state" role="status" data-connected="false">USB disconnected</p>
+      <button id="setup-theme" type="button" hidden aria-label="Switch theme"><span class="brand-light"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="moon"><path d="M12.09,20.66A8.68,8.68,0,0,1,11,20.59,8.8,8.8,0,0,1,3.41,13a8.71,8.71,0,0,1,6.83-9.67,1.23,1.23,0,0,1,1.27.48,1.27,1.27,0,0,1,.05,1.4,5.3,5.3,0,0,0-.66,3.47,5.24,5.24,0,0,0,4.38,4.38h0a5.19,5.19,0,0,0,3.47-.67,1.27,1.27,0,0,1,1.4.07,1.21,1.21,0,0,1,.48,1.26A8.7,8.7,0,0,1,12.09,20.66ZM10,5a7.25,7.25,0,1,0,9,9,6.74,6.74,0,0,1-9.61-5A6.75,6.75,0,0,1,10,5Z"/></g></svg></span><span class="brand-dark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="sun"><path d="M12,17.75A5.75,5.75,0,1,1,17.75,12,5.76,5.76,0,0,1,12,17.75Zm0-10A4.25,4.25,0,1,0,16.25,12,4.26,4.26,0,0,0,12,7.75Z"/><path d="M12,5a.76.76,0,0,1-.75-.75V2.75a.75.75,0,0,1,1.5,0v1.5A.76.76,0,0,1,12,5Z"/><path d="M12,22a.76.76,0,0,1-.75-.75v-1.5a.75.75,0,0,1,1.5,0v1.5A.76.76,0,0,1,12,22Z"/><path d="M21.25,12.75h-1.5a.75.75,0,0,1,0-1.5h1.5a.75.75,0,0,1,0,1.5Z"/><path d="M4.25,12.75H2.75a.75.75,0,0,1,0-1.5h1.5a.75.75,0,0,1,0,1.5Z"/><path d="M6.5,7.25A.74.74,0,0,1,6,7L4.91,6A.75.75,0,1,1,6,4.91L7,6A.75.75,0,0,1,7,7,.74.74,0,0,1,6.5,7.25Z"/><path d="M18.56,19.31a.74.74,0,0,1-.53-.22L17,18A.75.75,0,0,1,18,17L19.09,18a.75.75,0,0,1,0,1.06A.74.74,0,0,1,18.56,19.31Z"/><path d="M17.5,7.25A.74.74,0,0,1,17,7,.75.75,0,0,1,17,6L18,4.91A.75.75,0,1,1,19.09,6L18,7A.74.74,0,0,1,17.5,7.25Z"/><path d="M5.44,19.31a.74.74,0,0,1-.53-.22.75.75,0,0,1,0-1.06L6,17A.75.75,0,0,1,7,18L6,19.09A.74.74,0,0,1,5.44,19.31Z"/></g></svg></span></button>
+    </div>
+  </header>
+  <main id="setup-top">
+    <header class="setup-intro">
+      <nav aria-label="Installer"><a href="./#sonoff-dongle-m-mg24">&larr; Dongle-M hardware and firmware</a></nav>
+      <h1>Configure Dongle-M</h1>
+      <p id="connection-instructions">Connect Ethernet to the PixLite® Mk3 network and USB to this computer.</p>
+    </header>
+
+    <nav id="setup-sections" class="setup-nav" hidden aria-label="Setup sections">
+      <small>Device workspace</small>
+      <a href="#saved-setup" data-icon="th-large"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="th-large"><path d="M9,11.25H6A2.25,2.25,0,0,1,3.75,9V6A2.25,2.25,0,0,1,6,3.75H9A2.25,2.25,0,0,1,11.25,6V9A2.25,2.25,0,0,1,9,11.25Zm-3-6A.76.76,0,0,0,5.25,6V9A.76.76,0,0,0,6,9.75H9A.76.76,0,0,0,9.75,9V6A.76.76,0,0,0,9,5.25Z"/><path d="M9,20.25H6A2.25,2.25,0,0,1,3.75,18V15A2.25,2.25,0,0,1,6,12.75H9A2.25,2.25,0,0,1,11.25,15v3A2.25,2.25,0,0,1,9,20.25Zm-3-6a.76.76,0,0,0-.75.75v3a.76.76,0,0,0,.75.75H9A.76.76,0,0,0,9.75,18V15A.76.76,0,0,0,9,14.25Z"/><path d="M18,11.25H15A2.25,2.25,0,0,1,12.75,9V6A2.25,2.25,0,0,1,15,3.75h3A2.25,2.25,0,0,1,20.25,6V9A2.25,2.25,0,0,1,18,11.25Zm-3-6a.76.76,0,0,0-.75.75V9a.76.76,0,0,0,.75.75h3A.76.76,0,0,0,18.75,9V6A.76.76,0,0,0,18,5.25Z"/><path d="M18,20.25H15A2.25,2.25,0,0,1,12.75,18V15A2.25,2.25,0,0,1,15,12.75h3A2.25,2.25,0,0,1,20.25,15v3A2.25,2.25,0,0,1,18,20.25Zm-3-6a.76.76,0,0,0-.75.75v3a.76.76,0,0,0,.75.75h3a.76.76,0,0,0,.75-.75V15a.76.76,0,0,0-.75-.75Z"/></g></svg>Overview</a>
+      <a href="#setup-connection" data-icon="cog"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="cog"><path d="M12,14.93A2.93,2.93,0,1,1,14.93,12,2.93,2.93,0,0,1,12,14.93Zm0-4.36A1.43,1.43,0,1,0,13.43,12,1.43,1.43,0,0,0,12,10.57Z"/><path d="M12.06,20.75a2.22,2.22,0,0,1-2.21-2.24.48.48,0,0,0-.29-.42.51.51,0,0,0-.56.09,2.24,2.24,0,0,1-1.56.65,2.26,2.26,0,0,1-1.58-.63,2.22,2.22,0,0,1,0-3.14A.5.5,0,0,0,6,14.54a.56.56,0,0,0-.48-.28,2.27,2.27,0,0,1-2.26-2.2A2.22,2.22,0,0,1,5.49,9.85a.48.48,0,0,0,.42-.29A.51.51,0,0,0,5.82,9a2.24,2.24,0,0,1-.65-1.56A2.2,2.2,0,0,1,5.8,5.86a2.22,2.22,0,0,1,3.14,0A.58.58,0,0,0,9.49,6a.6.6,0,0,0,.31-.48A2.27,2.27,0,0,1,12,3.25a2.22,2.22,0,0,1,2.2,2.24.52.52,0,0,0,.28.44A.5.5,0,0,0,15,5.82a2.24,2.24,0,0,1,1.56-.65,2.13,2.13,0,0,1,1.58.63,2.22,2.22,0,0,1,0,3.14.58.58,0,0,0-.11.55.6.6,0,0,0,.48.31A2.27,2.27,0,0,1,20.75,12a2.22,2.22,0,0,1-2.24,2.2.52.52,0,0,0-.44.28h0a.5.5,0,0,0,.11.52,2.24,2.24,0,0,1,.65,1.56,2.2,2.2,0,0,1-.63,1.58,2.22,2.22,0,0,1-3.14,0,.5.5,0,0,0-.52-.11.56.56,0,0,0-.28.48A2.27,2.27,0,0,1,12.06,20.75ZM9.35,16.54a1.83,1.83,0,0,1,.77.16,2,2,0,0,1,1.23,1.8.74.74,0,0,0,.71.75.76.76,0,0,0,.7-.77,2.06,2.06,0,0,1,1.18-1.85,2,2,0,0,1,2.18.43.7.7,0,1,0,1-1,2,2,0,0,1-.42-2.18,2,2,0,0,1,1.82-1.18.73.73,0,0,0,.74-.7.75.75,0,0,0-.77-.7,2.1,2.1,0,0,1-1.85-1.22,2.05,2.05,0,0,1,.43-2.2.7.7,0,1,0-1-1,2,2,0,0,1-3.36-1.4.73.73,0,0,0-.7-.74.75.75,0,0,0-.7.77,2.1,2.1,0,0,1-1.22,1.85,2.05,2.05,0,0,1-2.2-.43.7.7,0,1,0-1,1,2,2,0,0,1,.41,2.18,2,2,0,0,1-1.8,1.23.74.74,0,0,0-.75.71.76.76,0,0,0,.77.7,2.06,2.06,0,0,1,1.85,1.18,2,2,0,0,1-.43,2.18.7.7,0,1,0,1,1A2.06,2.06,0,0,1,9.35,16.54Zm8-2.36h0Z"/></g></svg>Connection</a>
+      <a href="#setup-controller" data-icon="server"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="server"><path d="M20.5,8.5v-3a1,1,0,0,0-1-1H4.5a1,1,0,0,0-1,1v3a1,1,0,0,0,1,1,1,1,0,0,0-1,1v3a1,1,0,0,0,1,1,1,1,0,0,0-1,1v3a1,1,0,0,0,1,1h15a1,1,0,0,0,1-1v-3a1,1,0,0,0-1-1,1,1,0,0,0,1-1v-3a1,1,0,0,0-1-1A1,1,0,0,0,20.5,8.5Zm-1,10H4.5v-3h15Zm0-5H4.5v-3h15Zm0-5H4.5v-3h15Z"/><circle cx="6.25" cy="7" r="0.75"/><circle cx="8.75" cy="7" r="0.75"/><circle cx="6.25" cy="12" r="0.75"/><circle cx="8.75" cy="12" r="0.75"/><circle cx="6.25" cy="17" r="0.75"/><circle cx="8.75" cy="17" r="0.75"/></g></svg>PixLites</a>
+      <a href="#setup-inputs" data-icon="sliders-h"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="sliders-h"><path d="M19,8.25H12a.75.75,0,0,1,0-1.5h7a.75.75,0,0,1,0,1.5Z"/><path d="M10,8.25H5a.75.75,0,0,1,0-1.5h5a.75.75,0,0,1,0,1.5Z"/><path d="M10,9.75A.76.76,0,0,1,9.25,9V6a.75.75,0,0,1,1.5,0V9A.76.76,0,0,1,10,9.75Z"/><path d="M19,17.25H12a.75.75,0,0,1,0-1.5h7a.75.75,0,0,1,0,1.5Z"/><path d="M10,17.25H5a.75.75,0,0,1,0-1.5h5a.75.75,0,0,1,0,1.5Z"/><path d="M10,18.75A.76.76,0,0,1,9.25,18V15a.75.75,0,0,1,1.5,0v3A.76.76,0,0,1,10,18.75Z"/><path d="M19,12.75H16a.75.75,0,0,1,0-1.5h3a.75.75,0,0,1,0,1.5Z"/><path d="M14,12.75H5a.75.75,0,0,1,0-1.5h9a.75.75,0,0,1,0,1.5Z"/><path d="M14,14.25a.76.76,0,0,1-.75-.75v-3a.75.75,0,0,1,1.5,0v3A.76.76,0,0,1,14,14.25Z"/></g></svg>Inputs</a>
+      <a href="#setup-cues" data-icon="list" id="setup-actions-link"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="list"><path d="M19,12.75H8a.75.75,0,0,1,0-1.5H19a.75.75,0,0,1,0,1.5Z"/><path d="M19,8.25H8a.75.75,0,0,1,0-1.5H19a.75.75,0,0,1,0,1.5Z"/><path d="M19,17.25H8a.75.75,0,0,1,0-1.5H19a.75.75,0,0,1,0,1.5Z"/><path d="M5,8.5a1,1,0,0,1-.38-.07,1.46,1.46,0,0,1-.33-.22A1,1,0,0,1,4,7.5a1.05,1.05,0,0,1,.29-.71.93.93,0,0,1,.33-.21,1,1,0,0,1,.76,0,1,1,0,0,1,.33.21A1.05,1.05,0,0,1,6,7.5a1,1,0,0,1-.29.71,1.46,1.46,0,0,1-.33.22A1,1,0,0,1,5,8.5Z"/><path d="M5,13a1,1,0,0,1-.38-.08,1.15,1.15,0,0,1-.33-.21A1,1,0,0,1,4,12a1.05,1.05,0,0,1,.29-.71,1.15,1.15,0,0,1,.33-.21A1,1,0,0,1,5.2,11l.18.06.18.09a1.58,1.58,0,0,1,.15.12A1.05,1.05,0,0,1,6,12a1,1,0,0,1-1,1Z"/><path d="M5,17.5a1,1,0,0,1-.38-.07,1.46,1.46,0,0,1-.33-.22,1.15,1.15,0,0,1-.21-.33.94.94,0,0,1,0-.76,1.15,1.15,0,0,1,.21-.33,1,1,0,0,1,1.09-.21,1,1,0,0,1,.33.21,1.15,1.15,0,0,1,.21.33.94.94,0,0,1,0,.76,1.15,1.15,0,0,1-.21.33A1,1,0,0,1,5,17.5Z"/></g></svg>Cues</a>
+      <a href="#setup-backup" data-icon="replay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="replay"><path d="M12,20.75A7.26,7.26,0,0,1,4.75,13.5a.75.75,0,0,1,1.5,0A5.75,5.75,0,1,0,12,7.75H9.5a.75.75,0,0,1,0-1.5H12a7.25,7.25,0,0,1,0,14.5Z"/><path d="M12,10.75a.74.74,0,0,1-.53-.22l-3-3a.75.75,0,0,1,0-1.06l3-3a.75.75,0,1,1,1.06,1.06L10.06,7l2.47,2.47a.75.75,0,0,1,0,1.06A.74.74,0,0,1,12,10.75Z"/></g></svg>Backup</a>
+    </nav>
+    <div class="setup-layout">
+      <section id="saved-setup" hidden class="surface" aria-labelledby="saved-setup-title">
+        <h2 id="saved-setup-title">Overview</h2>
+        <p id="gateway-result" class="hint"></p>
+        <ol id="setup-progress" data-progress aria-label="Setup checklist"></ol>
+        <h3>Saved setup</h3>
+        <div id="saved-devices" class="device-list"></div>
+      </section>
+      <aside class="setup-side" aria-labelledby="connection-title">
+        <section id="setup-connection" class="surface">
+          <h2 id="connection-title">USB connection</h2>
+          <p id="connection" class="status" role="status" aria-atomic="true"></p>
+          <div class="links connection-actions">
+            <button class="primary" type="button" id="connect" disabled>Connect USB</button>
+            <button type="button" id="read-status" hidden disabled>Read gateway status</button>
+            <button type="button" id="disconnect" hidden disabled>Disconnect USB</button>
+          </div>
+          <p id="usb-help">Use desktop Chrome or Edge. Select <strong>SONOFF Dongle Max MG24</strong> or <strong>Silicon Labs CP210x</strong>.</p>
+          <details id="usb-port-help" class="pair-help">
+            <summary>USB port missing?</summary>
+            <div class="board"><p>Use a USB data cable. Choose Disconnect USB in other setup tabs and close serial monitors. If Windows has no CP210x COM port, install the <a href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener noreferrer">Silicon Labs driver</a>.</p></div>
+          </details>
+          <noscript><p>Enable JavaScript in desktop Chrome or Edge to set up the Dongle-M over USB.</p></noscript>
+        </section>
+        <section id="gateway-identity" class="surface" aria-labelledby="identity-title" hidden>
+          <h2 id="identity-title">Gateway name</h2>
+          <label for="gateway-name">Shown in Advatek Assistant</label>
+          <input id="gateway-name" maxlength="31" autocomplete="off" spellcheck="false" aria-describedby="name-result">
+          <button id="save-name" type="button" disabled>Save name</button>
+          <p id="name-result" class="status" role="status"></p>
+        </section>
+        <section id="extra-controllers" class="surface" hidden>
+          <h2>Additional PixLites</h2>
+          <p class="hint">Save your main PixLite first. Add up to <span id="peer-limit">3</span> more for Ethernet cues. USB backups exclude these controllers.</p>
+          <div id="peer-list"></div>
+          <label>Detected PixLite<select id="peer-select"></select></label>
+          <label>Name<input id="peer-name" maxlength="24" autocomplete="off"></label>
+          <label>IPv4 address<input id="peer-ip" inputmode="decimal" autocomplete="off"></label>
+          <label>MAC address<input id="peer-mac" autocomplete="off"></label>
+          <label>Operator password<input type="password" id="peer-password" autocomplete="new-password"></label>
+          <button type="button" id="peer-save">Save PixLite</button>
+          <p id="peer-status" role="status"></p>
+        </section>
+        <section id="web-access" class="surface" aria-labelledby="web-title" hidden>
+          <h2 id="web-title">Ethernet workspace</h2>
+          <p id="web-state"></p>
+          <p class="hint">Trusted networks only. HTTP does not encrypt your settings or protect commands from changes in transit. Use a unique password.</p>
+          <label for="web-password">New password (15 to 96 printable ASCII characters)</label>
+          <input id="web-password" type="password" minlength="15" maxlength="96" autocomplete="new-password">
+          <label for="web-repeat">Repeat password</label>
+          <input id="web-repeat" type="password" maxlength="96" autocomplete="new-password">
+          <button id="web-save" type="button" disabled>Enable Ethernet access</button>
+          <button id="web-off" type="button" disabled>Disable access</button>
+          <p id="web-result" role="status"></p>
+        </section>
+        <section id="setup-time" class="surface" aria-labelledby="time-title" hidden>
+          <h2 id="time-title">Site time</h2>
+          <label for="ntp">Local NTP server
+            <input id="ntp" placeholder="time.site.example" autocapitalize="none" spellcheck="false" aria-describedby="time-help">
+          </label>
+          <p id="time-help" class="hint">Use a site hostname or IPv4 address. Required for PixLite HTTPS after restart.</p>
+          <button type="button" id="save-time" disabled>Save time server</button>
+          <p id="time-result" class="status" role="status"></p>
+        </section>
+        <section id="assistant-settings" class="surface" aria-labelledby="assistant-title" hidden>
+          <h2 id="assistant-title">Advatek Assistant 3</h2>
+          <label class="check" for="assistant-ip">
+            <input id="assistant-ip" type="checkbox" aria-describedby="assistant-help" disabled>
+            Allow IP changes from network tools
+          </label>
+          <p id="assistant-help" class="hint">For Assistant and other ADAR tools on trusted Ethernet. Ends after one change, five minutes or a restart.</p>
+          <p id="assistant-result" class="status" role="status"></p>
+          <details id="assistant-tags" class="pair-help" hidden>
+            <summary>Device tags</summary>
+            <label class="check" for="assistant-share-tags">
+              <input id="assistant-share-tags" type="checkbox" aria-describedby="tag-help" disabled>
+              Show tags in Advatek Assistant
+            </label>
+            <p id="tag-help" class="hint">Group tags by type in compatible Assistant versions.</p>
+            <label for="assistant-tag-select">Tag to edit
+              <select id="assistant-tag-select" disabled><option value="new">New tag</option></select>
+            </label>
+            <label for="assistant-tag-type">Type (optional)
+              <input id="assistant-tag-type" maxlength="15" spellcheck="false" autocomplete="off" disabled>
+            </label>
+            <label for="assistant-tag-name">Tag name
+              <input id="assistant-tag-name" maxlength="31" spellcheck="false" autocomplete="off" disabled>
+            </label>
+            <div class="links">
+              <button type="button" id="assistant-tag-save" disabled>Save tag</button>
+              <button type="button" id="assistant-tag-remove" disabled>Remove tag</button>
+            </div>
+            <p id="assistant-tags-result" class="status" role="status"></p>
+          </details>
+        </section>
+      </aside>
+
+      <section id="setup-start" class="surface">
+        <h2>Set up your first cue</h2>
+        <ol class="steps">
+          <li><strong>Connect your Dongle-M</strong>Check the saved setup and site time.</li>
+          <li><strong>Choose a PixLite® Mk3</strong>Load its scenes and playlists.</li>
+          <li><strong>Assign a cue</strong>Learn a Zigbee button or choose an OSC input, then save.</li>
+        </ol>
+      </section>
+      <form id="profile" class="setup-form" hidden>
+        <section id="setup-controller" class="surface" aria-labelledby="target-title">
+          <h2 id="target-title">PixLite® Mk3 controller</h2>
+          <div id="controller-picker" hidden>
+            <label for="controller-list">Detected PixLite® Mk3
+              <select id="controller-list" disabled><option value="">Choose a PixLite</option></select>
+            </label>
+            <button type="button" id="scan-controllers" disabled>Find PixLites</button>
+            <p id="controller-result" class="status" role="status"></p>
+          </div>
+          <details id="manual-controller" class="pair-help" open>
+            <summary>Enter controller address manually</summary>
+            <div class="fields">
+              <label for="target">IPv4 address
+                <input id="target" inputmode="decimal" placeholder="192.0.2.42" spellcheck="false" autocomplete="off">
+              </label>
+              <label for="mac">MAC address
+                <input id="mac" autocapitalize="characters" placeholder="00:11:22:33:44:55" spellcheck="false" autocomplete="off">
+              </label>
+            </div>
+            <p class="hint">Find both in Advatek Assistant.</p>
+          </details>
+          <label for="password">Operator password
+            <input id="password" type="password" autocomplete="new-password" aria-describedby="operator-help" required>
+          </label>
+          <p class="hint" id="operator-help">Enable Operator authentication on the PixLite first.</p>
+          <p id="saved-operator" class="hint" hidden>Leave blank to keep the saved credential.</p>
+          <button type="button" id="load-media" hidden disabled>Load scenes and playlists</button>
+          <p id="media-result" class="status" role="status"></p>
+          <fieldset id="controller-output" class="controller-output" hidden>
+            <legend>SHOWTime output</legend>
+            <button type="button" id="read-output" disabled>Read output</button>
+            <p id="output-result" class="status" role="status"></p>
+            <dl id="output-levels" hidden>
+              <dt>Live intensity</dt><dd id="output-live"></dd>
+              <dt>Programmed intensity</dt><dd id="output-programmed"></dd>
+              <dt>Intensity priority</dt><dd id="output-priority"></dd>
+            </dl>
+          </fieldset>
+        </section>
+
+        <div id="setup-inputs" class="setup-inputs">
+          <section class="surface" aria-labelledby="zigbee-title">
+            <h2 id="zigbee-title">Zigbee devices</h2>
+            <label for="zigbee-mode">Zigbee mode
+              <select id="zigbee-mode" disabled>
+                <option value="" disabled>Choose a mode</option>
+                <option value="direct">Pair Zigbee devices directly</option>
+                <option value="hub">Expose lights to a smart-home hub</option>
+              </select>
+            </label>
+            <button id="switch-zigbee-mode" type="button" disabled>Switch mode</button>
+            <p id="zigbee-mode-result" class="status" role="status"></p>
+            <div id="zigbee-direct-setup">
+            <div id="paired-devices" class="device-list"></div>
+            <details class="pair-help">
+              <summary>IKEA TRÅDFRI E1743 pairing</summary>
+              <div class="board">
+                <p>Select <strong>Pair a device</strong>. Press the button by the battery four times in five seconds to reset pairing. When the red light stops pulsing, select <strong>Finish pairing</strong>. <a href="https://www.ikea.com/us/en/manuals/tradfri-wireless-dimmer__AA-2173011-1_pub.pdf" target="_blank" rel="noopener noreferrer">IKEA manual</a></p>
+              </div>
+            </details>
+            <details class="pair-help">
+              <summary>SONOFF SNZB-01P pairing</summary>
+              <div class="board"><p>Select <strong>Pair a device</strong>. Hold the pairing button for five seconds until the red light flashes slowly. When it goes out, select <strong>Finish pairing</strong>. <a href="https://support.sonoff.tech/snzb-01p-usermanual/" target="_blank" rel="noopener noreferrer">SONOFF manual</a></p></div>
+            </details>
+            <div class="links commissioning-actions">
+              <button type="button" id="open-pairing" disabled>Pair a device</button>
+              <button type="button" id="finish-pairing" disabled hidden>Finish pairing</button>
+              <button type="button" id="find-buttons" disabled>Find paired buttons</button>
+            </div>
+            <details id="legacy-input" class="pair-help" open>
+              <summary>Original button setup</summary>
+            <label for="paired-device">Paired button
+              <select id="paired-device" disabled>
+                <option value="">Choose a paired button</option>
+              </select>
+            </label>
+            <div id="ikea-link" hidden>
+              <p class="hint">If Learn misses a press, tap On to wake the remote, then link it.</p>
+              <button type="button" id="bind-ikea" disabled>Link IKEA On and Off</button>
+            </div>
+            <details class="pair-help manual-button">
+              <summary>Enter or view a button address</summary>
+              <div class="board">
+                <label for="button">Button IEEE address
+                  <input id="button" autocapitalize="characters" placeholder="0x00124B0001234567" spellcheck="false" aria-describedby="button-help">
+                </label>
+                <p class="hint" id="button-help">Use all 16 hex digits. For IKEA, use the paired list.</p>
+              </div>
+            </details>
+            </details>
+            <p id="pairing-result" class="status" role="status" aria-atomic="true"></p>
+            </div>
+          </section>
+
+          <section class="surface" aria-labelledby="osc-title">
+            <h2 id="osc-title">OSC input</h2>
+            <label class="check" for="osc"><input id="osc" type="checkbox"> Accept OSC from one IPv4 sender</label>
+            <div id="osc-settings" hidden>
+              <div class="fields">
+                <label for="osc-sender">Sender IPv4 address
+                  <input id="osc-sender" inputmode="decimal" placeholder="192.0.2.5" spellcheck="false" disabled>
+                </label>
+                <label for="osc-port">Gateway UDP port
+                  <input id="osc-port" type="number" min="1024" max="65535" value="9000" disabled>
+                </label>
+              </div>
+              <p class="hint" id="osc-addresses"></p>
+            </div>
+          </section>
+        </div>
+
+        <section id="learned-setup" class="surface" aria-labelledby="learned-title" hidden>
+          <h2 id="learned-title">Device actions</h2>
+          <p id="event-result" class="status" role="status" aria-atomic="true"></p>
+          <div class="links">
+            <button type="button" id="cancel-event" hidden>Cancel learning</button>
+          </div>
+          <div id="learned-devices" class="device-list"></div>
+        </section>
+
+        <section id="setup-cues" class="surface" aria-labelledby="cues-title">
+          <h2 id="cues-title">Map actions</h2>
+          <div id="learn-controls" hidden>
+            <p class="hint">Learn captures a press without running its action.</p>
+            <div class="links commissioning-actions">
+              <button type="button" id="learn-button" disabled>Learn button</button>
+              <button type="button" id="cancel-learn" hidden>Cancel learning</button>
+            </div>
+            <p id="learn-result" class="status" role="status" aria-atomic="true"></p>
+          </div>
+          <p id="rocker-timing" class="hint" hidden>A mapped double tap replaces the single action. The single action waits 0.35 s.</p>
+          <div id="cues" class="cue-list"></div>
+        </section>
+
+        <div class="save-row surface">
+          <button type="submit" id="save" class="primary" disabled>Save to Dongle-M</button>
+          <details id="saved-profile-actions" class="pair-help" hidden>
+            <summary>Remove saved cue setup</summary>
+            <div class="board">
+              <p>Clear actions, names and the PixLite credential. Devices stay paired.</p>
+              <button id="clear-profile" type="button" disabled>Remove setup from Dongle-M</button>
+            </div>
+          </details>
+          <p id="save-result" class="status" role="status" aria-atomic="true"></p>
+        </div>
+        <section id="setup-backup" class="surface" aria-labelledby="backup-title">
+          <h2 id="backup-title">Backup</h2>
+          <p class="hint">Save cue mappings, the site time server and supported Assistant tags. Passwords, gateway network settings and Zigbee pairings stay on the device.</p>
+          <button type="button" id="export-backup" disabled>Export configuration</button>
+          <details class="pair-help">
+            <summary>Restore from a backup</summary>
+            <div class="board">
+              <p class="hint">Import replaces the cue draft. Review it before saving. Pair the same remotes again on a replacement dongle.</p>
+              <label for="backup-file">Dongle-M backup file
+                <input type="file" id="backup-file" accept=".json,application/json" disabled>
+              </label>
+              <button type="button" id="import-backup" disabled>Import to draft</button>
+            </div>
+          </details>
+          <div id="backup-tags" hidden>
+            <p class="hint" id="backup-tags-summary"></p>
+            <button type="button" id="restore-tags" disabled>Replace tags and sharing</button>
+          </div>
+          <p id="backup-result" class="status" role="status" aria-atomic="true"></p>
+        </section>
+      </form>
+    </div>
+    <details class="terminal-help">
+      <summary>Use a USB serial terminal instead</summary>
+      <div class="board">
+        <p>Use 115200 baud. Set time with <code>NtpServer1 &lt;server&gt;</code>. Open pairing with <code>ZbPermitJoin 1</code> and close it with <code>ZbPermitJoin 0</code>.</p>
+        <p>Find the short address with <code>ZbStatus</code> and the IEEE address with <code>ZbStatus2 &lt;short address&gt;</code>. Close the terminal before running <code>tools/configure_sonoff.py</code>.</p>
+      </div>
+    </details>
+    <p><a href="../dongle-m.html">Dongle-M setup guide</a></p>
+  <p class="links"><a href="../licences.html">Licences and credits</a></p></main>
+  <template id="cue-row">
+    <fieldset>
+      <legend></legend>
+      <label>Action
+        <select>
+          <option value="">No action</option>
+          <option value="file">Play scene / playlist</option>
+          <option value="blank">Blank outputs</option>
+          <option value="live">Return to Live</option>
+          <option value="intensity" hidden disabled>Adjust pixel intensity</option>
+        </select>
+      </label>
+      <div class="cue-file" hidden>
+        <label class="cue-picker" hidden>Scene or playlist <select class="cue-media" disabled></select></label>
+        <label class="cue-manual">Scene or playlist filename <input placeholder="Welcome.scn" spellcheck="false" disabled></label>
+        <label class="check"><input type="checkbox" disabled> Loop playback</label>
+      </div>
+      <label class="playback-fade" hidden>Playback fade (seconds)
+        <input type="number" inputmode="decimal" min="0" max="60" step="0.001" value="0" disabled>
+      </label>
+      <div class="cue-intensity" hidden>
+        <label>Pixel intensity
+          <select disabled>
+            <option value="keep">Keep current setting</option>
+            <option value="set">Set a level</option>
+            <option value="release">Release intensity override</option>
+          </select>
+        </label>
+        <div class="fields intensity-level" hidden>
+          <label>Target level (%)
+            <input class="intensity-percent" type="number" inputmode="numeric" min="0" max="100" value="100" disabled>
+          </label>
+          <label>Intensity fade (seconds)
+            <input class="intensity-fade" type="number" inputmode="decimal" min="0" max="60" step="0.001" value="0" disabled>
+          </label>
+        </div>
+        <p class="hint intensity-priority" hidden>Overrides live intensity until released.</p>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

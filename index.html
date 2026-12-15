@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <a class="labs" href="https://www.advateklighting.com/advatek-community-labs">Advatek Community Labs</a>
+    <h1 id="title">PixLite Control Gateway</h1>
+    <p>Browser flashing is available for <strong>SONOFF Dongle-M (EFR32MG24)</strong> only. Touch Panel and Waveshare browser installs are pending.</p>
+    <p>Run PixLite® Mk3 cues from a touchscreen, Zigbee button or wired switch. Touch Panel and Dongle-M also accept OSC over Ethernet.</p>
+    <div class="actions">
+      <a class="button primary" href="install/?board=sonoff-dongle-m-mg24#flash">Install SONOFF Dongle-M</a>
+      <a href="install/setup.html">Set up an installed Dongle-M</a>
+    </div>
+  </div>
+  <img class="overview" src="assets/gateway-overview.png" width="1280" height="570" alt="A touchscreen, wired contact or Zigbee and OSC gateway sends a configured cue to a PixLite Mk3 on the site network.">
+</section>
+
+<section id="hardware" class="hardware" aria-labelledby="hardware-title">
+  <h2 id="hardware-title">Choose your hardware</h2>
+  <p>Check the model printed on your device. Each board has its own firmware and recovery steps.</p>
+  <div class="device-grid">
+    <article class="device">
+      <h3>Wall touchscreen</h3>
+      <p class="model">Portworld YC-SM43P · 395HSD</p>
+      <p>Use tiles to run saved lighting cues. Check availability before connecting a panel.</p>
+      <a href="install/#portworld-yc-sm43p-395hsd">Touch Panel install and update</a>
+    </article>
+    <article class="device">
+      <h3>Zigbee and OSC</h3>
+      <p class="model">SONOFF Dongle-M · EFR32MG24</p>
+      <p>Pair a Zigbee button or assign OSC cues. Use USB to review the saved setup.</p>
+      <a href="install/#sonoff-dongle-m-mg24">Dongle-M install and setup</a>
+    </article>
+    <article class="device">
+      <h3>Wired button or relay</h3>
+      <p class="model">Waveshare ESP32-S3-ETH</p>
+      <p>For the compact board with direct GPIO inputs. Upload the prepared Arduino download without editing code.</p>
+      <a href="install/#waveshare-esp32-s3-eth">Compact board install</a>
+    </article>
+    <article class="device">
+      <h3>Isolated wired inputs</h3>
+      <p class="model">Waveshare ESP32-S3-ETH-8DI-8RO</p>
+      <p>For the industrial board with eight isolated inputs. Use its matching prepared Arduino download.</p>
+      <a href="install/#waveshare-esp32-s3-eth-8di-8ro">Industrial board install</a>
+    </article>
+  </div>
+  <p><a href="get-started.html#installation-routes">Compare installation routes and identify your board</a></p>
+</section>
+
+<section class="first-cue" aria-labelledby="first-cue-title">
+  <div>
+    <h2 id="first-cue-title">Try your first cue</h2>
+    <p>Pick a scene that already plays on your PixLite® Mk3. Assign it to one input, then check playback on the controller.</p>
+  </div>
+  <div class="actions">
+    <a class="button" href="get-started.html#try-one-input">Configure a cue</a>
+    <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+  </div>
+</section>
+</main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

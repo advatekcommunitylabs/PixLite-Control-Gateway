@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "board": "sonoff-dongle-m-mg24",
+  "version": "0.1.0-bench.1",
+  "sourceRevision": "29529c451741967fe83155ff58912b5288a73002",
+  "chipFamily": "ESP32",
+  "flashBytes": 4194304,
+  "parts": [
+    {
+      "path": "firmware-factory.bin",
+      "offset": 0,
+      "bytes": 2140912,
+      "sha256": "09464f14d6f13ead6ff5c1c9e8552767ee27af192e6b437da5523a7548d6e438"
+    }
+  ],
+  "qualification": {
+    "sourceRevision": "29529c451741967fe83155ff58912b5288a73002",
+    "factorySha256": "09464f14d6f13ead6ff5c1c9e8552767ee27af192e6b437da5523a7548d6e438",
+    "browserUsb": true,
+    "boardVerified": true,
+    "restoreVerified": true,
+    "poeBootVerified": true,
+    "mg24Verified": true,
+    "zigbeeCuesVerified": true
+  }
+}

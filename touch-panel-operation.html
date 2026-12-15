@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel operation | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-operation.md" download>Download Markdown</a>
+    </div><h1 id="everyday-operation">Everyday operation</h1>
+<h2 id="navigation-and-cues">Navigation and cues</h2>
+<p>Use <strong>Cues</strong>, <strong>Controls</strong>, optional <strong>Colour</strong> and <strong>More</strong> in the bottom bar.
+<strong>Devices</strong> appears when several controllers are saved, including offline ones.</p>
+<p>Tap a cue to request its action and read any confirmation. Swiping pages must
+cancel button activation. The first touch on a sleeping screen only wakes it.</p>
+<h2 id="scenes-and-playlists">Scenes and playlists</h2>
+<ol>
+<li>Open <strong>Controls</strong> and select the named controller.</li>
+<li>Choose <strong>Scenes</strong> or <strong>Playlists</strong> and refresh if necessary.</li>
+<li>Check the full item name and repeat choice.</li>
+<li>Use that row&#39;s <strong>Play</strong> icon and confirm when prompted.</li>
+</ol>
+<p>Selection, paging and refresh do not start playback. A failed refresh keeps
+the catalogue unavailable or cached, rather than claiming it is empty.
+Cached media cannot be played until verification succeeds.</p>
+<h2 id="add-or-remove-a-cue">Add or remove a cue</h2>
+<ol>
+<li>Open <strong>More &gt; Admin settings</strong>, enter the local Admin code, then <strong>Configure cues</strong>.</li>
+<li>Choose a page with room and press <strong>Add cue</strong>.</li>
+<li>Set the label, choose <strong>Scene or playlist</strong>, then select the saved controller.</li>
+<li>Wait for its verified catalogue, select a scene or playlist and repeat option,
+then <strong>Use selection</strong> and <strong>Save cue</strong>.</li>
+</ol>
+<p>To remove one, choose its saved cue, press <strong>Remove cue</strong> and confirm.
+This removes the panel mapping only. It does not delete controller files or
+stop playback. These editor improvements are an uninstalled candidate.</p>
+<h2 id="colour-and-intensity">Colour and intensity</h2>
+<p><strong>Colour</strong> starts with <strong>All Controllers</strong>. Choose one controller first if you
+only want to change that output. Wait for fresh values before dragging the
+wheel. If readback expires, tap to refresh, wait, then drag again.</p>
+<p>On the physical panel, wheel and fine-tune edits change the selected outputs
+immediately. Check the reported result for each controller. Browser previews
+and cue colour selection do not run a cue. W and X channels depend on the
+verified output layout.</p>
+<p>Add <strong>Return to Live</strong> as a cue to switch the selected output back to live control.</p>
+<p>Under <strong>Controls &gt; Output controls</strong>, adjust intensity and use its explicit
+Apply action. Release an override separately when you want the configured
+intensity source to take control again.</p>
+<p><strong>Return to Live</strong> changes the playback source. It does not release intensity
+overrides. Read power/fuse information only where the controller supports it;
+unknown readings must remain unavailable, not zero.</p>
+<p>If an action&#39;s result is uncertain, check controller state before trying again.</p>
+<p>Next: <a href="touch-panel-display.html">Display and access</a>.</p>
+<h2 id="identify-this-panel">Identify this panel</h2>
+<p>After signing into the web interface, choose <strong>Overview &gt; Identify panel</strong>.
+The physical display shows its device name with a moving diagonal light in the
+selected interface accent for eight seconds, then returns to its prior screen
+and brightness.
+The browser confirms the request, not physical observation. ADAR-triggered
+identification is reserved for a later implementation.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel display and access | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-display.md" download>Download Markdown</a>
+    </div><h1 id="display-and-access">Display and access</h1>
+<h2 id="brightness-and-sleep">Brightness and sleep</h2>
+<p>Open <strong>Admin settings &gt; Display</strong> on the panel. Dragging brightness previews
+the change immediately. <strong>Save</strong> stores it; <strong>Back</strong> restores the saved value.</p>
+<p>Choose the idle/sleep settings for the venue. The first touch on the wake screen
+only wakes it and must not trigger the cue beneath it. Screen lock is separate
+from sleep and uses its own code.</p>
+<h2 id="screensaver">Screensaver</h2>
+<p>On the touchscreen, go to <strong>Admin settings &gt; Sleep screen</strong>. Choose <strong>Labs
+default</strong> for the Labs icon, <strong>Blank</strong> for a black screen, or <strong>Custom image</strong>
+to use your uploaded artwork. Select <strong>Save screensaver</strong>.</p>
+<p>Upload, preview or remove artwork in <strong>Display &gt; Screensaver</strong> in the web
+interface. Use a static PNG, JPEG or WebP, up to <strong>256 KiB</strong> and <strong>2048 × 2048
+pixels</strong>. The image is centred in a black 480 × 480 frame. Select <strong>Save
+screensaver</strong> when the preview is ready.</p>
+<p>Factory reset keeps the selected screensaver and stored image. To clear the
+image, select <strong>Remove image</strong> and save. Removing the active custom image
+switches to Blank.</p>
+<h2 id="accent-colour">Accent colour</h2>
+<p>In web <strong>Display &gt; Global interface accent</strong>, choose a colour, then use
+<strong>Draft preview</strong> to review it. <strong>Save changes</strong> applies it to the web interface
+and touchscreen. The panel&#39;s <strong>Admin settings &gt; Accent colour</strong> also offers
+presets, including Blue; <strong>Save display settings</strong> applies the choice.</p>
+<p>Fixed cue colours and lighting colour values stay unchanged. <strong>Restore Advatek
+orange</strong>, then save, returns the default accent. The setting is included in
+configuration backups and returns to orange after factory reset.</p>
+<p>This is an uninstalled candidate. Non-default accents require compatible
+recovery firmware as well as the new application firmware.</p>
+<h2 id="custom-logo">Custom logo</h2>
+<p>In web <strong>Display</strong>, upload a static PNG or WebP no larger than <strong>240 × 64 pixels</strong>
+and <strong>32 KiB</strong>. Transparent backgrounds usually fit best. The converted image
+must also fit <strong>16 KiB</strong>; simplify detailed artwork if it is rejected.</p>
+<p>Review the logo, then select <strong>Save logo</strong>. It appears above web sign-in and
+in the touchscreen Cues header. Other screens keep Advatek branding.
+<strong>Restore Advatek logo</strong>, then <strong>Save logo</strong>, removes it. Logo changes save
+separately from settings. Keep the original image; configuration backups exclude it.</p>
+<p>This feature is an uninstalled firmware candidate pending physical acceptance.</p>
+<h2 id="access-codes">Access codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local admin, factory <strong>000000</strong></td>
+<td>Touchscreen administration</td>
+</tr>
+<tr>
+<td>Hardware-specific web access code</td>
+<td>Web configuration</td>
+</tr>
+<tr>
+<td>Optional screen-lock code</td>
+<td>Unlock everyday controls</td>
+</tr>
+</tbody></table>
+<p>Read the factory web code using <strong>Web access code</strong> or <strong>Configure in browser</strong>.
+It is based on the Ethernet MAC. Custom codes are not revealed.
+Changing firmware does not reset a saved custom code.</p>
+<h2 id="language">Language</h2>
+<p>The web header offers <strong>English (US)</strong>, <strong>Français (Beta)</strong> and <strong>Español (Beta)</strong>.
+On candidate 88, open touchscreen <strong>Admin settings &gt; Language</strong>, select one
+language and press <strong>Save</strong>. <strong>Cancel</strong> keeps the current language. The browser
+header preference stays independent; the panel preview follows the saved panel
+language. Controller names and cue labels keep the text you enter.</p>
+<p>This candidate is uninstalled. Non-default languages require compatible
+recovery firmware; physical layout and keyboard checks remain pending.</p>
+<p>Next: <a href="touch-panel-maintenance.html">Maintenance</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

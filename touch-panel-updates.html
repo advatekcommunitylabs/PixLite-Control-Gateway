@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel updates | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-updates.md" download>Download Markdown</a>
+    </div><h1 id="later-updates">Later updates</h1>
+<p>Routine updates are intended to use the panel&#39;s web interface over Ethernet,
+without a USB cable or compiler. They update the <strong>Touch Panel</strong>, not the PixLites.</p>
+<blockquote>
+<p><strong>Release qualification pending.</strong> Signed application staging is implemented
+in the development firmware. Physical update and recovery checks are
+required before distribution.</p>
+</blockquote>
+<h2 id="intended-update-steps">Intended update steps</h2>
+<ol>
+<li>Export your configuration in <strong>Backup</strong>. Record the current release and
+keep access codes separately; they are excluded from the backup.</li>
+<li>Obtain the signed <strong>application update</strong> for the exact panel model and
+supported starting version. A bootloader or full-flash image is a different file.</li>
+<li>Sign in with the <strong>web access code</strong> and open <strong>Firmware update</strong>.</li>
+<li>Choose <strong>Check firmware status</strong>, then <strong>Choose .bin file</strong> and
+<strong>Stage signed app</strong>. Staging checks the file and keeps it in memory. Clear discards it.</li>
+<li>Choose <strong>Select for next boot</strong> to write the verified app to the inactive
+slot. This replaces the previous fallback app. Keep power stable, then
+follow the release’s restart instructions.</li>
+<li>Reconnect and check the actual running release and confirmed boot.
+This browser tab remembers the expected release and slot across a reconnect.
+Check display, touch, networking and saved settings before returning to service.</li>
+</ol>
+<p>A finished upload or selected boot slot does not prove the new firmware is
+running. Keep power stable. If the result is uncertain, read firmware status
+before attempting another update.</p>
+<h2 id="recovery">Recovery</h2>
+<p>If the old version returns, retain the reported error and release number.
+If programming is interrupted, the current confirmed app can remain available
+while recovery firmware is missing and profile saves are paused. Check firmware
+status, then install a compatible update to restore the fallback. If web access
+is unavailable, use the matching <a href="touch-panel-install.html">USB installation path</a>.</p>
+<p>The Simulator&#39;s firmware demonstration does not write a physical panel.</p>
+<p>Next: <a href="touch-panel-help.html">Troubleshooting</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

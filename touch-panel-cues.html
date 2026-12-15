@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel cue layout | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-cues.md" download>Download Markdown</a>
+    </div><h1 id="arrange-pages-and-cues">Arrange pages and cues</h1>
+<p>Start with a small set of clearly named buttons. A venue worker should be able
+to find the normal lighting and return to it without opening settings.</p>
+<h2 id="create-a-cue">Create a cue</h2>
+<ol>
+<li>Open <strong>Panel pages</strong> and choose or add a page.</li>
+<li>Add a cue and give it a short label.</li>
+<li>Choose a scene, playlist, fixed color, <strong>Blank outputs</strong> or <strong>Return to Live</strong>.</li>
+<li>Choose the controller or group it should affect.</li>
+<li>Select the lighting file for each controller, or set the cue&#39;s color.</li>
+<li>Check <strong>Draft preview</strong>, then choose <strong>Save changes</strong>.</li>
+</ol>
+<p>You can create and preview cues before connecting a PixLite. If a scan finds
+nothing, choose <strong>Panel pages</strong>, then <strong>Add cue</strong>. Keep the editor open and use
+<strong>Configure PixLites</strong> in the cue editor to add and save a controller.
+Unassigned cues stay in the open draft until you assign a playback target
+and save them to the panel.</p>
+<p>You can also edit cues locally under <strong>More &gt; Admin settings &gt; Configure cues</strong>,
+using the local admin code (factory default <strong>000000</strong>, unless changed).</p>
+<p><img src="assets/touch-panel/web-pages.png" alt="Web page editor showing cue configuration." loading="lazy"></p>
+<h2 id="set-up-a-wall-switch">Set up a wall switch</h2>
+<p>In <strong>Panel pages</strong>, select a cue with a scene or playlist from one PixLite&#39;s
+catalogue. Choose <strong>Create On/Off home page</strong>, check the draft preview and
+save. The new <strong>Lights</strong> page opens first on the panel. <strong>On</strong> loops that
+scene or playlist and <strong>Off</strong> blanks the selected controller&#39;s output.
+The original cue and other pages stay available. If a catalogue refresh
+confirms the program is missing, <strong>On</strong> is hidden and <strong>Off</strong> stays in place.</p>
+<p>Lights shows the selected PixLite&#39;s current playback below the buttons.
+It clears the last program name if the readback expires and shows when the
+controller is offline. If the PixLite reports that the requested file is
+missing, check the controller&#39;s microSD card and the saved On cue. A missing
+scene inside a playlist is reported separately.</p>
+<p>For lighting that should start after a power cut, configure a startup trigger
+in the PixLite&#39;s SHOWTime <strong>Triggers</strong> page and select the same scene or
+playlist from its microSD card. Test by restarting the controller with the
+panel disconnected. The controller runs the trigger independently, and the
+Touch Panel boots to <strong>Lights</strong> without sending an output command.
+<a href="https://www.advateklighting.com/en-us/software/showtime">Advatek SHOWTime</a></p>
+<h2 id="hide-unused-choices">Hide unused choices</h2>
+<p>Open <strong>Visibility</strong> to show or hide commands, cue buttons, scenes and playlists.
+Hidden items can be shown again later.</p>
+<p>Choose <strong>Show all scenes</strong> to include the controller&#39;s scenes in <strong>Output controls</strong>.
+This fills the Scenes list without creating cue buttons. Deleted files disappear
+after a successful complete refresh; a failed read must not remove media as if
+it were deleted. Update any cue whose file has actually been removed.</p>
+<h2 id="choose-the-panel-pages">Choose the panel pages</h2>
+<ul>
+<li>Enable <strong>Color</strong> in <strong>Display</strong> if staff need to choose colors.</li>
+<li>Enable <strong>Power &amp; fuses</strong> in <strong>Panel pages</strong> for supported powered A-Series controllers.</li>
+<li><strong>Devices</strong> appears automatically when more than one controller is configured.</li>
+</ul>
+<h2 id="confirm-a-touchscreen-tap">Confirm a touchscreen tap</h2>
+<p>Open <strong>Panel pages</strong>, choose a cue and select <strong>Confirm touchscreen taps</strong> if you want a prompt. Save the change. New cues run immediately by default. An existing panel cue that required review keeps its prompt until you change it.</p>
+<p>This setting applies only to taps on that cue. OSC still runs when the touchscreen is locked. Restrict the configured sender to a trusted device. To return to live input, create a <strong>Return to Live</strong> cue.</p>
+<p>The Gateway holds up to 32 cues. A save can be refused when the recovery firmware cannot read the new setting. Keep the previous setup and check both firmware slots before trying again.</p>
+<h2 id="check-before-handing-over">Check before handing over</h2>
+<ul>
+<li>Use short, recognizable labels.</li>
+<li>Check each cue&#39;s controller, group and lighting file.</li>
+<li>Hide controls the venue does not need.</li>
+<li>Test each cue that needs a touchscreen prompt. Check automated inputs separately.</li>
+<li>Make the normal lighting and <strong>Return to Live</strong> easy to find.</li>
+</ul>
+<p>Next: <a href="touch-panel-operation.html">Everyday operation</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

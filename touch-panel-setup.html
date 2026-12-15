@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel setup | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-setup.md" download>Download Markdown</a>
+    </div><h1 id="connect-and-configure">Connect and configure</h1>
+<p>Use isolated, trusted Ethernet for this beta. The panel workspace uses HTTP
+port 80. Rotate the initial web access code before regular use. Default
+Assistant discovery compatibility permits local ADAR address changes without
+the web code. Disable it in <strong>Network</strong> if Assistant address changes are unnecessary.</p>
+<h2 id="1-check-the-panel-address">1. Check the panel address</h2>
+<p>After the first USB installation, connect the panel and PixLites to the same
+Ethernet network. The setup screen shows the panel&#39;s address. If the address
+is suitable, leave automatic addressing enabled.</p>
+<p>To change the panel&#39;s own address without a computer, use the touchscreen.</p>
+<ol>
+<li>Open <strong>More &gt; Admin settings</strong> and enter the local Admin code.</li>
+<li>Choose <strong>Network settings</strong>. Select <strong>Automatic (DHCP / AutoIP)</strong> or
+<strong>Static IPv4</strong>. For a static address, enter the IP address and subnet
+mask allocated to the panel, plus gateway and DNS if needed.</li>
+<li>Tap <strong>Apply network</strong>. Check the new address and tap <strong>Keep settings</strong>
+before the timer expires. Choose <strong>Roll back</strong> to restore the previous
+settings. If you started the change in the browser, confirm it there.</li>
+</ol>
+<p>For local setup, use <strong>PixLites</strong> and <strong>Configure cues</strong> under <strong>Admin settings</strong>.
+For the full workspace, open the displayed <strong>http://</strong> address on a computer
+on the same network. Without DHCP, the panel can use AutoIP. The computer
+needs an address on the same subnet to reach it.</p>
+<h2 id="2-use-the-correct-code">2. Use the correct code</h2>
+<table>
+<thead>
+<tr>
+<th>Access</th>
+<th>Factory default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local touchscreen <strong>Admin settings</strong></td>
+<td><strong>000000</strong>, six zeros</td>
+</tr>
+<tr>
+<td>Web configuration</td>
+<td>Hardware-specific code derived from the Ethernet MAC, shown by <strong>Web access code</strong></td>
+</tr>
+<tr>
+<td>Optional screen lock</td>
+<td>Separately configured</td>
+</tr>
+</tbody></table>
+<p>The factory web code is the full 12 hexadecimal MAC characters without
+separators. It is predictable from the device identity, not a secret random
+password. Change it for the installation. Saved custom codes are preserved
+across updates and are not displayed.</p>
+<h2 id="3-add-and-verify-controllers">3. Add and verify controllers</h2>
+<ol>
+<li>Open <strong>PixLites</strong>, find the controllers and add the intended ones to the draft.</li>
+<li>Check their identities and give them useful names, such as <strong>Reception</strong>.</li>
+<li>Choose <strong>Save changes</strong>.</li>
+<li>Verify each saved controller with its required Operator credentials.</li>
+<li>Controller API transport defaults to <strong>HTTP</strong>. It needs no clock setup.
+Use it on a trusted network because traffic is unencrypted.</li>
+</ol>
+<p>To change transport or enable time sync, use <strong>Network &gt; Network services &gt;
+Refresh</strong>, edit and Save. On the touchscreen, use <strong>Admin settings &gt; Network
+settings &gt; Services</strong>. <strong>NTP is off by default</strong>. Enabling it uses your chosen
+server after wired networking is ready, including after reboot. DNS names need
+working DNS; an isolated installation can use a reachable local time server.</p>
+<p>Optional <strong>HTTPS</strong> requires approved controller trust and a valid panel clock.
+Use NTP or <strong>Network &gt; Read Ethernet status &gt; Set panel clock from this computer</strong>.
+That authenticated clock update can be repeated. HTTPS does not silently fall
+back to HTTP after a failure.</p>
+<p>Do not disable certificate checks to make verification pass. If verification
+fails, keep the error and use <a href="touch-panel-help.html">Troubleshooting</a>.</p>
+<h2 id="4-arrange-and-save">4. Arrange and save</h2>
+<p>Check that media can be read before assigning scenes or playlists. The files
+remain on the PixLite&#39;s microSD card; saving does not copy them.</p>
+<p>Create groups only where the same cue should target several controllers.
+Direct native controls select individual controllers.</p>
+<p>Use <strong>Draft preview</strong>, then <strong>Save changes</strong>. Neither action plays a cue.
+Fresh commissioning should not load a prebuilt example venue.</p>
+<p>Next: <a href="touch-panel-cues.html">Arrange pages and cues</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

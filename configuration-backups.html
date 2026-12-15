@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration backups | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/configuration-backups.md" download>Download Markdown</a>
+    </div><h1 id="configuration-backup-format">Configuration backup format</h1>
+<p>A backup is a UTF-8 JSON file with a shared header and settings for the named board. The header lets someone check the hardware immediately. The settings retain the layout, input and action types that each device actually supports.</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;pixlite-gateway-config&quot;,
+  &quot;version&quot;: 1,
+  &quot;device&quot;: { &quot;boardId&quot;: &quot;sonoff-dongle-m-mg24&quot; },
+  &quot;settings&quot;: {
+    &quot;siteTimeServer&quot;: &quot;time.site.example&quot;,
+    &quot;cues&quot;: {
+      &quot;pixlite&quot;: { &quot;ipv4&quot;: &quot;192.0.2.42&quot;, &quot;mac&quot;: &quot;001122334455&quot; },
+      &quot;osc&quot;: { &quot;sender&quot;: &quot;192.0.2.5&quot;, &quot;port&quot;: 9000 },
+      &quot;zigbee&quot;: {
+        &quot;devices&quot;: [
+          {
+            &quot;ieeeAddress&quot;: &quot;00124B0001234567&quot;,
+            &quot;name&quot;: &quot;Lobby switch&quot;,
+            &quot;states&quot;: [
+              {
+                &quot;name&quot;: &quot;On&quot;,
+                &quot;event&quot;: { &quot;endpoint&quot;: 1, &quot;cluster&quot;: 6, &quot;command&quot;: 1, &quot;mode&quot;: 0 },
+                &quot;action&quot;: { &quot;kind&quot;: &quot;file&quot;, &quot;file&quot;: &quot;Welcome.scn&quot;, &quot;loop&quot;: false }
+              }
+            ]
+          }
+        ]
+      },
+      &quot;actions&quot;: { &quot;single&quot;: { &quot;kind&quot;: &quot;live&quot; } }
+    },
+    &quot;assistantTags&quot;: { &quot;shared&quot;: false, &quot;tags&quot;: [{ &quot;name&quot;: &quot;Lobby&quot;, &quot;type&quot;: &quot;Zone&quot; }] }
+  }
+}
+</code></pre>
+<p>Here the named Zigbee state plays <code>Welcome.scn</code>. The separate <code>single</code> action returns the controller to Live when the configured OSC sender sends <code>/pixlite/cue/single</code>. The file retains the exact filename and event fields used by the firmware.</p>
+<table>
+<thead>
+<tr>
+<th><code>device.boardId</code></th>
+<th>Settings included</th>
+<th>Restore behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>portworld-yc-sm43p-395hsd</code></td>
+<td>Controller names, cue pages, playback bindings, display and wake settings. Newer profiles can include additional display preferences and groups.</td>
+<td>Review in a draft, then save. Use the current destination revision.</td>
+</tr>
+<tr>
+<td><code>waveshare-esp32-s3-eth</code></td>
+<td>Saved PixLites, contact names, actions, GPIO assignments, network addressing and LED settings.</td>
+<td>Use the matching board. Check static addresses before reusing a backup on a network with the original unit still attached.</td>
+</tr>
+<tr>
+<td><code>waveshare-esp32-s3-eth-8di-8ro</code></td>
+<td>The same Contact Trigger settings with its own isolated input assignments.</td>
+<td>Use the matching board. Its input terminals have their own pin map.</td>
+</tr>
+<tr>
+<td><code>sonoff-dongle-m-mg24</code></td>
+<td>PixLite target, OSC input, Zigbee device names and mapped states, site time and supported Assistant tags.</td>
+<td>Load as a draft. Save cues, time and tags using the respective controls. Pair the original Zigbee devices on a replacement unit.</td>
+</tr>
+</tbody></table>
+<p>The <code>version</code> field describes the shared header. A device can retain its own <code>settings.schemaVersion</code> for migrations. Each importer checks the exact board and validates its own settings. Existing Touch Panel and Contact Trigger files remain accepted by their respective interfaces. A new board can use the shared header with its own settings and validator.</p>
+<p>Configuration files omit passwords, access tokens, pairing keys, firmware images and live controller state. They may contain site addresses, hardware identities and cue names, so store them with the installation records. Save PixLite media and any artwork separately. See the <a href="get-started.html#back-up-a-configured-device">device backup steps</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

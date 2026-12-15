@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel troubleshooting | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-help.md" download>Download Markdown</a>
+    </div><h1 id="troubleshooting">Troubleshooting</h1>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No USB port appears</td>
+<td>Use a data-capable cable, the documented panel connector and power arrangement. Close other serial tools. Do not install an unrelated driver.</td>
+</tr>
+<tr>
+<td>Web page will not open</td>
+<td>Check Ethernet, the panel&#39;s current IP/subnet and a reachable computer address. Use <strong>http://</strong> by default.</td>
+</tr>
+<tr>
+<td>Address starts with 169.254</td>
+<td>This can be AutoIP on a network without DHCP. Check both devices&#39; addresses and masks.</td>
+</tr>
+<tr>
+<td>Cannot open local Admin settings</td>
+<td>Factory code is <strong>000000</strong>. A saved custom code takes precedence.</td>
+</tr>
+<tr>
+<td>Cannot sign in to the web interface</td>
+<td>Use the panel&#39;s <strong>Web access code</strong>, not local Admin or screen-lock code. Custom codes are not shown.</td>
+</tr>
+<tr>
+<td>Controller verification fails</td>
+<td>Check Ethernet, controller identity and Operator access. HTTP needs no clock. For explicitly selected HTTPS, also check trust and the panel clock. Keep the exact error. Never bypass certificate verification.</td>
+</tr>
+<tr>
+<td>Scenes/playlists are unavailable</td>
+<td>Verify the selected controller, its microSD and media visibility. A failed read is not proof of an empty card.</td>
+</tr>
+<tr>
+<td>Control is disabled</td>
+<td>Read the explanation. Access, layout, connectivity or capability may be unavailable. Unknown readings are not healthy values.</td>
+</tr>
+<tr>
+<td>Update outcome is uncertain</td>
+<td>Check the running release and boot status before repeating an update. Keep the original error.</td>
+</tr>
+</tbody></table>
+<h2 id="the-panel-can-see-a-pixlite-but-cannot-read-its-files">The panel can see a PixLite but cannot read its files</h2>
+<p>Check the controller&#39;s identity and Operator access first. Once verification
+succeeds, refresh the file list and check that the controller can read its
+microSD card. The browser Simulator cannot verify a physical controller.</p>
+<h2 id="report-a-problem">Report a problem</h2>
+<p>Include the panel model, firmware release, page, exact error and steps to
+reproduce it. Exclude access codes, credentials and private captures.
+Third-party hardware and Community Labs projects are outside Advatek Technical
+Support&#39;s product support scope.</p>
+<p>Next: <a href="touch-panel-preview.html">Try the preview</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>

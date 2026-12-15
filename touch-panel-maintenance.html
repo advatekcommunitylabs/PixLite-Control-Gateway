@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch Panel maintenance | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <nav class="site-nav" aria-label="Guide navigation">
+      <a href="index.html">Overview</a>
+      <a href="get-started.html">Get started</a>
+      <a href="install/">Install firmware</a>
+      <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
+      <button type="button" class="button" data-print hidden>Print / Save PDF</button>
+      <a href="markdown/touch-panel-maintenance.md" download>Download Markdown</a>
+    </div><h1 id="maintenance">Maintenance</h1>
+<h2 id="network-settings">Network settings</h2>
+<p>Use <strong>Network</strong> in web configuration or <strong>Admin settings &gt; Network settings</strong>
+on the touchscreen. Web and local administration use different codes.</p>
+<ol>
+<li>Choose automatic addressing or enter the intended static IP and subnet.</li>
+<li>Choose <strong>Apply</strong>.</li>
+<li>Reconnect at the address shown on the panel within <strong>120 seconds</strong>.</li>
+<li>In the web editor, choose <strong>Read Ethernet status</strong>, check the candidate,
+then <strong>Keep settings</strong> and read status again.</li>
+</ol>
+<p>If you cannot reconnect and confirm, the previous confirmed settings return.
+If the outcome is uncertain, read status before another Apply.</p>
+<p><img src="assets/touch-panel/web-network.png" alt="Network editor with illustrative Ethernet settings." loading="lazy"></p>
+<h2 id="advatek-assistant-discovery">Advatek Assistant discovery</h2>
+<p>Signed development builds without an allocated ADAR identity enable A4-S
+compatibility by default. In <strong>Network</strong>, read Ethernet status and use
+<strong>Advatek Assistant discovery</strong> to change visibility or the advertised name.</p>
+<p>Compatibility mode advertises the panel&#39;s own MAC as an A4-S and permits
+unauthenticated ADAR IP changes on its Ethernet network. It does not make the
+panel a PixLite or enable PixLite firmware recovery. Disable it where unsuitable.
+Actual Assistant discovery and IP-change acceptance remain pending.
+The discovery policy is not included in cue-profile exports.</p>
+<h2 id="backup-and-recovery">Backup and recovery</h2>
+<p>Use <strong>Backup &gt; Export configuration</strong> before major changes. Credentials and
+the separate custom logo are excluded. Keep the original logo file. Import a backup, review it, then save; apply network changes separately.</p>
+<p>The next firmware candidate adds <strong>Admin settings &gt; Factory reset</strong> on the
+touchscreen. Sign in, read the warning, tick the acknowledgement and confirm
+within 30 seconds. Cancel leaves settings unchanged.</p>
+<p>Reset clears saved controllers, groups, cues, display/network preferences, custom logo and
+panel access codes, then restarts in setup. Local Admin returns to <strong>000000</strong>;
+web access returns to the hardware-specific default. Firmware and device
+identity stay intact. PixLite playback and files are not changed.</p>
+<p>This native flow has offline verification only and is not yet installed or
+physically accepted. Export a backup first. Forgotten-code recovery still
+needs a separate release-specific procedure.</p>
+<p>Use <a href="touch-panel-updates.html">Later updates</a> for signed application updates and
+<a href="touch-panel-install.html">Initial installation</a> for the proposed USB installer.</p>
+<p>Next: <a href="touch-panel-updates.html">Later updates</a>.</p>
+</article></main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Advatek Community Labs project. <a href="get-started.html">Installation and help</a> · <a href="licences.html">Licences and credits</a></p>
+  </div></footer>
+</body>
+</html>
