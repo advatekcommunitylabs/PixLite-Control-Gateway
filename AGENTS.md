@@ -1,6 +1,6 @@
 # PixLite Control Gateway
 
-- Keep this repository private and GitHub Actions disabled. Run builds, verification and release packaging locally.
+- Run builds, verification and release packaging locally. Use GitHub Pages only for approved installer files. Keep unqualified boards gated and the historical archive private.
 - Keep target-specific onboarding, flash maps and recovery assets distinct. Never use chip identity alone to select a contact pin map or a panel image.
 - For wire protocol work use the versioned Advatek documents in `../references/advatek/protocols/`. Their README records the source revisions. Keep the original files outside this repository.
 - Keep private keys, provisioning records, controller credentials, full flash backups and captures outside the repository.

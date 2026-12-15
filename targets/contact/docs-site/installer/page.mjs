@@ -8,13 +8,19 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
  <label>Hardware <select data-board><option value="">Choose hardware</option></select></label>
  <p data-model></p>
  <p data-status role="status">Loading installation options...</p>
- <div data-install-steps hidden><label><input type="checkbox" data-confirm disabled> ${isDongle?
-   'I checked the Dongle-M MG24 label, saved a stock recovery backup and am ready to replace the ESP32 firmware and settings.':
+ <div data-install-steps hidden>
+ ${isDongle?`<ol>
+   <li><strong>Save the original firmware.</strong> Keep a recovery copy from this unit. The installer cannot make one. <a data-backup-guide target="_blank" rel="noopener" href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">How to back up</a></li>
+   <li><strong>Use USB only.</strong> Unplug Ethernet (PoE). Connect the Dongle-M directly with a USB data cable. Close other serial tools.</li>
+   <li><strong>Choose Silicon Labs CP210x</strong> when prompted. Leave whole-chip erase unchecked. Keep USB connected until you select Done.</li>
+ </ol>`:''}
+ <label><input type="checkbox" data-confirm disabled> ${isDongle?
+   'I checked the MG24 label and saved a stock recovery backup. I understand this replaces ESP32 settings and may clear pairings.':
    'I checked the board label and saved a redacted backup if already configured.'}</label>
- <p>${isDongle?'Use a USB data cable for this first install. Disconnect PoE, close other serial tools and leave the whole-chip erase option unchecked.':
-   'Keep field contacts and controller Ethernet disconnected while installing. Close Arduino Serial Monitor first. Installation choices can erase settings.'}</p></div>
+ ${isDongle?'':'<p>Keep field contacts and controller Ethernet disconnected while installing. Close Arduino Serial Monitor first. Installation choices can erase settings.</p>'}</div>
  <div data-connect></div><p data-arduino><a href="flashing-with-arduino.html">Use Arduino IDE instead</a></p>`;
  const select=root.querySelector('[data-board]'),status=root.querySelector('[data-status]'),confirm=root.querySelector('[data-confirm]'),connect=root.querySelector('[data-connect]');
+ if(isDongle&&root.dataset.dongleManual)root.querySelector('[data-backup-guide]').href=root.dataset.dongleManual+'#before-you-install';
  if(fixedBoard){
   // The gateway card already identifies the exact board and carries its fallback.
   select.closest('label').hidden=true;
@@ -31,7 +37,17 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
   const current=++epoch;clear();const board=boards.find(b=>b.id===select.value);
   root.querySelector('[data-model]').textContent=board?.name??'';
   if(!board){status.textContent='Choose your hardware. Arduino IDE remains available as the fallback.';return;}status.textContent=board.message??'Ready to prepare the selected installation.';
-  if(board.status!=='qualified'||!confirm.checked)return;
+  if(board.status!=='qualified')return;
+  if(isDongle){
+   // The CP210x uses Web Serial. WebUSB alone cannot offer the required port picker.
+   if(!window.isSecureContext||!navigator.serial?.requestPort){
+    confirm.disabled=true;
+    status.textContent='USB serial is unavailable here. Open this page over HTTPS in desktop Chrome or Edge.';
+    return;
+   }
+   status.textContent='Use desktop Chrome or Edge. Already installed? Use the setup link below to keep your settings.';
+  }
+  if(!confirm.checked)return;
   if(!available()){status.textContent='Use a browser with USB serial support over HTTPS or localhost.';return;}
   try{
    const path=new URL('./releases/'+board.id+'/release.json',import.meta.url);
@@ -103,7 +119,7 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
    };
    installEvents=new AbortController();
    document.addEventListener('pixlite-install-finished',finish,{signal:installEvents.signal});
-   status.textContent='Firmware files checked. Connect only the selected board. After installation, verify its version and web interface.';
+   status.textContent=isDongle?'Firmware files checked. Select Silicon Labs CP210x in the USB prompt.':'Firmware files checked. Connect only the selected board. After installation, verify its version and web interface.';
   }catch{if(current===epoch){clear();error();}}
  };
  select.addEventListener('change',()=>{

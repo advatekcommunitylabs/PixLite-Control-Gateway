@@ -187,3 +187,19 @@ input:not([type="checkbox"]), select {
 }
 
 .setup-page #saved-setup-title { overflow-wrap: anywhere; }
+
+/* Keep the source download accessible on direct links, below the selected device. */
+main:has(> #flash:not([hidden])) { display: flex; flex-direction: column; align-items: center; }
+main:has(> #flash:not([hidden])) > * { width: 100%; max-width: 760px; }
+main:has(> #flash:not([hidden])) > header { order: 1; margin: 0; font-size: .9rem; }
+main:has(> #flash:not([hidden])) > header > :not(:has(a)) { display: none; }
+#flash [data-install-steps] ol { padding-left: 1.5rem; }
+#flash [data-install-steps] li { margin-block: .6rem; }
+#flash [data-install-steps] label { display: flex; align-items: flex-start; gap: .6rem; padding: .9rem; background: var(--soft); border-radius: 7px; cursor: pointer; }
+#flash [data-install-steps] input { margin: .18rem 0 0; }
+#flash [data-connect]:not(:empty) { margin-top: 1rem; }
+#flash [data-connect] button { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+#flash-help { border-top: 1px solid var(--line); padding-top: .5rem; }
+#flash-title { font-size: clamp(1.3rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+#flash [data-install-steps] li { padding-left: .35rem; }
+#flash [data-install-steps] li::marker { font-weight: 700; color: var(--link); }

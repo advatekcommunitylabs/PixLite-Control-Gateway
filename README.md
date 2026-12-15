@@ -2,17 +2,17 @@
 
 Run PixLite® Mk3 scenes and playlists from a wall touchscreen, Zigbee button or wired switch. Touch Panel and Dongle-M also accept numbered OSC cues over Ethernet. Once configured, the gateway runs locally.
 
-**[Get started without writing code](docs/getting-started.md)** · [Choose your hardware](#choose-your-hardware)
+**[Install SONOFF Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Set up an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [Choose your hardware](#choose-your-hardware)
 
 ![Three paths to PixLite Mk3. A Portworld touchscreen, a Waveshare contact input, or a SONOFF Zigbee and OSC gateway sends a configured lighting cue over the local network.](docs/assets/gateway-overview.png)
 
-The shared installer is in development. The guides below show which install routes are available today and which are being tested. [Advatek Community Labs](https://www.advateklighting.com/advatek-community-labs)
+The first browser release is for **SONOFF Dongle-M with EFR32MG24** only. Use desktop Chrome or Edge and [save a recovery copy](docs/dongle-m.md#before-you-install) first. This factory install replaces ESP32 settings. [Advatek Community Labs](https://www.advateklighting.com/advatek-community-labs)
 
 ## Choose your hardware
 
 - **Wall touchscreen.** Use a **Portworld YC-SM43P** with the **395HSD** board profile. [Touch Panel setup and updates](docs/getting-started.md#touch-panel)
 - **Wired switch or relay contact.** Use a **Waveshare ESP32-S3-ETH** or **ESP32-S3-ETH-8DI-8RO**. [Contact Trigger setup](targets/contact/README.md)
-- **Zigbee button or wired OSC sender.** Use a **SONOFF Dongle-M** with **EFR32MG24**. [Dongle-M bench setup](targets/sonoff/README.md)
+- **Zigbee button or wired OSC sender.** Use a **SONOFF Dongle-M** with **EFR32MG24**. [Dongle-M setup](docs/dongle-m.md)
 
 The Waveshare boards use different inputs and firmware packages. Match the complete model name, including 8DI-8RO if present.
 
@@ -26,7 +26,7 @@ The Waveshare boards use different inputs and firmware packages. Match the compl
 
 ## Existing installations
 
-Keep using your board’s current update or recovery route during the migration. The SONOFF Dongle-M is first in line for browser installation. Touch Panel first installs and signed updates need separate approval. Both Waveshare boards have prepared Arduino downloads and illustrated upload instructions. Check availability for your exact model before connecting USB. [See installation routes and status](docs/getting-started.md#installation-routes)
+Change cues and network settings in setup without reinstalling. Touch Panel and both Waveshare USB installers remain pending. [See installation routes and status](docs/getting-started.md#installation-routes)
 
 ## Development
 

@@ -107,6 +107,32 @@ try {
   }
   assert.deepEqual(releaseFetches, [])
 
+  if (sonoffOnly) {
+    // Check the production entry points and the common mobile / non-serial case.
+    await page.goto(preview)
+    const entry = page.locator('#' + dongle + ' a.primary')
+    assert(await entry.isVisible())
+    await entry.click()
+    await page.locator('#flash [data-confirm]:enabled').waitFor()
+    assert.equal(await page.locator('esp-web-install-button').count(), 0)
+    const backup = page.locator('#flash [data-backup-guide]')
+    const guide = await browser.newPage()
+    await guide.goto(await backup.evaluate(a => a.href))
+    await guide.locator('#before-you-install').waitFor()
+    await guide.close()
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 850 })
+      await withinViewport(page)
+    }
+    const unsupported = await browser.newPage()
+    await unsupported.addInitScript(() => Object.defineProperty(navigator, 'serial', { value: undefined }))
+    await unsupported.goto(installationUrl(dongle))
+    await unsupported.getByText(/USB serial is unavailable/).waitFor()
+    assert(await unsupported.locator('#flash [data-confirm]').isDisabled())
+    assert.equal(await unsupported.locator('esp-web-install-button').count(), 0)
+    await unsupported.close()
+  }
+
   // For a staged SONOFF release use the actual catalogue and download.
   // The completion dialog remains simulated. Never request a serial port.
   for (const board of sonoffOnly ? [dongle] : espBoards) {
@@ -137,6 +163,12 @@ try {
       await qualified.locator('#flash [data-confirm]').check()
       const installer = qualified.locator('#flash esp-web-install-button')
       await installer.waitFor()
+      if (sonoffOnly) {
+        for (const width of [320, 390, 768, 1280]) {
+          await qualified.setViewportSize({ width, height: 850 })
+          await withinViewport(qualified)
+        }
+      }
       const manifest = await installer.evaluate(async element => (await fetch(element.getAttribute('manifest'))).json())
       assert.deepEqual(downloads, [board + '/release.json', ...fixture.metadata.parts.map(part => board + '/' + part.path)])
       assert.equal(manifest.new_install_prompt_erase, true)

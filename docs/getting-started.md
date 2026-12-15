@@ -6,7 +6,9 @@ Choose how you want to run lighting on your PixLite® Mk3. Match the complete ha
 
 ## Installation routes
 
-Open the [shared flashing page](../installer/index.html), choose the model on your enclosure and select **Open USB installer**. The page shows the available USB steps and recovery options for that device. After installation, configure which button, switch or tile should run each PixLite® cue.
+Browser installation is open for **SONOFF Dongle-M (EFR32MG24)** only. Read the [backup instructions](dongle-m.md#before-you-install), then choose **Open USB installer** on the [shared flashing page](../installer/index.html). If Gateway is already installed, go straight to [USB setup](../installer/setup.html).
+
+Touch Panel and both Waveshare models are pending browser qualification. Keep your current firmware. The guides below describe the separate routes for each board.
 
 ### Touch Panel
 

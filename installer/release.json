@@ -1,9 +1,12 @@
 {
   "schemaVersion": 1,
-  "packageVersion": null,
-  "sourceRevision": null,
+  "scope": "sonoff-only",
+  "packageVersion": "0.1.0-bench.1",
+  "sourceRevision": "29529c451741967fe83155ff58912b5288a73002",
   "boards": {
-    "portworld-yc-sm43p-395hsd": { "catalogSha256": null, "factorySha256": null },
-    "sonoff-dongle-m-mg24": { "catalogSha256": null, "sourceSha256": null }
+    "sonoff-dongle-m-mg24": {
+      "catalogSha256": "b0d1843fdd62b1cf60bf25fa9c5d23e9d769e59ac236723482def2bfc81286ac",
+      "sourceSha256": "e5018371e148d561b2b45ff23dd20590ebcfbcc2b62184352138ee93df185844"
+    }
   }
 }

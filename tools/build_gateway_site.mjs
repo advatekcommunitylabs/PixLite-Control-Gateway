@@ -219,6 +219,10 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
     installerHtml = installerHtml.replace('USB setup only', 'USB installation and setup')
       .replace('USB installer</span>', 'USB installer ' + release.version + '</span>')
   }
+  // Promote only a validated offer. Firmware-free previews must never imply availability.
+  if (release && !release.includesPanel) {
+    installerHtml = installerHtml.replace('<details id="sonoff-dongle-m-mg24">', '<details id="sonoff-dongle-m-mg24" open>')
+  }
   if (stock) {
     const downloads = join(install, 'downloads')
     mkdirSync(downloads)
@@ -242,7 +246,11 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
     copyFileSync(join(root, source), path)
   }
   for (const file of ['site.css', 'site.mjs']) copyFileSync(join(templates, file), join(stage, file))
-  const home = readFileSync(join(templates, 'home.html'), 'utf8').replace('<!-- gateway-availability -->', availability)
+  let home = readFileSync(join(templates, 'home.html'), 'utf8').replace('<!-- gateway-availability -->', availability)
+  if (release && !release.includesPanel) {
+    home = home.replace('href="#hardware">Choose your hardware', 'href="install/?board=sonoff-dongle-m-mg24#flash">Install SONOFF Dongle-M')
+      .replace('href="get-started.html#try-one-input">Set up your first cue', 'href="install/setup.html">Set up an installed Dongle-M')
+  }
   writeFileSync(join(stage, 'index.html'), layout('PixLite Control Gateway', 'index.html', home, customer))
   mkdirSync(join(stage, 'markdown'))
   for (const [source, route, label] of customer ? pages : [...pages, ...developerPages]) {

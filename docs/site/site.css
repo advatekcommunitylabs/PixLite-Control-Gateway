@@ -26,8 +26,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 main.wrap { padding-block: clamp(1.6rem, 5vw, 3.6rem); }
 h1, h2, h3 { color: var(--ink); line-height: 1.14; }
-h1 { font-size: clamp(2.25rem, 6.4vw, 4rem); letter-spacing: -.045em; margin: .55rem 0 1.1rem; }
-h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin: 0 0 .65rem; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.4rem); letter-spacing: normal; margin: .55rem 0 1.1rem; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin: 0 0 .65rem; letter-spacing: normal; }
 h3 { margin: 0 0 .45rem; }
 p { margin: 0 0 1rem; }
 .labs { font-weight: 700; }

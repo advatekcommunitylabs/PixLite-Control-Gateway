@@ -31,7 +31,7 @@
     <section id="flash" class="surface flash-workspace" aria-labelledby="flash-title" tabindex="-1" hidden
         data-panel-update="" data-panel-stock="">
       <a class="flash-back" href="./#hardware">Choose another device</a>
-      <h2 id="flash-title"></h2>
+      <h1 id="flash-title"></h1>
       <p id="flash-description"></p>
       <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
         <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
@@ -45,6 +45,18 @@
     <section class="hardware-grid" aria-labelledby="hardware">
       <h2 id="hardware">Gateway hardware</h2>
 
+      <details id="sonoff-dongle-m-mg24">
+        <summary><span>Zigbee and OSC</span><strong>SONOFF Dongle-M · EFR32MG24</strong><small data-dongle-state>USB setup only</small></summary>
+        <div class="board">
+          <p data-description>Check the enclosure for EFR32MG24 and SKU 6920075743227.</p>
+          <p class="links"><a class="primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a></p>
+          <p class="links" data-help>
+            <a href="setup.html">Set up an installed Dongle-M</a>
+            <a href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">Open the SONOFF hardware and recovery guide</a>
+          </p>
+        </div>
+      </details>
+
       <details id="portworld-yc-sm43p-395hsd">
         <summary><span>Touchscreen and OSC</span><strong>Portworld YC-SM43P · 395HSD</strong><small data-panel-state>USB installer pending</small></summary>
         <div class="board">
@@ -56,18 +68,6 @@
             <!-- gateway-panel-guide -->
             <!-- gateway-stock-download -->
           </div>
-        </div>
-      </details>
-
-      <details id="sonoff-dongle-m-mg24">
-        <summary><span>Zigbee and OSC</span><strong>SONOFF Dongle-M · EFR32MG24</strong><small data-dongle-state>USB setup only</small></summary>
-        <div class="board">
-          <p data-description>Check the enclosure for EFR32MG24 and SKU 6920075743227.</p>
-          <p class="links"><a class="primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a></p>
-          <p class="links" data-help>
-            <a href="setup.html">Set up an installed Dongle-M</a>
-            <a href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">Open the SONOFF hardware and recovery guide</a>
-          </p>
         </div>
       </details>
 

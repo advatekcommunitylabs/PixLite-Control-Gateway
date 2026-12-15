@@ -16,7 +16,7 @@ Open `http://127.0.0.1:8768/`. An existing Contact Trigger checkout with the loc
 
 To offer a rebuilt factory Touch Panel kit from the same page, supply its ZIP and reviewed SHA-256 using `--stock-zip` and `--stock-sha256`. The kit must include the launcher, stock installer and pinned Windows wheels so it can run offline.
 
-The source repository is private and Actions is disabled. The current site is a local preview. GitHub Pages uses an Actions deployment even with a branch source. Before sharing a public link, choose an approved publication route and publish only the reviewed site artifact and independently qualified firmware packages. [GitHub Pages deployment](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#troubleshooting-publishing-from-a-branch)
+The [Gateway installer](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/) is published from the root of `gh-pages` in this repository. Build locally and publish only the reviewed site output. Never publish a backup or a working directory. GitHub runs the [Pages deployment](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) for the branch. No build workflow is required in the repository.
 
 To check the customer journey, build a second preview with `node tools/build_gateway_site.mjs .build/customer --customer`. This excludes contributor pages, bench records and private preview packages. Firmware stays unavailable. Release builds use the same guide selection.
 
@@ -24,13 +24,13 @@ To check the customer journey, build a second preview with `node tools/build_gat
 
 ### Dongle-M first
 
-Keep the site private until the installer works with the actual board. Leave the checked-in pins unset during testing. A successful app-only update, an earlier stock restore or a simulated USB install cannot qualify a different factory image.
+Test new candidates privately on the actual board. Keep the last qualified pins unchanged until all checks pass. A successful app-only update, an earlier stock restore or a simulated USB install cannot qualify a different factory image.
 
 1. [Package the candidate](#prepare-a-dongle-m-candidate) from a recorded source revision. Complete the six checks below on that image. Keep original firmware, settings, serial captures and recovery records outside the site.
 2. After review, set the top-level `scope` in `installer/release.json` to `"sonoff-only"`. Keep schema version 1. Set the shared `packageVersion` and full `sourceRevision`. The sole entry in `boards` must be `sonoff-dongle-m-mg24`, with `catalogSha256` set to the digest of the final reviewed catalogue. Leave only `release.json` and `firmware-factory.bin` in that board's package directory.
 3. Run `node tools/build_gateway_site.mjs .build/release-site --release-dir <private-input-directory>`. Check the Dongle-M download, flash, completion and setup handoff in a desktop browser. Both panel modes and both Waveshare cards must stay unavailable for browser flashing. Building the site does not publish it.
 
-Both release scopes require the matching firmware source. Before staging, put `sonoff-source.zip` beside the board directories in the private input directory. Add its reviewed SHA-256 as `sourceSha256` next to the Dongle-M `catalogSha256`. Do not add a source archive or a backup to Git. The build never infers a smaller release from missing files. Without an explicit scope, all requirements below apply.
+Both release scopes require the matching firmware source. Before staging, put `sonoff-source.zip` beside the board directories in the private input directory. Add its reviewed SHA-256 as `sourceSha256` next to the Dongle-M `catalogSha256`. Keep the source ZIP out of the development branch. Publish it beside the firmware on gh-pages. Never commit a backup. The build never infers a smaller release from missing files. Without an explicit scope, all requirements below apply.
 
 ### Prepare the Dongle-M source download
 

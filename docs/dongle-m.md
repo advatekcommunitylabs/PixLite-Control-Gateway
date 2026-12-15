@@ -2,10 +2,27 @@
 
 Match **SONOFF Dongle-M with EFR32MG24**, SKU 6920075743227. Open the [Gateway installer](../installer/index.html#sonoff-dongle-m-mg24) in desktop Chrome or Edge.
 
-- **Gateway already installed**. Choose **Set up an installed Dongle-M**. You can change cues without flashing.
-- **First installation**. Keep a restorable copy of this unit's original ESP32 firmware. A factory install replaces settings and can clear the paired device list, even with extra whole-chip erase off. Have your switches ready to pair again. Disconnect PoE, connect a USB data cable and choose **Open USB installer**. If installation is unavailable, keep the existing firmware. Check the label and backup, select the CP210x serial adapter and leave the extra whole-chip erase unchecked. Keep USB connected until installation completes. Choose **Done** and continue to setup.
+**Gateway already installed?** Open [USB setup](../installer/setup.html) to change cues without reinstalling.
 
-The Gateway installer updates the ESP32. For the separate radio and recovery steps use the [SONOFF guide](https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/).
+## Before you install
+
+The factory install replaces ESP32 settings and can clear pairings. It leaves the MG24 radio firmware in place. Check the radio is running Zigbee Coordinator NCP using the [SONOFF guide](https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/). Stop if the model or radio mode differs.
+
+**Save a recovery copy.** The browser installer does not make this for you. Keep a full 16 MiB copy of this unit's original ESP32 flash on your computer. A settings export alone cannot restore the original firmware. Keep the copy private because it can contain passwords. If you already have a verified original copy, keep it and skip to installation.
+
+If you need a backup, ask your installer to make one or follow these steps while the original SONOFF software is still installed.
+
+1. Disconnect Ethernet. Connect only the Dongle-M by USB data cable and close any serial tools.
+2. Install [Espressif esptool v5](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html). On Windows find **Silicon Labs CP210x** under **Ports** in Device Manager.
+3. In a private folder, run `esptool --chip esp32 --port COM4 read-flash 0 ALL dongle-stock.bin`. Replace COM4 with your port. Use a new filename to preserve any existing backup.
+4. Check that [the read](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html#read-flash-contents-read-flash) completed without errors and the file contains 16,777,216 bytes. If the read fails or the size differs, stop before installing.
+
+## Install Gateway
+
+1. Open the [Gateway installer](../installer/index.html#sonoff-dongle-m-mg24) in desktop Chrome or Edge. Choose **Open USB installer**.
+2. Leave Ethernet unplugged. Check the label and backup, tick the box and choose **Connect and install**.
+3. Select **Silicon Labs CP210x**. Leave optional whole-chip erase unchecked. Keep USB connected until installation completes.
+4. Select **Done**, then **Continue to Dongle-M setup**.
 
 ## Connect your PixLite
 
