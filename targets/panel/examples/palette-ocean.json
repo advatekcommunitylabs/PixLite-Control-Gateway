@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Ocean",
+  "accent": "#2563EB",
+  "colors": [
+    { "name": "Blue", "value": "#2563EB" },
+    { "name": "Teal", "value": "#0F766E" },
+    { "name": "Neutral", "value": "#E8E8E8" }
+  ]
+}

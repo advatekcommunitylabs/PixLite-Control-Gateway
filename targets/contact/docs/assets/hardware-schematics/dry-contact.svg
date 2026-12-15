@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight dry contacts" viewBox="0 0 540 195" font-family="Forma DJR Display, Arial, sans-serif">
+  <title>Eight dry contacts</title>
+  <desc>Each passive contact connects one input DI1 through DI8 to DGND. Leave COM unused.</desc>
+  <rect x="14" y="11" width="512" height="55" fill="#353436" rx="7" stroke="none" stroke-width="1" />
+  <rect x="32" y="19" width="44" height="39" fill="#5c5b5f" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="54" cy="30" r="5" fill="#353436" />
+  <path d="M51.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="54" y="51" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">COM</text>
+  <rect x="80" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="102" cy="30" r="5" fill="#353436" />
+  <path d="M99.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="102" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DGND</text>
+  <rect x="128" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="150" cy="30" r="5" fill="#353436" />
+  <path d="M147.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="150" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI1</text>
+  <path d="M150 58V94M150 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M150 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="150" cy="94" r="4.3" fill="#353436" />
+  <circle cx="150" cy="130" r="4.3" fill="#353436" />
+  <rect x="176" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="198" cy="30" r="5" fill="#353436" />
+  <path d="M195.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="198" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI2</text>
+  <path d="M198 58V94M198 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M198 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="198" cy="94" r="4.3" fill="#353436" />
+  <circle cx="198" cy="130" r="4.3" fill="#353436" />
+  <rect x="224" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="246" cy="30" r="5" fill="#353436" />
+  <path d="M243.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="246" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI3</text>
+  <path d="M246 58V94M246 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M246 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="246" cy="94" r="4.3" fill="#353436" />
+  <circle cx="246" cy="130" r="4.3" fill="#353436" />
+  <rect x="272" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="30" r="5" fill="#353436" />
+  <path d="M291.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="294" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI4</text>
+  <path d="M294 58V94M294 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M294 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="294" cy="94" r="4.3" fill="#353436" />
+  <circle cx="294" cy="130" r="4.3" fill="#353436" />
+  <rect x="320" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="342" cy="30" r="5" fill="#353436" />
+  <path d="M339.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="342" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI5</text>
+  <path d="M342 58V94M342 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M342 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="342" cy="94" r="4.3" fill="#353436" />
+  <circle cx="342" cy="130" r="4.3" fill="#353436" />
+  <rect x="368" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="390" cy="30" r="5" fill="#353436" />
+  <path d="M387.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="390" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI6</text>
+  <path d="M390 58V94M390 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M390 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="390" cy="94" r="4.3" fill="#353436" />
+  <circle cx="390" cy="130" r="4.3" fill="#353436" />
+  <rect x="416" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="438" cy="30" r="5" fill="#353436" />
+  <path d="M435.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="438" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI7</text>
+  <path d="M438 58V94M438 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M438 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="438" cy="94" r="4.3" fill="#353436" />
+  <circle cx="438" cy="130" r="4.3" fill="#353436" />
+  <rect x="464" y="19" width="44" height="39" fill="#92af88" rx="3" stroke="none" stroke-width="1" />
+  <circle cx="486" cy="30" r="5" fill="#353436" />
+  <path d="M483.3 32.7l5.4 -5.4" stroke="#c8c7c9" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="486" y="51" font-size="12" font-weight="700" fill="#222124" text-anchor="middle">DI8</text>
+  <path d="M486 58V94M486 130V154" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M486 130l15 -29" stroke="#f15a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="486" cy="94" r="4.3" fill="#353436" />
+  <circle cx="486" cy="130" r="4.3" fill="#353436" />
+  <path d="M102 58V154H486" stroke="#353436" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="150" cy="154" r="3.3" fill="#353436" />
+  <circle cx="198" cy="154" r="3.3" fill="#353436" />
+  <circle cx="246" cy="154" r="3.3" fill="#353436" />
+  <circle cx="294" cy="154" r="3.3" fill="#353436" />
+  <circle cx="342" cy="154" r="3.3" fill="#353436" />
+  <circle cx="390" cy="154" r="3.3" fill="#353436" />
+  <circle cx="438" cy="154" r="3.3" fill="#353436" />
+  <text x="54" y="85" font-size="12" font-weight="700" fill="#5c5b5f" text-anchor="middle">Unused</text>
+  <text x="295" y="182" font-size="15" font-weight="700" fill="#353436" text-anchor="middle">Shared DGND return</text>
+</svg>

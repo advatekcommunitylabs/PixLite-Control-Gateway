@@ -1,0 +1,8 @@
+{
+  "target": "192.0.2.42",
+  "mac": "001122334455",
+  "button": "00124B0001234567",
+  "single": { "kind": "file", "file": "Welcome.scn", "loop": true },
+  "double": { "kind": "blank" },
+  "long": { "kind": "live" }
+}

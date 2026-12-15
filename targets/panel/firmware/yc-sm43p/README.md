@@ -1,0 +1,103 @@
+# YC-SM43P bench application
+
+Current offline Colour successor: full 8-bit/16-bit Fine tune and a normalized,
+nondestructive RGB dimmer. W/X remain independent. Schema 17 saves bases,
+resolution and dimmer, with the existing recovery-compatibility guard. Release 96 passed USB verification; the release 97 update was interrupted
+after its image and selection writes. Hardware is disconnected. See the
+[USB status](../../docs/developer/USB97-INTERRUPTED-AND-FINE-BACK-2026-11-17.md)
+and [offline validation record](../../docs/developer/VALIDATION-COLOUR-DIMMER-2026-11-16.md).
+
+
+Candidate 89 keeps page backgrounds opaque during menu navigation and fades
+heading text only, preventing the underlying Cues logo and content from showing
+through. Cue swipes, list feedback, wake behavior and fixed navigation remain.
+See [transition verification](../../docs/developer/VALIDATION-PAGE-TRANSITIONS-2026-11-14.md).
+This candidate is not installed.
+
+Candidate 88 consolidates native keyboards, number pads and alignment roles.
+Authenticated **Admin settings > Language** offers English (US), French (Beta)
+and Spanish (Beta), with explicit Save and schema-15 recovery compatibility.
+The cue editor now exposes Add cue beside Back; scene/playlist selection and
+confirmed removal retain the existing authenticated, output-free edit path.
+See [input and language verification](../../docs/developer/VALIDATION-INPUTS-LANGUAGE-2026-11-14.md).
+This candidate is not installed.
+
+Candidate 87 adds a global interface accent to the saved profile. Web Display
+accepts a hex colour through the picker; local Admin settings offers presets.
+Both use explicit Save. Primary control text adapts to the accent, while fixed
+cue colours, logos and lighting values remain unchanged. Existing profiles
+retain orange. A custom accent requires schema-14-compatible recovery firmware;
+this gate is enforced before writing. See
+[global accent verification](../../docs/developer/VALIDATION-GLOBAL-ACCENT-2026-11-14.md).
+This candidate is not installed.
+
+Candidate 86 adds an independently saved custom logo above web sign-in and in
+its native Cues header. Static PNG/WebP uploads are capped at 240 by 64 pixels
+and 32 KiB, with a separate 16 KiB converted-record limit. RGB565 plus alpha
+pixels use a bounded 46,080-byte PSRAM buffer outside the unchanged 96 KiB LVGL
+pool. Public reads expose only the logo; authenticated same-origin updates bind
+profile and logo revisions. Factory reset also clears the logo. See
+[custom-logo verification](../../docs/developer/VALIDATION-CUSTOM-LOGO-2026-11-14.md).
+This candidate is not installed.
+
+Candidate 85 adds authenticated **Admin settings > Factory reset**, with an
+acknowledgement, 30-second confirmation and retained reset journal. It restores
+panel settings and credentials without erasing firmware or device identity.
+The [offline validation record](../../docs/developer/VALIDATION-FACTORY-RESET-2026-11-14.md)
+describes its checks and pending physical acceptance. This candidate is not installed.
+
+Release 63 separates the factory web code (the full Ethernet MAC, without separators) from the on-device Admin default 000000. Existing custom credentials are preserved. The public MAC is predictable, and a web administrator can replace that default with a custom numeric code. See [access policy](../../docs/ADMIN-AND-CUES.md) and [validation](../../docs/developer/VALIDATION-SEPARATE-ACCESS-2026-11-12.md).
+
+This directory contains the Advatek application overlay for the Portworld YC-SM43P. It targets ESP32-S3, the Portworld 395HSD board profile, ESP-IDF 5.5.1 and LVGL 8.4.0. The separately obtained [Portworld SDK](https://github.com/portworld-solu/YC-SM43P-ESP32-S3/tree/c185ad79636da9c041f95e51bf328103464465b2) supplies the board support, component manifest, startup tuning and partition table. Run `python firmware/yc-sm43p/prepare_sdk.py <sdk-checkout>` from the Labs repository against a fresh checkout of that exact SDK commit. The tool verifies the SDK revision and clean state before applying the wired overlay.
+
+The panel workspace defaults to HTTP on port 80, with no HTTPS redirect. The touchscreen shows `http://<active-ip>`, including AutoIP addresses. Existing passcode authentication and numeric same-origin checks remain required. Local HTTP does not encrypt panel passcodes or API traffic. Controller connections also default to HTTP, with explicitly selected verified HTTPS available separately. These are candidate defaults; older installed firmware retains its own behaviour.
+
+From the Labs repository root, build the installed web bundle with `npx vite build --mode panel`, then run `node --experimental-strip-types tools/package-web-assets.mts --panel` and `npm run check:assets -- --panel`. Install the pinned Playwright Chromium for build-time logo and icon rasterization.
+
+The application requires the new `partitions.provisioned-v2.csv` map. Fresh overlay defaults select it; an existing build must change its SDK configuration explicitly. The original partition entries are preserved, and the initial migration requires wired installation after a verified full-flash backup. See the [profile storage boundary](../../docs/developer/PROFILE-STORAGE.md).
+
+The application CMake entry expects the absolute `ADVATEK_WEB_ASSETS` path to `dist/embedded` and `ADVATEK_PROFILE_IDENTITY` to a locally provisioned bench identity. With ESP-IDF 5.5.1 active, configure the prepared SDK with `idf.py -D ADVATEK_WEB_ASSETS=<path> -D ADVATEK_PROFILE_IDENTITY=<path> reconfigure` and run `idf.py build`. If the verified assets are preserved outside the source checkout, also pass `-D ADVATEK_UI_SOURCE_DIR=<source-checkout>` for the layout and artwork generators. Without that override, their source root remains two directories above the embedded assets. All pinned SVG inputs participate in artwork rebuild detection. The SDK's LVGL pin and patch tools may require a second configure after the first dependency download. Keep generated keys, certificate material, passcodes, firmware images and device captures outside the repository.
+
+The native Network editor allows an IPv4 address, subnet mask, gateway and DNS independently of the retained certificate identity. Apply starts an authenticated 120-second trial; Keep requires active interface readback before persistence. NET v2 records use storage contract 2 with an unchanged partition map. See [storage migration](../../docs/developer/PROFILE-STORAGE.md) before installing over an older candidate. Static mode now probes through the pinned lwIP ACD client before binding, defends an active address and withdraws on repeated conflict. Link reconnects re-probe before restoring it. Probe/announcement transmit failures are refused. Static rollback remains pending until actual interface readback, with the network lease retained. The protocol host runner includes the actual SDK ACD source fixture. The installed Network editor now submits the same native trial through an authenticated response-gated mailbox. Reconnect at the address shown on the touchscreen, sign in again, read status and choose Keep. Unknown command results require a fresh read before another mutation. Hostname editing, network backup import and physical conflict/restore qualification remain open.
+
+The native catalogue requires a 96 KiB LVGL heap with the SDK's built-in allocator. The overlay allocates that fixed CPU-only TLSF pool in PSRAM through LVGL's pool hook, preserving internal DMA memory for the board's RGB bounce buffers. It refuses an unbounded custom allocator or fixed external address and fails startup if the PSRAM pool cannot be allocated. The pool has application lifetime and is reused on LVGL reinitialization. In an existing SDK build that still uses 64 KiB, set `CONFIG_LV_MEM_SIZE_KILOBYTES=96` before reconfiguring. The display buffers and timing remain unchanged. See the [USB installation record](../../docs/developer/VALIDATION-USB-RELEASE54-2026-11-11.md).
+
+RGB bounce buffering also requires `CONFIG_SPIRAM_XIP_FROM_PSRAM=y`, which selects both `CONFIG_SPIRAM_FETCH_INSTRUCTIONS` and `CONFIG_SPIRAM_RODATA`. The build refuses configurations missing any of these settings. Apply the change to the actual `SDKCONFIG` file used by an existing build, including a separately selected signed-build configuration; changing defaults alone does not override it. Espressif's [ESP-IDF 5.5.1 RGB guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html#bounce-buffer-with-single-psram-frame-buffer) documents that NVS writes otherwise disable cache access needed by the display. XiP consumes additional PSRAM for code and read-only data. The candidate must still pass physical Save, reboot and display stability checks; a successful build does not demonstrate those checks. See the [native Save investigation](../../docs/developer/VALIDATION-NATIVE-SAVE-2026-11-12.md).
+
+Native Admin settings includes a Sleep screen editor for the shared wake message and automatic-sleep enablement. Its checkmark keeps a local draft; Save display settings persists it with brightness, home page and timeout. No navigation or draft edit operates controller outputs. The touch host runner includes the `sleep-settings` regression. For optional rendered host frames, set `ADVATEK_TOUCH_ARTIFACT_DIR` to a fresh, existing directory before running it and restore that environment variable afterward. Existing frame filenames are refused. Host rendering and storage fixtures are separate from physical keyboard, power-cycle and LCD acceptance.
+
+For the provisioned-identity candidate, use a separate build directory, select `partitions.provisioned-v2.csv` in its SDK configuration, and pass `-D ADVATEK_PROVISIONED_IDENTITY=ON` with no `ADVATEK_PROFILE_IDENTITY`. The app loads identity at startup from `panel_id`. The administrator verifier and legacy layout remain in the original NVS partition; subsequent profile saves use `panel_cfg`.
+
+Use the existing `provision_profile.py create` command to make a private identity directory. With the pinned ESP-IDF environment active, `provision_profile.py pack <identity-directory> <new-binary-path> <path-to-nvs_partition_gen.py>` creates its 16 KiB identity image. The packer checks the certificate's IPv4 SAN and its match to the private key. This image contains the unit's TLS key and setup code. Keep it private and separate from app release files. Wired installation of the new partition table and identity is a separate qualification step.
+
+The Ethernet ADAR responder is disabled by default. To enable it for a panel with an allocated identity, configure `ADVATEK_ADAR_FAMILY`, `ADVATEK_ADAR_OEM` and `ADVATEK_ADAR_FW_CHECK_BIT` together. Signed and unsigned Gateway builds advertise the shared numeric firmware version. The signed update sequence remains `ADVATEK_OTA_RELEASE`. Use `CONFIG_LWIP_NETBUF_RECVINFO=y` from the wired defaults so the responder can distinguish broadcast and multicast destinations. See the [Assistant qualification plan](../../docs/ADAR-RESPONDER.md#qualification-plan).
+
+The running bench panel has six simulated cue tiles per page, physical swipes and page controls, the Advatek idle screen, and an authenticated layout editor. The editor stores names, order, visibility, brightness and home page. The SPA offers a display preview of the draft. Cue action definitions still come from the bundled simulation catalogue. See the [parity checklist](../../docs/developer/PANEL-PARITY.md).
+
+The installed bench build adds authenticated, explicit Find controllers on the Ethernet LAN and web passcode rotation. The passcode verifier is salted and stored separately from cue settings. The bench provisioning code remains the first-use credential until rotation. USB boot verification passed. Live discovery and passcode rotation across a reboot still require a reachable Ethernet bench.
+
+Signed panel builds now include A4-S-compatible Assistant discovery by default when no allocated panel identity is supplied. First use enables the responder without a storage write, while an existing saved opt-out and name remain intact. The compatibility response retains this panel's real Ethernet MAC, active address and running release. This mode permits ADAR IP changes without a passcode; the existing web and native Network settings can disable it. Physical listing and network changes are separate, pending tests. See [ADAR behavior and boundaries](../../docs/ADAR-RESPONDER.md).
+
+The current overlay adds Add to draft and Save changes for discovered controllers. Up to 16 MAC-addressed entries are stored with the saved cue and display profile. The workspace reloads the roster from the panel after sign-in. ADAR supplies candidate addresses and model labels. These entries require a separate API identity and Operator-access check before they can become playback targets. HTTPS additionally requires certificate verification.
+
+Both cue editors support saved Scene/playlist, Return to Live, Blank output and Colour actions for one saved controller. Non-file actions carry no filename or repeat setting. Native execution uses the existing captured confirmation and verified mode path; editing and saving issue no output. Schema 10 retains the previous binding and record sizes and reads schema 9 without rewriting it until Save. Run `tests/check-installed-mode-cues.mts` against the installed panel build for the six synthetic browser contexts, and the native touch runner for `mode-cues` and `edit-mode-cues`. Saved Colour cues use schema 11 and an explicit layout read, preview-only selection, Use colour and Save cue. Schema 13 adds web-configured groups and per-member file/Live/Blank/Colour cues, native reviewed confirmation and paged individual results. Native Areas/direct group browsing and group intensity remain open. See [group cue validation](../../docs/developer/VALIDATION-GROUP-CUES-2026-11-12.md) and the [parity record](../../docs/developer/PANEL-PARITY.md).
+
+The native overlay automatically observes saved controllers through a single read-only worker. HTTP needs no wall-clock provisioning. The worker rotates due targets, backs off failures, retains cached media decisions and requires stable recovery before re-enabling actions. Explicit actions and network settings take priority. See the [observer boundaries and host evidence](../../docs/developer/PANEL-PARITY.md).
+
+Controller transport and NTP are saved under Network services, separately from the cue profile. Browser: sign in, open Network, then Refresh the Network services card. Touchscreen: Admin settings > Network settings > Services. Defaults are HTTP on port 80 and NTP off. Enabling NTP uses the configured server only while wired networking is available. Disabled NTP starts no SNTP client. A local server can be used on an isolated network; a DNS name requires working DNS. No browser is required for NTP startup after reboot.
+
+Explicit HTTPS selection uses port 4443 and requires a local approved CA supplied through `ADVATEK_PIXLITE_CA`, `CONFIG_MBEDTLS_HAVE_TIME_DATE` and a valid panel clock. HTTPS never falls back to HTTP after failure. The browser's Network > Read Ethernet status > Set panel clock from this computer can update the clock repeatedly, including backwards, while no controller transaction is active. Optional NTP uses the same transaction gate. HTTPS checks the saved twelve-digit MAC certificate name, trusted chain and dates. Both transports read API version, family, MAC and Operator access before the catalogue, playback state and selected diagnostic statistics. HTTP does not provide cryptographic device identity or confidentiality. Use it on a trusted network. See [transport policy and evidence limits](../../docs/developer/CONTROLLER-TLS.md).
+
+A fresh profile opens the wired setup screen with one empty cue page. The setup screen shows the current numeric HTTP address once the link, address and workspace are ready. The existing local access-code button reveals the initial code for up to 30 seconds. Saving a controller reveals the cue view. Losing Ethernet leaves a saved controller profile in place.
+
+After building the installed web bundle, run `node --experimental-strip-types tests/check-installed-discovery.mts` from the repository root. The Chromium fixture intercepts every request and supplies synthetic profile and discovery responses. The native touch harness in `tests/run-touch-host.ps1` uses the exact application source and a local LVGL 8.4 source tree. It exercises swipes across cue buttons, canceled drags, ordinary taps and wake input isolation. `tests/test_adar_wire.c` links with `core/adar_wire.c` in the gateway repository. The protocol runner also compiles the actual ADAR scanner with held Ethernet and socket methods to check multicast, limited-broadcast fallback, validated identities, exclusions, capacity and socket failures without network traffic. `tests/test_pixlite_wire.c` links with `core/pixlite_wire.c` in the gateway repository and the SDK's cJSON.
+
+Run `node --experimental-strip-types tests/check-installed-observations.mts` for the shared native-state preview fixture in Chromium, Firefox and WebKit. It intercepts authenticated snapshot reads and checks connection captions, retained missing cues, restoration and cancellation while the preview is hidden. It issues no device requests or output commands. The native Devices list and web preview use the same display-task observations; physical network timing and display behaviour still require the isolated bench.
+
+The next native Colour candidate adds a local wheel, RGB presets and bounded RGB/W/X sliders for one controller. Opening or editing it sends no output. Apply captures the values for confirmation, then rechecks the controller identity and current pixel type/layout before one explicit 8-bit Color request. The schema 8 shared profile stores Colour page visibility and explicit white-role mapping. Unassigned W/X remains raw; assigned RGBWX uses Warm white and Cool white labels with the configured physical order. Installed Display and PixLites edits and configuration backups use that same profile. Run the protocol host suite for storage, wire and verification cases, and the touch host suite for the `colour-page` fixture. Schema 11 adds saved single-controller Colour cues through selection-only web and native editors. Groups and complete palette parity remain separate work. See the [Colour increment and remaining acceptance](../../docs/developer/PANEL-PARITY.md).
+
+Run `node --experimental-strip-types tests/check-installed-colour.mts` against a freshly built panel bundle for the installed Colour controls and display-preview fixture. It intercepts every request, tests desktop and mobile widths in Chromium, Firefox and WebKit, and never contacts devices. The explicit layout read shares `/api/controllers/verify` with the `X-Advatek-Colour-Layout` selector and remains read-only. Colour Apply uses `/api/controllers/play` with a captured pixel type and physical channel array; the controller identity and layout are rechecked before sending. HTTPS remains unavailable without approved controller trust and a valid clock; HTTP does not require them.
+
+Run `node --experimental-strip-types tests/check-installed-intensity.mts` for explicit installed intensity reads and confirmed Apply/Release on both surfaces. The `X-Advatek-Intensity` read selector cannot be combined with the Colour or native-credential selector. Intensity requests reuse the native foreground verification, single-write and readback path. Colour and intensity share one installed-control implementation for session binding, expiry, captured confirmation and cancellation. The host fixtures cover all three browsers at desktop and mobile widths, including late responses and slider drags across Apply; no device traffic is sent.
+
+Schema 9 adds cue appearance to the shared layout: eight licensed PrimeIcons choices, theme accent and a fixed six-digit colour. The web cue editor and preview use those saved values. Local Admin > Configure cues > Style edits the same draft, with separate Use style and Save cue steps. The style view releases and restores the cue editor to stay within the existing LVGL heap. Cancel, expiry and sign-out discard uncommitted style changes. Migration retains earlier icons and accents, and saves use a new NVS key without rewriting older records. Run `tests/check-installed-cue-style.mts` with the Node TypeScript command for intercepted desktop/mobile browser checks. Native heap, stored-profile and touch checks remain host evidence until verified on the panel. Palette import and complete appearance parity are still open.

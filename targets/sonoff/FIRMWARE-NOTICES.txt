@@ -1,0 +1,41 @@
+PixLite Control Gateway for SONOFF Dongle-M EFR32MG24
+
+The combined ESP32 application and USB recovery firmware are distributed
+under the GNU General Public License version 3 only (GPL-3.0-only).
+Tasmota is by Theo Arends and contributors. See Tasmota/LICENSE.txt and
+the original copyright notices in the sources. Advatek Community Labs
+modified Tasmota for the Gateway. BUILD.txt identifies the source date,
+upstream revisions, firmware hash and build commands. This software is
+provided without warranty as described in the GPL.
+
+The changes include the ESP32 board configuration, USB recovery and boot
+selection, build hooks, network and TLS integration, Zigbee receive hooks,
+the embedded web interface and PixLite control. The two board configuration
+headers are GPL-3.0-only. Original MIT components retain Gateway/LICENSE.
+The separate Silicon Labs MG24 radio firmware is not included.
+
+Selected components in the prepared Tasmota tree
+
+* cJSON, Copyright (c) 2009-2017 Dave Gamble and cJSON contributors.
+  MIT. See cJSON/LICENSE.
+* jsmn, Copyright (c) 2010 Serge Zaitsev. MIT. See the notice in
+  Tasmota/lib/default/jsmn-shadinger-1.0/src/jsmn.h.
+* base64, Copyright (c) 2016 Densaugeo. MIT. See
+  Tasmota/lib/default/base64-1.1.1/LICENSE.
+* TasmotaPubSub, Nicholas O'Leary, Theo Arends and Tasmota contributors.
+  MIT. See Tasmota/lib/default/TasmotaPubSub/LICENSE.txt.
+* Unishox, Siara Logics. Apache License 2.0. See LICENSES/Apache-2.0.txt.
+* BearSSL, Thomas Pornin. See the individual notices under
+  Tasmota/lib/lib_ssl/bearssl-esp8266.
+* The modified WiFiClientSecureLightBearSSL files in tls_mini retain
+  Earle F. Philhower, III's GNU Lesser General Public License version
+  2.1 or later terms. See LICENSES/LGPL-2.1.txt.
+
+The build also uses Arduino-ESP32, ESP-IDF and Espressif components
+resolved by PlatformIO. See SDK-NOTICES.txt for the component versions,
+individual credits and GCC Runtime Library Exception. The Xtensa toolchain
+supplies the C library notices in LICENSES/picolibc.txt.
+The inclusion of SDK sources does not imply every library is linked.
+
+The Advatek marks and artwork are subject to the brand notice in
+Gateway/installer/brand-notice.txt. No trademark licence is granted.

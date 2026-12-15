@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["tools/**/*.mts", "tools/**/*.cts", "vite.config.mts", "vite.usb.config.mts", "tests/usb-installer.test.mts", "tests/usb-port.ts",
+    "tests/check-installed-gateway.mts", "tests/check-installed-group-cues.mts",
+    "tests/check-installed-osc.mts", "tests/check-installed-discovery.mts", "mock/env.d.ts"]
+}

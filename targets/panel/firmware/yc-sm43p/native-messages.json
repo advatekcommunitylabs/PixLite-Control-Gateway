@@ -1,0 +1,1234 @@
+{
+  "Labs default": {
+    "fr": "Image Labs par défaut",
+    "es": "Imagen de Labs"
+  },
+  "Screensaver artwork": {
+    "fr": "Image de l’économiseur",
+    "es": "Imagen del salvapantallas"
+  },
+  "Custom image": {
+    "fr": "Image personnalisée",
+    "es": "Imagen personalizada"
+  },
+  "Save screensaver": {
+    "fr": "Enregistrer l’image",
+    "es": "Guardar imagen"
+  },
+  "Screensaver saved.": {
+    "fr": "Économiseur d’écran enregistré.",
+    "es": "Salvapantallas guardado."
+  },
+  "Screensaver could not be saved.": {
+    "fr": "Impossible d’enregistrer l’économiseur d’écran.",
+    "es": "No se pudo guardar el salvapantallas."
+  },
+  "Language": {
+    "fr": "Langue",
+    "es": "Idioma"
+  },
+  "Admin settings": {
+    "fr": "Administration",
+    "es": "Administración"
+  },
+  "Save or discard display changes first.": {
+    "fr": "Enregistrez ou annulez les réglages d’abord.",
+    "es": "Guarde o descarte primero los ajustes."
+  },
+  "Choose a language, then Save.": {
+    "fr": "Choisissez une langue, puis Enregistrer.",
+    "es": "Elija un idioma y pulse Guardar."
+  },
+  "Screen brightness %u%%": {
+    "fr": "Luminosité de l’écran : %u%%",
+    "es": "Brillo de la pantalla: %u%%"
+  },
+  "Display settings saved": {
+    "fr": "Réglages enregistrés",
+    "es": "Ajustes guardados"
+  },
+  "Preview only. Save to keep changes.": {
+    "fr": "Aperçu. Enregistrez pour conserver.",
+    "es": "Vista previa. Guarde los cambios."
+  },
+  "Adjust display settings, then save": {
+    "fr": "Réglez l’affichage, puis enregistrez",
+    "es": "Ajuste la pantalla y guarde"
+  },
+  "Accent colour": {
+    "fr": "Couleur d’accent",
+    "es": "Color de acento"
+  },
+  "Saved colour": {
+    "fr": "Couleur enregistrée",
+    "es": "Color guardado"
+  },
+  "Teal": {
+    "fr": "Bleu-vert",
+    "es": "Verde azulado"
+  },
+  "Violet": {
+    "fr": "Violet",
+    "es": "Violeta"
+  },
+  "Silver": {
+    "fr": "Argent",
+    "es": "Plata"
+  },
+  "Select a cue": {
+    "fr": "Choisissez une commande",
+    "es": "Seleccione una acción"
+  },
+  "Unlock panel": {
+    "fr": "Déverrouiller le panneau",
+    "es": "Desbloquear el panel"
+  },
+  "Saving language": {
+    "fr": "Enregistrement de la langue",
+    "es": "Guardando idioma"
+  },
+  "Update recovery firmware first.": {
+    "fr": "Mettez d’abord à jour le firmware de secours.",
+    "es": "Actualice primero el firmware de recuperación."
+  },
+  "Auto sleep": {
+    "fr": "Veille auto",
+    "es": "Reposo automático"
+  },
+  "Save display settings": {
+    "fr": "Enregistrer l’affichage",
+    "es": "Guardar pantalla"
+  },
+  "Enable automatic sleep": {
+    "fr": "Activer la veille automatique",
+    "es": "Activar reposo automático"
+  },
+  "Wake message": {
+    "fr": "Message de réveil",
+    "es": "Mensaje al despertar"
+  },
+  "Enter the device Admin code": {
+    "fr": "Saisissez le code admin du panneau",
+    "es": "Introduzca el código de administrador"
+  },
+  "Enter the touchscreen passcode": {
+    "fr": "Saisissez le code de déverrouillage",
+    "es": "Introduzca el código de desbloqueo"
+  },
+  "Enter six to eight digits": {
+    "fr": "Saisissez six à huit chiffres",
+    "es": "Introduzca de seis a ocho dígitos"
+  },
+  "Enter four to eight digits": {
+    "fr": "Saisissez quatre à huit chiffres",
+    "es": "Introduzca de cuatro a ocho dígitos"
+  },
+  "Checking passcode": {
+    "fr": "Vérification du code",
+    "es": "Comprobando código"
+  },
+  "Passcode refused": {
+    "fr": "Code refusé",
+    "es": "Código rechazado"
+  },
+  "Administrator signed in": {
+    "fr": "Administrateur connecté",
+    "es": "Administrador autenticado"
+  },
+  "Administrator access unavailable": {
+    "fr": "Accès administrateur indisponible",
+    "es": "Acceso de administrador no disponible"
+  },
+  "Touchscreen unlock unavailable": {
+    "fr": "Déverrouillage indisponible",
+    "es": "Desbloqueo no disponible"
+  },
+  "Touchscreen passcode unavailable. Use web Admin settings.": {
+    "fr": "Code indisponible. Utilisez l’administration web.",
+    "es": "Código no disponible. Use la administración web."
+  },
+  "Wait 30 seconds before trying again": {
+    "fr": "Patientez 30 secondes avant de réessayer",
+    "es": "Espere 30 segundos antes de reintentar"
+  },
+  "Cue label": {
+    "fr": "Nom de commande",
+    "es": "Nombre de acción"
+  },
+  "Cue appearance": {
+    "fr": "Style de commande",
+    "es": "Estilo de acción"
+  },
+  "Choose cue media": {
+    "fr": "Choisir le média",
+    "es": "Elegir contenido"
+  },
+  "Choose scene or playlist": {
+    "fr": "Choisir une scène ou une liste",
+    "es": "Elegir escena o lista"
+  },
+  "Add cue": {
+    "fr": "Ajouter une commande",
+    "es": "Añadir acción"
+  },
+  "Remove cue": {
+    "fr": "Supprimer la commande",
+    "es": "Eliminar acción"
+  },
+  "Remove saved cue?": {
+    "fr": "Supprimer cette commande ?",
+    "es": "¿Eliminar esta acción?"
+  },
+  "Cue removed": {
+    "fr": "Commande supprimée",
+    "es": "Acción eliminada"
+  },
+  "Cue saved": {
+    "fr": "Commande enregistrée",
+    "es": "Acción guardada"
+  },
+  "Saving cue": {
+    "fr": "Enregistrement de la commande",
+    "es": "Guardando acción"
+  },
+  "Removing cue": {
+    "fr": "Suppression de la commande",
+    "es": "Eliminando acción"
+  },
+  "Use selection": {
+    "fr": "Utiliser la sélection",
+    "es": "Usar selección"
+  },
+  "Use style": {
+    "fr": "Utiliser ce style",
+    "es": "Usar estilo"
+  },
+  "Use action": {
+    "fr": "Utiliser cette action",
+    "es": "Usar acción"
+  },
+  "Changes take effect after Save cue": {
+    "fr": "Les changements s’appliquent après enregistrement",
+    "es": "Los cambios se aplican al guardar la acción"
+  },
+  "Choose Use style, then Save cue": {
+    "fr": "Utilisez ce style, puis enregistrez la commande",
+    "es": "Use el estilo y guarde la acción"
+  },
+  "Choose media, then Save cue": {
+    "fr": "Choisissez un média, puis enregistrez",
+    "es": "Elija contenido y guarde la acción"
+  },
+  "Choose media or an action, then Save cue.": {
+    "fr": "Choisissez un média ou une action, puis enregistrez.",
+    "es": "Elija contenido o una acción y guarde."
+  },
+  "Use the checkmark to keep this label in the draft.": {
+    "fr": "La coche conserve le nom dans le brouillon.",
+    "es": "La marca conserva el nombre en el borrador."
+  },
+  "Use 1 to 24 characters without spaces at either end.": {
+    "fr": "Utilisez 1 à 24 caractères, sans espaces aux extrémités.",
+    "es": "Use de 1 a 24 caracteres, sin espacios al principio ni al final."
+  },
+  "Use 1 to 40 characters. No leading or trailing spaces.": {
+    "fr": "Utilisez 1 à 40 caractères, sans espaces aux extrémités.",
+    "es": "Use de 1 a 40 caracteres, sin espacios al principio ni al final."
+  },
+  "Enter a name of 1 to 32 English characters.": {
+    "fr": "Saisissez un nom de 1 à 32 caractères ASCII.",
+    "es": "Introduzca un nombre de 1 a 32 caracteres ASCII."
+  },
+  "Profile changed. Reopen Admin settings.": {
+    "fr": "Profil modifié. Rouvrez l’administration.",
+    "es": "Perfil modificado. Vuelva a abrir Administración."
+  },
+  "Could not save. Reopen Admin settings.": {
+    "fr": "Échec de l’enregistrement. Rouvrez l’administration.",
+    "es": "No se pudo guardar. Vuelva a abrir Administración."
+  },
+  "Saving display settings": {
+    "fr": "Enregistrement de l’affichage",
+    "es": "Guardando ajustes de pantalla"
+  },
+  "Could not start save": {
+    "fr": "Impossible de démarrer l’enregistrement",
+    "es": "No se pudo iniciar el guardado"
+  },
+  "Remove confirmation expired": {
+    "fr": "Confirmation de suppression expirée",
+    "es": "Confirmación de eliminación caducada"
+  },
+  "Edits take effect only after Save.": {
+    "fr": "Les modifications s’appliquent après enregistrement.",
+    "es": "Los cambios se aplican al guardar."
+  },
+  "Checking controller and media": {
+    "fr": "Vérification du contrôleur et du média",
+    "es": "Comprobando controlador y contenido"
+  },
+  "Checking controller and output": {
+    "fr": "Vérification du contrôleur et de la sortie",
+    "es": "Comprobando controlador y salida"
+  },
+  "Checking controller mode": {
+    "fr": "Vérification du mode du contrôleur",
+    "es": "Comprobando modo del controlador"
+  },
+  "Checking controller and pixel layout": {
+    "fr": "Vérification du contrôleur et des canaux",
+    "es": "Comprobando controlador y canales"
+  },
+  "Reading controller catalogue": {
+    "fr": "Lecture du catalogue",
+    "es": "Leyendo catálogo del controlador"
+  },
+  "Reading controller mode": {
+    "fr": "Lecture du mode du contrôleur",
+    "es": "Leyendo modo del controlador"
+  },
+  "Reading controller intensity": {
+    "fr": "Lecture de l’intensité",
+    "es": "Leyendo intensidad del controlador"
+  },
+  "Reading controller diagnostics": {
+    "fr": "Lecture du diagnostic",
+    "es": "Leyendo diagnóstico del controlador"
+  },
+  "Reading controller power and fuse status": {
+    "fr": "Lecture de la puissance et des fusibles",
+    "es": "Leyendo potencia y fusibles"
+  },
+  "Reading pixel layout": {
+    "fr": "Lecture des canaux de pixels",
+    "es": "Leyendo canales de píxeles"
+  },
+  "Wait for the current operation to finish.": {
+    "fr": "Attendez la fin de l’opération.",
+    "es": "Espere a que finalice la operación."
+  },
+  "Wait for the controller action, then refresh": {
+    "fr": "Attendez la fin de l’action, puis actualisez",
+    "es": "Espere a que finalice la acción y actualice"
+  },
+  "Panel busy. Finish the pending operation first.": {
+    "fr": "Panneau occupé. Terminez l’opération en cours.",
+    "es": "Panel ocupado. Termine la operación pendiente."
+  },
+  "Controller access unavailable in this build.": {
+    "fr": "Accès au contrôleur indisponible dans cette version.",
+    "es": "Acceso al controlador no disponible en esta versión."
+  },
+  "Enable touchscreen credentials in PixLites": {
+    "fr": "Autorisez l’accès du panneau dans PixLites",
+    "es": "Habilite el acceso del panel en PixLites"
+  },
+  "Controller reconnecting. Wait for stable readback.": {
+    "fr": "Reconnexion. Attendez une lecture stable.",
+    "es": "Reconectando. Espere una lectura estable."
+  },
+  "Controller has no microSD card": {
+    "fr": "Le contrôleur n’a pas de carte microSD",
+    "es": "El controlador no tiene tarjeta microSD"
+  },
+  "No microSD card. Showing cached media.": {
+    "fr": "Pas de microSD. Médias en cache uniquement.",
+    "es": "Sin microSD. Se muestra contenido en caché."
+  },
+  "Could not refresh. Showing cached media.": {
+    "fr": "Actualisation impossible. Médias en cache.",
+    "es": "No se pudo actualizar. Contenido en caché."
+  },
+  "Catalogue incomplete. Cached media only.": {
+    "fr": "Catalogue incomplet. Médias en cache uniquement.",
+    "es": "Catálogo incompleto. Solo contenido en caché."
+  },
+  "Catalogue incomplete. Refresh when ready.": {
+    "fr": "Catalogue incomplet. Actualisez quand il est prêt.",
+    "es": "Catálogo incompleto. Actualice cuando esté listo."
+  },
+  "Cached: no playlists": {
+    "fr": "Cache : aucune liste",
+    "es": "Caché: sin listas"
+  },
+  "Cached: no scenes": {
+    "fr": "Cache : aucune scène",
+    "es": "Caché: sin escenas"
+  },
+  "No visible cues": {
+    "fr": "Aucune commande visible",
+    "es": "No hay acciones visibles"
+  },
+  "No visible scenes": {
+    "fr": "Aucune scène visible",
+    "es": "No hay escenas visibles"
+  },
+  "No visible playlists": {
+    "fr": "Aucune liste visible",
+    "es": "No hay listas visibles"
+  },
+  "Refreshing cached media": {
+    "fr": "Actualisation des médias en cache",
+    "es": "Actualizando contenido en caché"
+  },
+  "Waiting for previous catalogue read": {
+    "fr": "Fin de la lecture précédente en attente",
+    "es": "Esperando la lectura anterior del catálogo"
+  },
+  "Refresh to read the catalogue": {
+    "fr": "Actualisez pour lire le catalogue",
+    "es": "Actualice para leer el catálogo"
+  },
+  "Refresh to read the selected controller.": {
+    "fr": "Actualisez pour lire le contrôleur sélectionné.",
+    "es": "Actualice para leer el controlador seleccionado."
+  },
+  "Refresh to read controller diagnostics.": {
+    "fr": "Actualisez pour lire le diagnostic.",
+    "es": "Actualice para leer el diagnóstico."
+  },
+  "Refresh to read controller power and fuse status.": {
+    "fr": "Actualisez pour lire la puissance et les fusibles.",
+    "es": "Actualice para leer potencia y fusibles."
+  },
+  "Mode unavailable. Refresh to read.": {
+    "fr": "Mode indisponible. Actualisez.",
+    "es": "Modo no disponible. Actualice."
+  },
+  "Readings expired. Refresh for a new sample.": {
+    "fr": "Lectures expirées. Actualisez.",
+    "es": "Lecturas caducadas. Actualice."
+  },
+  "Readings unavailable. Refresh for a new sample.": {
+    "fr": "Lectures indisponibles. Actualisez.",
+    "es": "Lecturas no disponibles. Actualice."
+  },
+  "Ethernet disconnected. Check cable and refresh.": {
+    "fr": "Ethernet déconnecté. Vérifiez le câble et actualisez.",
+    "es": "Ethernet desconectado. Revise el cable y actualice."
+  },
+  "Ethernet disconnected. Refresh after reconnecting.": {
+    "fr": "Ethernet déconnecté. Actualisez après reconnexion.",
+    "es": "Ethernet desconectado. Actualice al reconectar."
+  },
+  "Ethernet disconnected. Showing cached media.": {
+    "fr": "Ethernet déconnecté. Médias en cache.",
+    "es": "Ethernet desconectado. Contenido en caché."
+  },
+  "Playback blocked before sending": {
+    "fr": "Lecture bloquée avant envoi",
+    "es": "Reproducción bloqueada antes del envío"
+  },
+  "Playback confirmation expired or changed": {
+    "fr": "Confirmation de lecture expirée ou modifiée",
+    "es": "Confirmación de reproducción caducada o modificada"
+  },
+  "Playback outcome unknown. Check controller.": {
+    "fr": "Résultat inconnu. Vérifiez le contrôleur.",
+    "es": "Resultado desconocido. Revise el controlador."
+  },
+  "Accepted. Playback could not be verified.": {
+    "fr": "Accepté. La lecture n’a pas pu être vérifiée.",
+    "es": "Aceptado. No se pudo verificar la reproducción."
+  },
+  "Controller refused playback": {
+    "fr": "Lecture refusée par le contrôleur",
+    "es": "El controlador rechazó la reproducción"
+  },
+  "Colour action blocked before sending": {
+    "fr": "Couleur bloquée avant envoi",
+    "es": "Color bloqueado antes del envío"
+  },
+  "Colour confirmation expired or changed": {
+    "fr": "Confirmation de couleur expirée ou modifiée",
+    "es": "Confirmación de color caducada o modificada"
+  },
+  "Colour outcome unknown. Check controller.": {
+    "fr": "Résultat couleur inconnu. Vérifiez le contrôleur.",
+    "es": "Resultado de color desconocido. Revise el controlador."
+  },
+  "Accepted. Colour readback did not match.": {
+    "fr": "Accepté. La couleur lue ne correspond pas.",
+    "es": "Aceptado. La lectura de color no coincide."
+  },
+  "Controller refused colour change": {
+    "fr": "Changement de couleur refusé",
+    "es": "Cambio de color rechazado"
+  },
+  "Intensity action blocked before sending": {
+    "fr": "Intensité bloquée avant envoi",
+    "es": "Intensidad bloqueada antes del envío"
+  },
+  "Intensity confirmation expired or changed": {
+    "fr": "Confirmation d’intensité expirée ou modifiée",
+    "es": "Confirmación de intensidad caducada o modificada"
+  },
+  "Intensity outcome unknown. Refresh before another change.": {
+    "fr": "Résultat inconnu. Actualisez avant tout changement.",
+    "es": "Resultado desconocido. Actualice antes de otro cambio."
+  },
+  "Intensity readback unavailable": {
+    "fr": "Lecture d’intensité indisponible",
+    "es": "Lectura de intensidad no disponible"
+  },
+  "Accepted. Intensity readback did not match.": {
+    "fr": "Accepté. L’intensité lue ne correspond pas.",
+    "es": "Aceptado. La lectura de intensidad no coincide."
+  },
+  "Controller refused intensity change": {
+    "fr": "Changement d’intensité refusé",
+    "es": "Cambio de intensidad rechazado"
+  },
+  "Could not start playback": {
+    "fr": "Impossible de démarrer la lecture",
+    "es": "No se pudo iniciar la reproducción"
+  },
+  "Could not start colour action": {
+    "fr": "Impossible de démarrer le changement de couleur",
+    "es": "No se pudo iniciar el cambio de color"
+  },
+  "Could not start intensity action": {
+    "fr": "Impossible de démarrer le changement d’intensité",
+    "es": "No se pudo iniciar el cambio de intensidad"
+  },
+  "Could not start controller read": {
+    "fr": "Impossible de lire le contrôleur",
+    "es": "No se pudo iniciar la lectura del controlador"
+  },
+  "Group member unavailable": {
+    "fr": "Membre du groupe indisponible",
+    "es": "Miembro del grupo no disponible"
+  },
+  "Group member unavailable. Check PixLites.": {
+    "fr": "Membre indisponible. Vérifiez PixLites.",
+    "es": "Miembro no disponible. Revise PixLites."
+  },
+  "Group has unconfirmed members. See results.": {
+    "fr": "Certains membres ne sont pas confirmés. Voir les résultats.",
+    "es": "Hay miembros sin confirmar. Consulte los resultados."
+  },
+  "Group readbacks confirmed. See member results.": {
+    "fr": "Lectures du groupe confirmées. Voir les résultats.",
+    "es": "Lecturas del grupo confirmadas. Consulte los resultados."
+  },
+  "Confirm group": {
+    "fr": "Confirmer le groupe",
+    "es": "Confirmar grupo"
+  },
+  "Review next member": {
+    "fr": "Examiner le membre suivant",
+    "es": "Revisar siguiente miembro"
+  },
+  "Next member": {
+    "fr": "Membre suivant",
+    "es": "Siguiente miembro"
+  },
+  "Group Colour layouts or white roles differ. Edit the cue.": {
+    "fr": "Canaux ou rôles du blanc différents. Modifiez la commande.",
+    "es": "Canales o funciones del blanco distintos. Edite la acción."
+  },
+  "Saved Colour unavailable. Edit the cue.": {
+    "fr": "Couleur enregistrée indisponible. Modifiez la commande.",
+    "es": "Color guardado no disponible. Edite la acción."
+  },
+  "White channel mapping changed. Edit the Colour cue.": {
+    "fr": "Rôles du blanc modifiés. Modifiez la commande.",
+    "es": "Cambió la asignación del blanco. Edite la acción de color."
+  },
+  "File unavailable. Refresh the controller catalogue.": {
+    "fr": "Fichier indisponible. Actualisez le catalogue.",
+    "es": "Archivo no disponible. Actualice el catálogo."
+  },
+  "Group file unavailable. Refresh each controller catalogue.": {
+    "fr": "Fichier de groupe indisponible. Actualisez chaque catalogue.",
+    "es": "Archivo del grupo no disponible. Actualice cada catálogo."
+  },
+  "Map every group member in Panel pages.": {
+    "fr": "Associez chaque membre dans Pages du panneau.",
+    "es": "Asigne cada miembro en Páginas del panel."
+  },
+  "Cue controller is unavailable": {
+    "fr": "Contrôleur de la commande indisponible",
+    "es": "Controlador de la acción no disponible"
+  },
+  "Cue playback is unavailable": {
+    "fr": "Lecture de commande indisponible",
+    "es": "Reproducción de acción no disponible"
+  },
+  "Repeat: Play once": {
+    "fr": "Répéter : une fois",
+    "es": "Repetir: una vez"
+  },
+  "8-bit preview values (0-255)": {
+    "fr": "Valeurs d’aperçu 8 bits (0-255)",
+    "es": "Valores de vista previa de 8 bits (0-255)"
+  },
+  "Sliders only": {
+    "fr": "Curseurs uniquement",
+    "es": "Solo deslizadores"
+  },
+  "Powered-output monitoring unavailable on this controller": {
+    "fr": "Suivi des sorties alimentées indisponible",
+    "es": "Supervisión de salidas alimentadas no disponible"
+  },
+  "Fuse unavailable": {
+    "fr": "Fusible indisponible",
+    "es": "Fusible no disponible"
+  },
+  "ADAR discovery": {
+    "fr": "Découverte ADAR",
+    "es": "Descubrimiento ADAR"
+  },
+  "ADAR settings unavailable": {
+    "fr": "Réglages ADAR indisponibles",
+    "es": "Ajustes de ADAR no disponibles"
+  },
+  "Show in Advatek Assistant": {
+    "fr": "Visible dans Advatek Assistant",
+    "es": "Mostrar en Advatek Assistant"
+  },
+  "Saved. Close settings before using Assistant.": {
+    "fr": "Enregistré. Fermez les réglages avant Assistant.",
+    "es": "Guardado. Cierre los ajustes antes de usar Assistant."
+  },
+  "Saving discovery settings...": {
+    "fr": "Enregistrement de la découverte...",
+    "es": "Guardando ajustes de descubrimiento..."
+  },
+  "Unconfirmed. Close and reopen ADAR settings.": {
+    "fr": "Non confirmé. Fermez et rouvrez les réglages ADAR.",
+    "es": "Sin confirmar. Cierre y vuelva a abrir los ajustes de ADAR."
+  },
+  "Automatic Ethernet restore failed": {
+    "fr": "Échec de la restauration Ethernet",
+    "es": "Falló la restauración automática de Ethernet"
+  },
+  "Address in use. Choose a different address.": {
+    "fr": "Adresse utilisée. Choisissez-en une autre.",
+    "es": "Dirección en uso. Elija otra."
+  },
+  "Address in use. Confirmed settings restored.": {
+    "fr": "Adresse utilisée. Réglages confirmés restaurés.",
+    "es": "Dirección en uso. Ajustes confirmados restaurados."
+  },
+  "Address check failed. Confirmed settings restored.": {
+    "fr": "Échec du contrôle d’adresse. Réglages restaurés.",
+    "es": "Falló la comprobación. Ajustes restaurados."
+  },
+  "Address check failed. Edit Network settings.": {
+    "fr": "Échec du contrôle d’adresse. Modifiez le réseau.",
+    "es": "Falló la comprobación. Edite los ajustes de red."
+  },
+  "Change refused. Confirmed settings restored.": {
+    "fr": "Modification refusée. Réglages restaurés.",
+    "es": "Cambio rechazado. Ajustes restaurados."
+  },
+  "Check the IPv4 address, mask, gateway and DNS.": {
+    "fr": "Vérifiez l’adresse IPv4, le masque, la passerelle et le DNS.",
+    "es": "Revise dirección IPv4, máscara, puerta de enlace y DNS."
+  },
+  "Check the wired connection before keeping settings": {
+    "fr": "Vérifiez la connexion avant de conserver les réglages",
+    "es": "Revise la conexión antes de conservar los ajustes"
+  },
+  "Confirmed Ethernet settings restored": {
+    "fr": "Réglages Ethernet confirmés restaurés",
+    "es": "Ajustes de Ethernet confirmados restaurados"
+  },
+  "Could not start Ethernet change.": {
+    "fr": "Impossible de modifier Ethernet.",
+    "es": "No se pudo iniciar el cambio de Ethernet."
+  },
+  "Enter four decimal octets without leading zeros.": {
+    "fr": "Saisissez quatre octets décimaux, sans zéros initiaux.",
+    "es": "Introduzca cuatro octetos decimales sin ceros iniciales."
+  },
+  "Enter the IPv4 address.": {
+    "fr": "Saisissez l’adresse IPv4.",
+    "es": "Introduzca la dirección IPv4."
+  },
+  "Enter the subnet mask.": {
+    "fr": "Saisissez le masque de sous-réseau.",
+    "es": "Introduzca la máscara de subred."
+  },
+  "Leave blank if unused.": {
+    "fr": "Laissez vide si inutilisé.",
+    "es": "Déjelo vacío si no se utiliza."
+  },
+  "Ethernet IPv4": {
+    "fr": "IPv4 Ethernet",
+    "es": "IPv4 de Ethernet"
+  },
+  "Ethernet settings kept": {
+    "fr": "Réglages Ethernet conservés",
+    "es": "Ajustes de Ethernet conservados"
+  },
+  "Ethernet unavailable": {
+    "fr": "Ethernet indisponible",
+    "es": "Ethernet no disponible"
+  },
+  "Ethernet: no link": {
+    "fr": "Ethernet : aucune liaison",
+    "es": "Ethernet: sin enlace"
+  },
+  "Ethernet: waiting for an address": {
+    "fr": "Ethernet : adresse en attente",
+    "es": "Ethernet: esperando dirección"
+  },
+  "Waiting for an Ethernet address": {
+    "fr": "Adresse Ethernet en attente",
+    "es": "Esperando dirección de Ethernet"
+  },
+  "Assistant IP change in progress.": {
+    "fr": "Modification IP par Assistant en cours.",
+    "es": "Cambio de IP por Assistant en curso."
+  },
+  "Browser trial. Confirm in the web interface.": {
+    "fr": "Essai via navigateur. Confirmez dans l’interface web.",
+    "es": "Prueba del navegador. Confirme en la interfaz web."
+  },
+  "Restore failed. Choose Roll back to try again.": {
+    "fr": "Échec de restauration. Choisissez Rétablir pour réessayer.",
+    "es": "Falló la restauración. Elija Revertir para reintentar."
+  },
+  "Restoring confirmed Ethernet settings...": {
+    "fr": "Restauration des réglages Ethernet confirmés...",
+    "es": "Restaurando ajustes de Ethernet confirmados..."
+  },
+  "Saved Ethernet settings could not be applied": {
+    "fr": "Impossible d’appliquer les réglages Ethernet",
+    "es": "No se pudieron aplicar los ajustes de Ethernet"
+  },
+  "Saved Ethernet settings could not be read": {
+    "fr": "Impossible de lire les réglages Ethernet",
+    "es": "No se pudieron leer los ajustes de Ethernet"
+  },
+  "The address belongs to a saved PixLite.": {
+    "fr": "Cette adresse appartient à un PixLite enregistré.",
+    "es": "La dirección pertenece a un PixLite guardado."
+  },
+  "Use a reserved address on your wired network.": {
+    "fr": "Utilisez une adresse réservée du réseau filaire.",
+    "es": "Use una dirección reservada de su red cableada."
+  },
+  "Connect an Ethernet cable": {
+    "fr": "Branchez un câble Ethernet",
+    "es": "Conecte un cable Ethernet"
+  },
+  "Set the panel clock in browser Network.": {
+    "fr": "Réglez l’horloge dans Réseau sur le navigateur.",
+    "es": "Ajuste el reloj en Red desde el navegador."
+  },
+  "Clock unavailable. Restart panel.": {
+    "fr": "Horloge indisponible. Redémarrez le panneau.",
+    "es": "Reloj no disponible. Reinicie el panel."
+  },
+  "Web access details": {
+    "fr": "Accès web",
+    "es": "Acceso web"
+  },
+  "Web code changed": {
+    "fr": "Code web modifié",
+    "es": "Código web cambiado"
+  },
+  "Web setup unavailable": {
+    "fr": "Configuration web indisponible",
+    "es": "Configuración web no disponible"
+  },
+  "Use your configured web access code.": {
+    "fr": "Utilisez votre code d’accès web enregistré.",
+    "es": "Use su código de acceso web configurado."
+  },
+  "Touch driver unavailable": {
+    "fr": "Pilote tactile indisponible",
+    "es": "Controlador táctil no disponible"
+  },
+  "Export a backup first. Confirm within 30 seconds.": {
+    "fr": "Exportez d’abord une sauvegarde. Confirmez sous 30 secondes.",
+    "es": "Exporte primero una copia. Confirme antes de 30 segundos."
+  },
+  "I understand this clears the panel": {
+    "fr": "Je comprends que le panneau sera effacé",
+    "es": "Entiendo que se borrará el panel"
+  },
+  "Admin returns to 000000.\nWeb access returns to the hardware code.": {
+    "fr": "Le code admin redevient 000000.\nL’accès web utilise le code matériel.",
+    "es": "El código admin vuelve a 000000.\nEl acceso web usa el código del equipo."
+  },
+  "Preparing reset. Keep power connected.": {
+    "fr": "Préparation de l’effacement. Maintenez l’alimentation.",
+    "es": "Preparando restablecimiento. Mantenga la alimentación."
+  },
+  "Reset requested. Restarting panel.": {
+    "fr": "Effacement demandé. Redémarrage.",
+    "es": "Restablecimiento solicitado. Reiniciando."
+  },
+  "Reset request uncertain. Restart to reconcile.": {
+    "fr": "Demande non confirmée. Redémarrez pour vérifier.",
+    "es": "Solicitud sin confirmar. Reinicie para verificar."
+  },
+  "Reset cancelled. Reopen to confirm.": {
+    "fr": "Effacement annulé. Rouvrez pour confirmer.",
+    "es": "Restablecimiento cancelado. Vuelva a abrir para confirmar."
+  },
+  "Reset could not start. Settings unchanged.": {
+    "fr": "Effacement impossible. Réglages inchangés.",
+    "es": "No se pudo iniciar. Ajustes sin cambios."
+  },
+  "Restart before using the panel again": {
+    "fr": "Redémarrez avant de réutiliser le panneau",
+    "es": "Reinicie antes de volver a usar el panel"
+  },
+  "Restart panel": {
+    "fr": "Redémarrer le panneau",
+    "es": "Reiniciar panel"
+  },
+  "Saved settings require recovery": {
+    "fr": "Les réglages nécessitent une récupération",
+    "es": "Los ajustes requieren recuperación"
+  },
+  "Page %u of %u": {
+    "fr": "Page %u sur %u",
+    "es": "Página %u de %u"
+  },
+  "No controller assigned: %s": {
+    "fr": "Aucun contrôleur associé : %s",
+    "es": "Sin controlador asignado: %s"
+  },
+  "No controller assigned": {
+    "fr": "Aucun contrôleur associé",
+    "es": "Sin controlador asignado"
+  },
+  "Controller unavailable": {
+    "fr": "Contrôleur indisponible",
+    "es": "Controlador no disponible"
+  },
+  "Controller offline": {
+    "fr": "Contrôleur hors ligne",
+    "es": "Controlador sin conexión"
+  },
+  "Playback details unavailable": {
+    "fr": "Détails de lecture indisponibles",
+    "es": "Detalles de reproducción no disponibles"
+  },
+  "Playback status stale": {
+    "fr": "État de lecture périmé",
+    "es": "Estado de reproducción desactualizado"
+  },
+  "Playback error": {
+    "fr": "Erreur de lecture",
+    "es": "Error de reproducción"
+  },
+  "Playing: %s": {
+    "fr": "En lecture : %s",
+    "es": "Reproduciendo: %s"
+  },
+  "Paused: %s": {
+    "fr": "En pause : %s",
+    "es": "En pausa: %s"
+  },
+  "Saved media unavailable": {
+    "fr": "Média enregistré indisponible",
+    "es": "Archivo multimedia guardado no disponible"
+  },
+  "Scene missing": {
+    "fr": "Scène manquante",
+    "es": "Falta la escena"
+  },
+  "Playlist missing": {
+    "fr": "Liste de lecture manquante",
+    "es": "Falta la lista de reproducción"
+  },
+  "Scene missing from playlist": {
+    "fr": "Scène manquante dans la liste de lecture",
+    "es": "Falta una escena de la lista de reproducción"
+  },
+  "Credentials needed": {
+    "fr": "Identifiants requis",
+    "es": "Se necesitan credenciales"
+  },
+  "Controller connection pending": {
+    "fr": "Connexion au contrôleur en attente",
+    "es": "Conexión al controlador pendiente"
+  },
+  "Cancelled. No change made.": {
+    "fr": "Annulé. Aucun changement.",
+    "es": "Cancelado. Sin cambios."
+  },
+  "Confirmation expired. No change made.": {
+    "fr": "Confirmation expirée. Aucun changement.",
+    "es": "Confirmación caducada. Sin cambios."
+  },
+  "Checking controller before applying colour": {
+    "fr": "Vérification du contrôleur avant application",
+    "es": "Verificando el controlador antes de aplicar el color"
+  },
+  "Returning to Live": {
+    "fr": "Retour à l’entrée en direct",
+    "es": "Volviendo a la entrada en directo"
+  },
+  "Colour applied. Refresh before another change.": {
+    "fr": "Couleur appliquée. Actualisez avant de modifier.",
+    "es": "Color aplicado. Actualice antes de cambiar."
+  },
+  "Live input restored. Refresh before another change.": {
+    "fr": "Entrée en direct rétablie. Actualisez avant de modifier.",
+    "es": "Entrada en directo restaurada. Actualice antes de cambiar."
+  },
+  "Refresh before changing output.": {
+    "fr": "Actualisez avant de modifier la sortie.",
+    "es": "Actualice antes de cambiar la salida."
+  },
+  "Demo mode. No output commands.": {
+    "fr": "Mode démo. Aucune commande de sortie.",
+    "es": "Modo demo. Sin comandos de salida."
+  },
+  "Demo: %s": {
+    "fr": "Démo : %s",
+    "es": "Demo: %s"
+  },
+  "Ethernet disconnected": {
+    "fr": "Ethernet déconnecté",
+    "es": "Ethernet desconectado"
+  },
+  "Last read: %s": {
+    "fr": "Dernière lecture : %s",
+    "es": "Última lectura: %s"
+  },
+  "Bank voltage: %s": {
+    "fr": "Tension des bancs : %s",
+    "es": "Tensión de bancos: %s"
+  },
+  "Bank voltage: Unavailable\n": {
+    "fr": "Tension des bancs : indisponible\n",
+    "es": "Tensión de bancos: no disponible\n"
+  },
+  "%s\nCached media only.": {
+    "fr": "%s\nMédias en cache uniquement.",
+    "es": "%s\nSolo contenido en caché."
+  },
+  "%s\n8-bit preview values (0-255)": {
+    "fr": "%s\nAperçu 8 bits (0-255)",
+    "es": "%s\nVista previa de 8 bits (0-255)"
+  },
+  "%u s left. Checking the address on Ethernet.": {
+    "fr": "%u s restantes. Vérification de l’adresse Ethernet.",
+    "es": "Quedan %u s. Comprobando dirección de Ethernet."
+  },
+  "%u s left. Confirm this trial in the web interface.": {
+    "fr": "%u s restantes. Confirmez cet essai sur le web.",
+    "es": "Quedan %u s. Confirme esta prueba en la web."
+  },
+  "%u s left. Connect Ethernet to check this address.": {
+    "fr": "%u s restantes. Branchez Ethernet pour vérifier l’adresse.",
+    "es": "Quedan %u s. Conecte Ethernet para verificar la dirección."
+  },
+  "%u s left. Check the wired connection before keeping settings.": {
+    "fr": "%u s restantes. Vérifiez la connexion avant de conserver.",
+    "es": "Quedan %u s. Revise la conexión antes de conservar."
+  },
+  "%u s left. Assistant IP change is being verified.": {
+    "fr": "%u s restantes. Vérification du changement IP par Assistant.",
+    "es": "Quedan %u s. Verificando cambio de IP de Assistant."
+  },
+  "%s\n%s\n\nThe controller's media and output will stay as they are.": {
+    "fr": "%s\n%s\n\nLes médias et la sortie du contrôleur restent inchangés.",
+    "es": "%s\n%s\n\nEl contenido y la salida del controlador no cambiarán."
+  },
+  "%s\nMember %u of %u\n\n%s\n%s\n\n%s": {
+    "fr": "%s\nMembre %u sur %u\n\n%s\n%s\n\n%s",
+    "es": "%s\nMiembro %u de %u\n\n%s\n%s\n\n%s"
+  },
+  "%s | %u of %u\n%s\n\n%s\nSequential, not synchronised": {
+    "fr": "%s | %u sur %u\n%s\n\n%s\nSéquentiel, non synchronisé",
+    "es": "%s | %u de %u\n%s\n\n%s\nSecuencial, no sincronizado"
+  },
+  "%s\n%s\n\n%s at %u%%": {
+    "fr": "%s\n%s\n\n%s à %u%%",
+    "es": "%s\n%s\n\n%s al %u%%"
+  },
+  "%s\n%s\n\n%s returns to low programmed priority": {
+    "fr": "%s\n%s\n\n%s revient à la priorité programmée basse",
+    "es": "%s\n%s\n\n%s vuelve a prioridad programada baja"
+  },
+  "Subnet mask: %u.%u.%u.%u": {
+    "fr": "Masque : %u.%u.%u.%u",
+    "es": "Máscara: %u.%u.%u.%u"
+  },
+  "A4-S compatibility uses this panel's real MAC.\nPermits IP changes without an ADAR passcode.\nPixLite APIs and recovery stay disabled.": {
+    "fr": "Le mode A4-S utilise la vraie MAC du panneau.\nIl autorise les changements IP sans code ADAR.\nLes API et la récupération PixLite restent désactivées.",
+    "es": "El modo A4-S usa la MAC real del panel.\nPermite cambios de IP sin código ADAR.\nLas API y la recuperación de PixLite siguen desactivadas."
+  },
+  "Save": {
+    "fr": "Enregistrer",
+    "es": "Guardar"
+  },
+  "Style": {
+    "fr": "Style",
+    "es": "Estilo"
+  },
+  "DEVICE SETUP": {
+    "fr": "CONFIGURATION",
+    "es": "CONFIGURACIÓN"
+  },
+  "Action: Blank output": {
+    "fr": "Action : masquer la sortie",
+    "es": "Acción: apagar salida"
+  },
+  "Action: Colour": {
+    "fr": "Action : couleur",
+    "es": "Acción: color"
+  },
+  "Action: Return to Live": {
+    "fr": "Action : retour au direct",
+    "es": "Acción: volver a Live"
+  },
+  "Repeat: Loop": {
+    "fr": "Répéter : en boucle",
+    "es": "Repetir: bucle"
+  },
+  "Requested %u%%": {
+    "fr": "Demandé : %u%%",
+    "es": "Solicitado: %u%%"
+  },
+  "Saved controller  %s": {
+    "fr": "Contrôleur enregistré  %s",
+    "es": "Controlador guardado  %s"
+  },
+  "%sPage %u of %u": {
+    "fr": "%sPage %u sur %u",
+    "es": "%sPágina %u de %u"
+  },
+  "%s programmed priority\nLive %u/255   Programmed %u/255": {
+    "fr": "Priorité programmée %s\nDirect %u/255   Programmée %u/255",
+    "es": "Prioridad programada %s\nLive %u/255   Programada %u/255"
+  },
+  "Panel reset needs recovery\n\nKeep the current firmware.\nSettings could not be reconciled.\nNo network services were started.": {
+    "fr": "Récupération nécessaire\n\nConservez le firmware actuel.\nLes réglages n’ont pas pu être réconciliés.\nLes services réseau n’ont pas démarré.",
+    "es": "Se necesita recuperación\n\nConserve el firmware actual.\nNo se pudieron reconciliar los ajustes.\nNo se iniciaron los servicios de red."
+  },
+  "Remove saved controllers, cues,\ndisplay and network settings, and\nall panel access codes.\n\nFirmware and device identity stay.\nPixLite playback/files are unchanged.": {
+    "fr": "Supprimer les contrôleurs, commandes,\nréglages d’affichage et de réseau,\net tous les codes d’accès du panneau.\n\nFirmware et identité conservés.\nLecture et fichiers PixLite inchangés.",
+    "es": "Eliminar controladores, acciones,\najustes de pantalla y red, y todos\nlos códigos de acceso del panel.\n\nFirmware e identidad se conservan.\nLa reproducción y archivos PixLite no cambian."
+  },
+  "Display settings": {
+    "fr": "Affichage",
+    "es": "Pantalla"
+  },
+  "More settings": {
+    "fr": "Réglages",
+    "es": "Más ajustes"
+  },
+  "16-bit preview values (0-65535)": {
+    "fr": "Valeurs d’aperçu 16 bits (0-65535)",
+    "es": "Valores de vista previa de 16 bits (0-65535)"
+  },
+  "Finding controllers...": {
+    "fr": "Recherche des contrôleurs…",
+    "es": "Buscando controladores…"
+  },
+  "Refresh to find controllers.": {
+    "fr": "Actualisez pour rechercher des contrôleurs.",
+    "es": "Actualice para buscar controladores."
+  },
+  "Scan unavailable. Saved devices retained.": {
+    "fr": "Recherche indisponible. Appareils enregistrés conservés.",
+    "es": "Búsqueda no disponible. Se conservan los dispositivos guardados."
+  },
+  "No controllers replied.": {
+    "fr": "Aucun contrôleur n’a répondu.",
+    "es": "Ningún controlador respondió."
+  },
+  "Add controllers in the web workspace.": {
+    "fr": "Ajoutez les contrôleurs dans l’interface web.",
+    "es": "Añada los controladores en la interfaz web."
+  },
+  "New address (%s)": {
+    "fr": "Nouvelle adresse (%s)",
+    "es": "Nueva dirección (%s)"
+  },
+  "Offline. New address (%s)": {
+    "fr": "Hors ligne. Nouvelle adresse (%s)",
+    "es": "Sin conexión. Nueva dirección (%s)"
+  },
+  "Not added (%s)": {
+    "fr": "Non ajouté (%s)",
+    "es": "Sin añadir (%s)"
+  },
+  "To add a controller, open Admin > PixLites.": {
+    "fr": "Pour ajouter un contrôleur, ouvrez Admin > PixLites.",
+    "es": "Para añadir un controlador, abra Administración > PixLites."
+  },
+  "Choose a discovered PixLite": {
+    "fr": "Choisir un PixLite détecté",
+    "es": "Elija un PixLite detectado"
+  },
+  "Finding PixLites on Ethernet...": {
+    "fr": "Recherche de PixLites sur Ethernet…",
+    "es": "Buscando PixLites por Ethernet…"
+  },
+  "Could not start discovery. Try again.": {
+    "fr": "Impossible de lancer la recherche. Réessayez.",
+    "es": "No se pudo iniciar la búsqueda. Inténtelo de nuevo."
+  },
+  "Discovery unavailable. Check Ethernet and try again.": {
+    "fr": "Recherche indisponible. Vérifiez Ethernet et réessayez.",
+    "es": "Búsqueda no disponible. Compruebe Ethernet e inténtelo de nuevo."
+  },
+  "No new PixLites. Already saved or address in use.": {
+    "fr": "Aucun nouveau PixLite. Déjà enregistré ou adresse utilisée.",
+    "es": "No hay PixLites nuevos. Ya guardados o con la dirección en uso."
+  },
+  "No PixLites replied. Check Ethernet and scan again.": {
+    "fr": "Aucun PixLite n’a répondu. Vérifiez Ethernet et relancez la recherche.",
+    "es": "Ningún PixLite respondió. Compruebe Ethernet y repita la búsqueda."
+  },
+  "Choose a PixLite, then tap Add PixLite.": {
+    "fr": "Choisissez un PixLite, puis appuyez sur Ajouter le PixLite.",
+    "es": "Elija un PixLite y toque Añadir PixLite."
+  },
+  "Adding PixLite...": {
+    "fr": "Ajout du PixLite…",
+    "es": "Añadiendo PixLite…"
+  },
+  "Could not start save. Scan again to retry.": {
+    "fr": "Impossible de lancer l’enregistrement. Relancez la recherche.",
+    "es": "No se pudo iniciar el guardado. Repita la búsqueda."
+  },
+  "PixLite added. Open Controls to view its scenes and playlists.": {
+    "fr": "PixLite ajouté. Ouvrez Commandes pour voir ses scènes et listes de lecture.",
+    "es": "PixLite añadido. Abra Controles para ver sus escenas y listas de reproducción."
+  },
+  "Could not add PixLite. Scan again to retry.": {
+    "fr": "Impossible d’ajouter le PixLite. Relancez la recherche.",
+    "es": "No se pudo añadir el PixLite. Repita la búsqueda."
+  },
+  "Scan Ethernet": {
+    "fr": "Rechercher sur Ethernet",
+    "es": "Buscar por Ethernet"
+  },
+  "Add PixLite": {
+    "fr": "Ajouter le PixLite",
+    "es": "Añadir PixLite"
+  },
+  "The panel's controller list is full.": {
+    "fr": "La liste de contrôleurs du panneau est pleine.",
+    "es": "La lista de controladores del panel está llena."
+  },
+  "Scan Ethernet to find PixLites on this network.": {
+    "fr": "Recherchez des PixLites sur ce réseau Ethernet.",
+    "es": "Busque PixLites en esta red Ethernet."
+  },
+  "Find PixLites": {
+    "fr": "Rechercher des PixLites",
+    "es": "Buscar PixLites"
+  },
+  "Saved": {
+    "fr": "Enregistré",
+    "es": "Guardado"
+  },
+  "Saved PixLite. Browse its scenes and playlists.": {
+    "fr": "PixLite enregistré. Parcourez ses scènes et listes de lecture.",
+    "es": "PixLite guardado. Explore sus escenas y listas de reproducción."
+  },
+  "Saved PixLite. Its Ethernet address has changed.": {
+    "fr": "PixLite enregistré. Son adresse Ethernet a changé.",
+    "es": "PixLite guardado. Su dirección Ethernet ha cambiado."
+  },
+  "Choose a discovered PixLite.": {
+    "fr": "Choisissez un PixLite détecté.",
+    "es": "Elija un PixLite detectado."
+  },
+  "Tap Add PixLite to save this controller.": {
+    "fr": "Appuyez sur Ajouter le PixLite pour enregistrer ce contrôleur.",
+    "es": "Toque Añadir PixLite para guardar este controlador."
+  },
+  "This address is in use by a different saved PixLite.": {
+    "fr": "Cette adresse est utilisée par un autre PixLite enregistré.",
+    "es": "Otro PixLite guardado usa esta dirección."
+  },
+  "Panel discovery": {
+    "fr": "Visibilité",
+    "es": "Visibilidad"
+  },
+  "Make this panel visible in Assistant.\nAssistant can change its IP without a code.\nUse Admin > PixLites to find controllers.": {
+    "fr": "Affichez ce panneau dans Assistant.\nAssistant peut changer son IP sans code.\nPour détecter les contrôleurs, ouvrez PixLites.",
+    "es": "Muestre este panel en Assistant.\nAssistant puede cambiar su IP sin código.\nAbra PixLites para buscar controladores."
+  },
+  "All Controllers": {
+    "fr": "Tous les contrôleurs",
+    "es": "Todos los controladores"
+  },
+  "A controller is unavailable": {
+    "fr": "Un contrôleur est indisponible",
+    "es": "Hay un controlador no disponible"
+  },
+  "16-bit values (0-65535)": {
+    "fr": "Valeurs 16 bits (0-65535)",
+    "es": "Valores de 16 bits (0-65535)"
+  },
+  "8-bit values (0-255)": {
+    "fr": "Valeurs 8 bits (0-255)",
+    "es": "Valores de 8 bits (0-255)"
+  },
+  "Returning to Live...": {
+    "fr": "Retour au direct...",
+    "es": "Volviendo a directo..."
+  },
+  "Applying colour...": {
+    "fr": "Application de la couleur...",
+    "es": "Aplicando color..."
+  },
+  "Changes apply live": {
+    "fr": "Application immédiate",
+    "es": "Aplicación inmediata"
+  },
+  "Could not start Return to Live": {
+    "fr": "Impossible de revenir au direct",
+    "es": "No se pudo volver a directo"
+  },
+  "Live input restored": {
+    "fr": "Entrée directe rétablie",
+    "es": "Entrada en directo restablecida"
+  },
+  "Colour applied": {
+    "fr": "Couleur appliquée",
+    "es": "Color aplicado"
+  },
+  "Live confirmed on %u of %u. Refresh.": {
+    "fr": "Direct confirmé sur %u sur %u. Actualisez.",
+    "es": "Directo confirmado en %u de %u. Actualice."
+  },
+  "Colour confirmed on %u of %u. Refresh.": {
+    "fr": "Couleur confirmée sur %u sur %u. Actualisez.",
+    "es": "Color confirmado en %u de %u. Actualice."
+  },
+  "Live could not be confirmed. Refresh.": {
+    "fr": "Direct non confirmé. Actualisez.",
+    "es": "No se confirmó el modo directo. Actualice."
+  },
+  "Colour could not be confirmed. Refresh.": {
+    "fr": "Couleur non confirmée. Actualisez.",
+    "es": "No se confirmó el color. Actualice."
+  },
+  "Controller refused Return to Live": {
+    "fr": "Le contrôleur a refusé le retour au direct",
+    "es": "El controlador rechazó volver a directo"
+  },
+  "Return to Live blocked. Refresh.": {
+    "fr": "Retour au direct bloqué. Actualisez.",
+    "es": "Vuelta a directo bloqueada. Actualice."
+  },
+  "Colour change blocked. Refresh.": {
+    "fr": "Changement de couleur bloqué. Actualisez.",
+    "es": "Cambio de color bloqueado. Actualice."
+  },
+  "Confirm Live": {
+    "fr": "Confirmer le direct",
+    "es": "Confirmar directo"
+  },
+  "Return control to the live input?": {
+    "fr": "Rendre le contrôle à l’entrée directe ?",
+    "es": "¿Devolver el control a la entrada en directo?"
+  }
+}

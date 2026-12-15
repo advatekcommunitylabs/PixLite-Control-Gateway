@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "model": "Portworld YC-SM43P",
+  "profile": "395HSD",
+  "chip": "ESP32-S3",
+  "installEnabled": false,
+  "status": "The installer has a browser and offline workflow for supported Advatek builds. An approved package will be linked after physical validation.",
+  "pending": [
+    "Original-firmware backup and restoration",
+    "Private identity provisioning and preservation",
+    "Exact-board browser USB and recovery checks"
+  ]
+}

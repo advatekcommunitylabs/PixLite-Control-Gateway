@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Advatek | Touch Panel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./main.ts"></script>
+</head>
+<body data-surface="web" data-preview="true">
+  <div class="demo-ribbon"><span><i class="status-dot"></i> PREVIEW <span class="ribbon-detail">Example devices. Changes stay in this browser.</span></span></div>
+  <button type="button" class="skip-link" data-action="skip-editor">Skip to configuration</button>
+  <header class="app-header">
+    <div class="wordmark"><img class="brand-light" src="./assets/advatek-logo-standard.webp" width="160" height="33" alt="Advatek"><img class="brand-dark" src="./assets/advatek-logo-white.webp" width="160" height="33" alt="Advatek"><span>COMMUNITY LABS</span></div>
+    <div class="project-name">Touch Panel <span id="workspace-device">Ethernet configuration</span></div>
+    <button data-action="toggle-preview" class="preview-toggle" aria-expanded="true">Hide panel preview</button><nav class="surface-links" aria-label="Workspace"><a href="./index.html#/overview" class="surface-current">Device interface</a><a href="./simulator.html" target="advatek-simulator" rel="noopener" id="simulator-link">Open Simulator ↗</a></nav>
+    <button data-action="theme" class="icon-button" aria-label="Switch to dark theme" id="theme-button"></button>
+    <button type="button" data-action="admin-logout" id="web-signout" hidden>Sign out</button>
+  </header>
+  <div id="external-change" class="external-change" hidden>Settings changed in another tab. Your draft has been kept. <button data-action="load-external">Review saved changes</button></div>
+  <div id="operation-status" aria-live="polite"></div>
+  <div id="workspace-save"><span><strong id="workspace-draft">Saved</strong><small>Configuration changes apply when saved. Network changes use a separate Apply.</small></span><div class="row"><button data-action="discard">Discard</button><button data-action="save" class="primary">Save changes</button></div></div>
+  <main class="workspace">
+    <nav class="sidebar" aria-label="Configuration" id="sidebar"></nav>
+    <section class="editor" aria-label="Web configuration" id="editor"></section>
+    <section id="simulator-controls" aria-label="Virtual hardware controls"></section>
+    <aside class="preview" aria-label="Interactive panel preview" data-preview-pending inert aria-hidden="true">
+      <div class="preview-heading"><div><span class="eyebrow">TOUCHSCREEN</span><h2>Panel preview</h2></div><span class="size-label">480 × 480</span></div>
+      <div class="preview-switch" role="group" aria-label="Preview source"><button data-action="preview-saved" id="preview-saved">Saved panel</button><button data-action="preview-draft" id="preview-draft">Draft preview</button></div>
+      <div class="device-shell"><div class="panel-stage" id="panel-stage"><div class="panel-screen" id="panel-screen" aria-label="480 by 480 touchscreen preview"><div class="p-modal p-welcome p-startup" aria-label="Panel starting up"><div class="p-welcome-content"><div class="p-boot-brand"><img class="p-brand" src="./assets/advatek-logo-white.webp" width="240" height="49" alt="Advatek"></div><div class="p-boot-status"><p role="status">Starting up</p><div class="p-boot-progress" role="progressbar" aria-label="Loading application"><i></i></div></div></div></div></div></div></div>
+      <div class="preview-note" id="preview-note"></div>
+      <button class="text-button" type="button" id="preview-demo" data-action="preview-demo" aria-pressed="false" hidden></button>
+      <div class="last-result" id="last-result" aria-live="polite"></div>
+    </aside>
+  </main>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <dialog id="web-dialog" aria-labelledby="dialog-title"></dialog>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <input type="file" id="splash-file" accept="image/png,image/jpeg,image/webp" hidden>
+  <input type="file" id="logo-file" accept="image/png,image/webp,.png,.webp" hidden>
+  <input type="file" id="screensaver-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+  <input type="file" id="palette-file" accept="application/json,.json" hidden>
+  <input type="file" id="firmware-file" accept=".bin,application/octet-stream" hidden>
+  <noscript>Enable JavaScript to use this preview.</noscript>
+</body>
+</html>

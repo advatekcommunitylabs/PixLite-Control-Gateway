@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc">
+  <title id="title">Touch panel, PoE switch and multiple PixLite Mk3 controllers</title>
+  <desc id="desc">The touch panel connects to a PoE network switch, which has Ethernet data connections to each configured PixLite Mk3 controller. PoE requires a compatible panel. Power each controller as described in its manual.</desc>
+  <rect width="1080" height="510" rx="18" fill="#f5f5f3"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#202020">
+    <text x="40" y="49" font-size="16" font-weight="700" letter-spacing="2" fill="#a43f1d">CONNECTION OVERVIEW</text>
+    <text x="40" y="83" font-size="26" font-weight="700">One Ethernet network. Simple venue control.</text>
+    <g fill="#fff" stroke="#d3d4d1" stroke-width="2">
+      <rect x="40" y="128" width="252" height="203" rx="14"/>
+      <rect x="408" y="128" width="264" height="203" rx="14"/>
+      <rect x="800" y="128" width="240" height="72" rx="12"/>
+      <rect x="800" y="222" width="240" height="72" rx="12"/>
+      <rect x="800" y="316" width="240" height="72" rx="12"/>
+    </g>
+    <g stroke="#437887" stroke-width="5" fill="none">
+      <path d="M292 234H408M672 234H736M736 164V352M736 164H800M736 258H800M736 352H800"/>
+    </g>
+    <g font-size="15" text-anchor="middle" fill="#365965">
+      <text x="350" y="187">Ethernet</text><text x="350" y="208">+ PoE*</text>
+      <text x="730" y="110">Ethernet data</text>
+    </g>
+    <rect x="123" y="150" width="86" height="86" rx="9" fill="#202020"/>
+    <g fill="#e65b2c"><rect x="136" y="164" width="25" height="20" rx="3"/><rect x="170" y="164" width="25" height="20" rx="3"/></g>
+    <g fill="#555"><rect x="136" y="192" width="25" height="20" rx="3"/><rect x="170" y="192" width="25" height="20" rx="3"/></g>
+    <rect x="464" y="170" width="152" height="57" rx="7" fill="#333"/>
+    <rect x="464" y="170" width="152" height="8" rx="4" fill="#e65b2c"/>
+    <g fill="#a0b7bd"><path d="M477 191h22v20h-22zM511 191h22v20h-22zM545 191h22v20h-22zM579 191h22v20h-22z"/></g>
+    <g text-anchor="middle" font-size="23" font-weight="700"><text x="166" y="274">Touch panel</text><text x="540" y="274">PoE network switch</text></g>
+    <g text-anchor="middle" font-size="16" fill="#626262"><text x="166" y="302">480 × 480 control screen</text><text x="540" y="302">Compatible PoE port*</text></g>
+    <g fill="#343434"><rect x="816" y="150" width="43" height="28" rx="4"/><rect x="816" y="244" width="43" height="28" rx="4"/><rect x="816" y="338" width="43" height="28" rx="4"/></g>
+    <g fill="#a0b7bd"><path d="M823 159h9v10h-9zM841 159h9v10h-9zM823 253h9v10h-9zM841 253h9v10h-9zM823 347h9v10h-9zM841 347h9v10h-9z"/></g>
+    <g font-size="22" font-weight="700"><text x="875" y="159">PixLite Mk3</text><text x="875" y="253">PixLite Mk3</text><text x="875" y="347">PixLite Mk3</text></g>
+    <g font-size="16" fill="#626262"><text x="875" y="183">Controller 1</text><text x="875" y="277">Controller 2</text><text x="875" y="371">More controllers…</text></g>
+    <text x="40" y="382" font-size="17" font-weight="700">* PoE requires a compatible panel.</text>
+    <text x="40" y="409" font-size="16" fill="#626262">Otherwise use the panel's specified power supply.</text>
+    <path d="M40 453h1000" stroke="#d3d4d1"/>
+    <text x="40" y="482" font-size="15" fill="#626262">Power each PixLite according to its own manual. PoE is shown only on the panel connection.</text>
+  </g>
+</svg>

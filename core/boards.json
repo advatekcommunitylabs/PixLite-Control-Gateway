@@ -1,0 +1,22 @@
+{
+  "portworld-yc-sm43p-395hsd": {
+    "target": "panel",
+    "modules": ["release", "commands", "cues", "osc", "osc-udp", "adar", "pixlite"],
+    "installer": "panel-usb"
+  },
+  "waveshare-esp32-s3-eth": {
+    "target": "contact",
+    "modules": ["release", "commands"],
+    "installer": "esp-web-tools"
+  },
+  "waveshare-esp32-s3-eth-8di-8ro": {
+    "target": "contact",
+    "modules": ["release", "commands"],
+    "installer": "esp-web-tools"
+  },
+  "sonoff-dongle-m-mg24": {
+    "target": "sonoff",
+    "modules": ["release", "commands", "cues", "osc", "osc-udp", "adar", "pixlite", "zigbee"],
+    "installer": "esp-web-tools"
+  }
+}

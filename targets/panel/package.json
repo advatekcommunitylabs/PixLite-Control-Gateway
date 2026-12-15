@@ -1,0 +1,40 @@
+{
+  "name": "pixlite-mk3-touch-panel-mock",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run typecheck && node --experimental-strip-types tools/check-locales.mts && vite build && vite build --mode embedded && node --experimental-strip-types tools/package-web-assets.mts",
+    "preview": "vite preview",
+    "test": "npm run typecheck && node --experimental-strip-types tools/check-locales.mts && node --experimental-strip-types --test tests/mock-model.test.cjs tests/build-config.test.cjs tests/portable-cues.test.cjs tests/mock-localization.test.cjs tests/network-policy.test.cjs tests/preview-bridge.test.cjs tests/controller-read.test.cjs tests/logo.test.cjs tests/usb-installer.test.mts",
+    "check:assets": "node --experimental-strip-types tools/package-web-assets.mts --check",
+    "test:usb": "node --experimental-strip-types tools/check-usb.mts",
+    "test:responsive": "node --experimental-strip-types tools/check-responsive.cts",
+    "test:browser": "node --experimental-strip-types tools/check-mock.cts",
+    "build:guide": "npm run build && node --experimental-strip-types tools/build-guide-site.mts",
+    "check:guide": "node --experimental-strip-types tools/build-guide-site.mts --check",
+    "preview:guide": "node --experimental-strip-types tools/serve-guide.mts",
+    "test:guide": "node --experimental-strip-types tools/check-guide.cts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.tools.json && tsc --noEmit -p tsconfig.type-tests.json",
+    "test:all": "node --experimental-strip-types tools/test-all.mts",
+    "test:gateway:edge": "node --experimental-strip-types tools/test-installed.mts --gateway-edge",
+    "test:installed": "node --experimental-strip-types tools/test-installed.mts",
+    "release:check": "node --experimental-strip-types tools/check-release-gates.mts",
+    "test:cue-pointer": "node --experimental-strip-types tests/check-cue-pointer-isolation.mts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.11",
+    "@babel/types": "7.29.11",
+    "@gfx/zopfli": "1.0.15",
+    "@types/node": "22.20.5",
+    "@types/w3c-web-serial": "1.0.8",
+    "esptool-js": "0.7.1",
+    "marked": "18.1.1",
+    "playwright": "1.62.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  },
+  "type": "module"
+}

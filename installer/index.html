@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Install PixLite Control Gateway</title>
+  <link rel="stylesheet" href="installer.css">
+  <script type="module" src="theme.mjs"></script>
+  <script type="module" src="select-board.mjs"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="wordmark">
+      <img class="brand-light" src="advatek-logo-standard.webp" width="160" height="33" alt="Advatek">
+      <img class="brand-dark" src="advatek-logo-white.webp" width="160" height="33" alt="Advatek">
+    </div>
+    <div class="project-name">PixLite Control Gateway<span>Community Labs · USB installer</span></div>
+    <div class="setup-bar-actions">
+      <button id="setup-theme" type="button" hidden aria-label="Switch theme"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+  <main>
+    <!-- gateway-guides-link -->
+    <header>
+      <h1>Install your device</h1>
+      <!-- gateway-availability -->
+      <p>Use desktop Chrome or Edge and a USB data cable. Check the full model before you connect.</p>
+    </header>
+
+    <section id="flash" class="surface flash-workspace" aria-labelledby="flash-title" tabindex="-1" hidden
+        data-panel-update="" data-panel-stock="">
+      <a class="flash-back" href="./#hardware">Choose another device</a>
+      <h2 id="flash-title"></h2>
+      <p id="flash-description"></p>
+      <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
+        <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
+        <a href="?board=portworld-yc-sm43p-395hsd&amp;mode=stock#flash" data-panel-mode="stock">Factory Portworld firmware</a>
+      </nav>
+      <p id="flash-status" class="status" role="status"></p>
+      <div id="flash-controls"></div>
+      <div id="flash-help"></div>
+    </section>
+
+    <section class="hardware-grid" aria-labelledby="hardware">
+      <h2 id="hardware">Gateway hardware</h2>
+
+      <details id="portworld-yc-sm43p-395hsd">
+        <summary><span>Touchscreen and OSC</span><strong>Portworld YC-SM43P · 395HSD</strong><small data-panel-state>USB installer pending</small></summary>
+        <div class="board">
+          <!-- panel-action-start -->
+          <p data-description>Choose what runs on your panel now. First installation takes two USB steps with a restart in between. For an update, export your settings first.</p>
+          <p><a class="primary" href="?board=portworld-yc-sm43p-395hsd#flash">Open USB installer</a></p>
+          <!-- panel-action-end -->
+          <div data-help>
+            <!-- gateway-panel-guide -->
+            <!-- gateway-stock-download -->
+          </div>
+        </div>
+      </details>
+
+      <details id="sonoff-dongle-m-mg24">
+        <summary><span>Zigbee and OSC</span><strong>SONOFF Dongle-M · EFR32MG24</strong><small data-dongle-state>USB setup only</small></summary>
+        <div class="board">
+          <p data-description>Check the enclosure for EFR32MG24 and SKU 6920075743227.</p>
+          <p class="links"><a class="primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a></p>
+          <p class="links" data-help>
+            <a href="setup.html">Set up an installed Dongle-M</a>
+            <a href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">Open the SONOFF hardware and recovery guide</a>
+          </p>
+        </div>
+      </details>
+
+      <h2>Contact Trigger</h2>
+      <details id="waveshare-esp32-s3-eth">
+        <summary><span>Wired inputs · Arduino guide</span><strong>Waveshare ESP32-S3-ETH</strong><small>USB installer pending</small></summary>
+        <div class="board">
+          <p data-description>Compact board with direct GPIO inputs. Includes the PoE variant.</p>
+          <p><a class="primary" href="?board=waveshare-esp32-s3-eth#flash">View install options</a></p>
+          <p class="links" data-help>
+            <a href="https://github.com/advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH.zip">Download compact-board sketch</a>
+            <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Follow the no-code Arduino upload guide</a>
+          </p>
+        </div>
+      </details>
+
+      <details id="waveshare-esp32-s3-eth-8di-8ro">
+        <summary><span>Wired inputs · Arduino guide</span><strong>Waveshare ESP32-S3-ETH-8DI-8RO</strong><small>USB installer pending</small></summary>
+        <div class="board">
+          <p data-description>Eight isolated inputs and relay outputs. Includes the PoE variant.</p>
+          <p><a class="primary" href="?board=waveshare-esp32-s3-eth-8di-8ro#flash">View install options</a></p>
+          <p class="links" data-help>
+            <a href="https://github.com/advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH-8DI-8RO.zip">Download industrial-board sketch</a>
+            <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Follow the no-code Arduino upload guide</a>
+          </p>
+        </div>
+      </details>
+
+    </section>
+  </main>
+</body>
+</html>

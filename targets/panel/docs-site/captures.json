@@ -1,0 +1,36 @@
+{
+  "kind": "Offline example screenshots, not hardware",
+  "sourceFiles": [
+    {
+      "file": "mock/app.js",
+      "sha256": "00753b2c9072599d77fd0e6447824783f7f33160511821eeb4673fdc5d73c78a"
+    },
+    {
+      "file": "mock/styles.css",
+      "sha256": "03250e3c2074ddf3b022b0b8edfd98449ed7a6758cae383bedc169cd04938497"
+    },
+    {
+      "file": "mock/model.js",
+      "sha256": "cc7ea78cf53c858fca3b740733e9ec609e1ae1a13c3a0015bb97bd2a9627a915"
+    }
+  ],
+  "images": [
+    {
+      "file": "panel-cues.png",
+      "sha256": "2d183111e9f976273c6727d91619cae79e60ee3a4619de63a8794588449d6b95"
+    },
+    {
+      "file": "panel-colour.png",
+      "sha256": "6ce1d6b1f8d28afae3bf128dffc771b375cabccf7dd9ba8e3d903fbfba33caab"
+    },
+    {
+      "file": "web-pages.png",
+      "sha256": "6b36a268ecc8d11ac3ee8fd6e6feb6c067179a42e44cb32ba15176d5c63e1ca7"
+    },
+    {
+      "file": "web-network.png",
+      "sha256": "a35dad2b5f351814cfdd0741bbef7422571469c9c15e4f4437c39b8aec3d6d01"
+    }
+  ],
+  "sourceNote": "These screenshots predate the TypeScript migration. Source paths and hashes describe the capture, not the current source tree."
+}

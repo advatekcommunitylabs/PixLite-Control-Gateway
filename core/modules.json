@@ -1,0 +1,13 @@
+{
+  "release": { "files": ["gateway_release.h"] },
+  "commands": { "files": ["pixlite_commands.h"] },
+  "cues": { "requires": ["commands"], "files": ["pixlite_cues.h", "pixlite_cue_store.h", "pixlite_cue_plan.h", "pixlite_cue_pages.h"] },
+  "osc": { "files": ["pixlite_input.h"] },
+  "osc-udp": { "requires": ["osc"], "files": ["pixlite_osc_udp.c", "pixlite_osc_udp.h"] },
+  "zigbee": { "files": ["pixlite_zigbee_event.h"] },
+  "adar": { "files": ["adar_wire.c", "adar_wire.h"] },
+  "pixlite": {
+    "requires": ["commands", "adar"],
+    "files": ["pixlite_wire.c", "pixlite_wire.h", "pixlite_media.h", "pixlite_colour_math.h"]
+  }
+}

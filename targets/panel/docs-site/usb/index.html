@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Advatek Touch Panel USB installer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23f15a2c' d='M0 0v1l1-.5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <p class="product">ADVATEK COMMUNITY LABS</p>
+    <h1>Touch Panel USB installer</h1>
+    <p id="release-path" hidden></p>
+    <p>For Portworld YC-SM43P, hardware profile 395HSD. This package upgrades a panel already running a supported Advatek release.</p>
+    <ol>
+      <li>Export your configuration from the panel workspace. Keep the export for recovery.</li>
+      <li>Unplug the panel’s Ethernet cable and connect its USB data cable directly to this computer.</li>
+      <li>Use Chrome or Edge to check the panel. After installation, reconnect power to try the new release.</li>
+    </ol>
+    <p id="status" role="status" aria-live="polite">Checking the local installer package…</p>
+    <label><input id="ready" type="checkbox" disabled> I checked the hardware label, saved the configuration and disconnected Ethernet.</label>
+    <div class="actions">
+      <button id="connect" disabled>Check panel over USB</button>
+      <button id="install" disabled>Install signed update</button>
+      <button id="disconnect" disabled>Disconnect</button>
+    </div>
+    <p>Keep power and USB connected until verification finishes. If the update fails its startup check, the panel can restart with the current working version.</p>
+    <details><summary>How much space does recovery use?</summary><p>The panel reserves two 5 MiB slots for firmware. Updates alternate between them, so the previous working version stays available. No extra copies build up. Cues and settings use separate space. Export them from Backup to keep a copy on your computer.</p></details>
+    <p>For a factory panel, a different hardware revision or a failed boot, follow the <a href="../installation.html">installation and recovery guide</a>. For an offline copy, see <a href="./OFFLINE.txt">offline instructions</a>. <a href="./licenses/esptool-js.txt">Espressif license</a> and <a href="./licenses/pako.txt">Pako license</a>.</p>
+  </main>
+  <script type="module" src="./browser.ts"></script>
+</body>
+</html>

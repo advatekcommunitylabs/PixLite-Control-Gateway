@@ -1,0 +1,60 @@
+#overview h1{margin:0}
+#overview{margin-bottom:1rem}
+small{font-size:.85rem;font-weight:500}
+section,dialog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.bar,.row,.tools,.check{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.bar,.row{justify-content:space-between}
+.row{padding:.8rem 0}
+#target .row{padding:.4rem 0}
+#target .row>div:first-child{flex-basis:8rem}
+#target .tools{width:auto}
+@media(min-width:740px){#target:has(.row+.row){display:grid;grid-template-columns:1fr 1fr;column-gap:1.5rem}#target .row:nth-child(2){border:0}}
+.row+.row{border-top:1px solid var(--line)}
+.row>div:first-child{flex:1 1 16rem}
+p{margin:.4rem 0 0}
+p:empty{display:none}
+#message,.hint{margin:1rem 0}
+#message{font-weight:600}
+#latest:not(:empty){padding:.75rem;background:var(--orange-soft);color:var(--ink);margin-bottom:.75rem;border-left:3px solid var(--orange)}
+p,span,small{color:var(--muted)}
+h1,h2,section,p,span,strong,button{overflow-wrap:anywhere;min-width:0}
+a{color:inherit}
+#progress{margin:.5rem 0}
+#progress [data-done=true] span{color:var(--good)}
+#error,#remove,[data-fail=true]{color:var(--bad)}
+dialog{width:min(96%,36rem);color:inherit;max-height:94dvh}
+dialog::backdrop{background:#17151a75}
+form,label,#cue-options{display:grid;gap:.5rem;min-width:0}
+label{font-weight:600}
+input,select{font-weight:400;min-width:0;max-width:100%}
+.check input{width:1.3rem;min-height:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem}
+form .bar{margin:.5rem 0}
+form h2{margin:0}
+button.primary:hover:enabled{background:#fa764e}
+@media(max-width:400px){h1{font-size:21px}.tools button{flex:1}.tools{width:100%}}
+
+fieldset,[data-key=media],#actions{display:grid;gap:.75rem;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0;padding:.75rem}
+dialog:has(fieldset+fieldset){width:min(96%,68rem)}
+#actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));align-items:start}
+fieldset [data-key=drop]{justify-self:start;color:var(--bad)}
+.row p{white-space:pre-line}
+#editor{grid-template-columns:minmax(0,1fr)}
+#draft{display:grid;gap:.5rem;min-width:0}
+#save{margin-left:auto}
+/* Keep Save, Cancel and errors in reach when several actions fill the
+   dialog. A short landscape viewport needs one scroll area instead. */
+@media(min-height:450px){
+  dialog{padding:0}
+  #editor{max-height:calc(94dvh - 2px);grid-template-rows:auto minmax(0,1fr) auto;gap:0}
+  #editor>.bar,footer{padding:0 1rem}
+  #draft{overflow:auto;scroll-padding:.6rem;padding:.75rem 1rem}
+  #draft .hint{margin:.5rem 0}
+  footer{border-top:1px solid var(--line)}
+}
+
+[data-key=copyPanel]{border-top:1px solid var(--line);padding-top:.5rem}
+[data-key=copyPanel] label{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;overflow-wrap:anywhere}
+[data-key=copyPanel] input{width:1.15rem;height:1.15rem;flex:none}
+[data-key=copyResult]{color:var(--muted)}

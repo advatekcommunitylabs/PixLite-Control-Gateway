@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-11-15T01:24:11.5649455Z",
+  "model": "Portworld YC-SM43P",
+  "boardProfile": "395HSD",
+  "release": 93,
+  "codeSHA256": "8433552ccf564b740552970f4b1b4ba41fa05bb61d8c67e1f86bac9d775fdcbe",
+  "signedImageSHA256": "9fc95750d022b8aff1d975fff229c3a3a0038855f3f0b73ea8fc702a603aad28",
+  "signedImageBytes": 1773568,
+  "webManifestSHA256": "564be714d588d3b5ec057932c7ca69261cec2b8b6cded29d7f395d137f38d502",
+  "offline": {
+    "nodeTests": 113,
+    "installedPrograms": 23,
+    "browserEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "responsiveLayouts": 4752,
+    "guideChecked": true,
+    "nativeSuitePassed": true,
+    "lvglPoolKiB": 96,
+    "compiledProtocolStoragePassed": true,
+    "signedImageFaultFixturesPassed": true,
+    "frontendEvidenceReuse": "Identical installed assets; final host countdown separately checked on a fresh build",
+    "initialNativeArtifactPathFailure": "Retained, corrected by creating the output directory without source changes"
+  },
+  "usb": {
+    "connection": "USB only",
+    "identityMatched": true,
+    "securityStateMatched": true,
+    "applicationReadbackPassed": true,
+    "validImageStateConfirmed": true,
+    "nvsUnchangedAfterBoot": true,
+    "profileStorageUnchanged": true,
+    "identityAndBootloaderPreserved": true,
+    "storagePartitionPreserved": true,
+    "release84FallbackPreserved": true,
+    "healthyBoots": 2,
+    "verificationFlashWrites": 0,
+    "physicalUiAccepted": false,
+    "recoveryExercised": false
+  },
+  "liveNetworkTested": false,
+  "controllerOutputTested": false,
+  "publicationReady": false
+}

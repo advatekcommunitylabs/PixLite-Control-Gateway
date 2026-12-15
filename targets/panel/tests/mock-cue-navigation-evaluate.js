@@ -1,0 +1,46 @@
+/* Cue-page navigation is independent of output dispatch. Real drags run in the host driver. */
+async () => {
+  const checks=[], state=()=>window.TouchMock.snapshot(), panel=()=>document.querySelector('#panel-screen');
+  const check=(name,ok)=>{if(!ok)throw Error(name);checks.push(name);};
+  const click=s=>{const e=document.querySelector(s);if(!e||e.disabled)throw Error('Unavailable '+s);e.click();};
+  const until=async fn=>{for(let i=0;i<320;i++){if(fn())return;await new Promise(r=>setTimeout(r,20));}throw Error('Interaction timeout');};
+  const reset=()=>{click('[data-action="reset"]');click('[data-action="reset-confirm"]');};
+  const outputs=()=>JSON.stringify(state().runtime);
+  const title=()=>panel().querySelector('.p-header h3').textContent;
+  reset();const original=outputs(),first=title();
+  check('The combined status and page footer is removed',!panel().querySelector('.p-strip,.p-pages'));
+  check('Multiple cue pages have two edge arrows',panel().querySelectorAll('.p-cue-edge').length===2);
+  check('Page dots identify exactly the current page',panel().querySelectorAll('.p-cue-dots button').length===2&&panel().querySelectorAll('.p-cue-dots [aria-current="page"]').length===1);
+  const cards=[...panel().querySelectorAll('.p-favourites button')],pager=panel().querySelector('[data-cue-pager]');
+  check('Cards fit without an internal scrollbar',cards.every(e=>e.offsetLeft+e.offsetWidth<=400)&&pager.scrollWidth<=pager.clientWidth&&pager.scrollHeight<=pager.clientHeight);
+  click('#panel-screen [data-action="panel-next"]');
+  check('The right edge advances to the next saved page',title()!==first);
+  check('Changing a page sends no action',outputs()===original&&!state().lastResult);
+  click('#panel-screen [data-action="panel-prev"]');
+  check('The left edge returns to the previous page',title()===first);
+  const second=state().saved.pages[1];click(`#panel-screen [data-action="panel-page"][data-id="${second.id}"]`);
+  check('A page dot selects its named page',title()===second.name);
+  panel().querySelector('[data-cue-pager]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
+  check('Keyboard left follows the same page navigation',title()===first&&outputs()===original);
+  click('#panel-screen [data-action="cue"][data-id="facade-cue"]');await until(()=>!state().busy.length);
+  check('Cue feedback is transient and separate from page dots',panel().querySelector('.p-cue-feedback').textContent.includes('Verified')&&!panel().querySelector('.p-cue-dots').textContent.trim());
+  await until(()=>!panel().querySelector('.p-cue-feedback'));
+  check('Feedback clears without reserving a status row',!panel().querySelector('.p-strip')&&!!panel().querySelector('.p-cue-pager'));
+  click('#panel-screen [data-action="panel-tab"][data-id="more"]');
+  check('Member results remain available in More',!!panel().querySelector('[data-action="results"]'));
+  const more=panel().querySelector('.p-body');check('More still fits after a cue result',more.scrollHeight<=more.clientHeight+1);
+  click('#panel-screen [data-action="results"]');
+  check('Result details can be reopened after feedback clears',!!panel().querySelector('.p-modal'));
+  click('#panel-screen [data-action="panel-cancel"]');
+  reset();click('[data-action="preview-draft"]');
+  const draftBefore=outputs();click('#panel-screen [data-action="panel-next"]');
+  check('Draft navigation remains available without output',title()===second.name&&outputs()===draftBefore&&!state().lastResult);
+  click('[data-action="preview-saved"]');reset();
+  const single=window.TouchMockModel.defaults();single.pages=single.pages.slice(0,1);
+  click('[data-action="section"][data-id="backup"]');
+  const transfer=new DataTransfer();transfer.items.add(new File([JSON.stringify(window.TouchMockModel.backup(single,state().network))],'one-page.json',{type:'application/json'}));
+  const input=document.querySelector('#import-file');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+  await until(()=>state().draft.pages.length===1);click('[data-action="save"]');
+  check('A single cue page has no redundant arrows or dots',!panel().querySelector('.p-cue-edge,.p-cue-dots')&&panel().querySelectorAll('.p-favourites button').length===6);
+  return {passed:checks.length,checks};
+}

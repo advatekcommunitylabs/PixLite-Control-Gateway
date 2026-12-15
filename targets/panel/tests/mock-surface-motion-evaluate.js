@@ -1,0 +1,44 @@
+/* Disposable loopback profile. Stable motion keys must not depend on typed values. */
+async () => {
+  const checks=[],state=()=>window.TouchMock.snapshot(),panel=()=>document.querySelector('#panel-screen');
+  const check=(name,ok)=>{if(!ok)throw Error(name);checks.push(name);};
+  const click=s=>{const e=document.querySelector(s);if(!e||e.disabled)throw Error('Unavailable '+s);e.click();};
+  const wait=async fn=>{for(let i=0;i<300;i++){if(fn())return;await new Promise(r=>setTimeout(r,20));}throw Error('Surface motion timeout');};
+  const tab=id=>click(`#panel-screen [data-action="panel-tab"][data-id="${id}"]`);
+  const modal=()=>panel().querySelector('.p-modal:not(.p-welcome)');
+  click('[data-action="reset"]');click('[data-action="reset-confirm"]');
+  const before=JSON.stringify(state().runtime),network=JSON.stringify(state().network);
+  tab('intensity');click('#panel-screen [data-action="control-tab"][data-id="live"]');
+  check('Changing control mode fades the context',!!panel().querySelector('.p-content-enter'));
+  const context=panel().querySelector('.p-content-enter'),animations=context.getAnimations();
+  click('#panel-screen [data-action="control-tab"][data-id="live"]');
+  check('The same control mode retains its elements and does not replay motion',panel().querySelector('.p-content-enter')===context&&context.getAnimations().every(animation=>animations.includes(animation)));
+  tab('more');click('#panel-screen [data-action="panel-admin"]');
+  check('Administration opens with the shared dialog fade',modal().classList.contains('state-enter'));
+  for(const digit of '0000')click(`#panel-screen [data-action="panel-net-key"][data-id="${digit}"]`);
+  check('Typing an admin code does not restart the dialog animation',!modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="panel-net-login"]');await wait(()=>!state().admin.busy);
+  check('Successful administration changes to a new animated subpage',state().admin.authorized&&modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="local-maintenance"]');
+  check('Maintenance uses the same subpage fade',modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="local-reset-review"]');
+  check('Destructive review opens with the same fade and retains its gate',modal().classList.contains('state-enter')&&panel().querySelector('[data-action="panel-reset-confirm"]').disabled);
+  const ack=panel().querySelector('[data-reset-ack]');ack.checked=true;ack.dispatchEvent(new Event('change',{bubbles:true}));
+  check('Acknowledging a form does not restart the whole subpage',!modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="local-maintenance"]');click('#panel-screen [data-action="local-home"]');click('#panel-screen [data-action="panel-network"]');
+  check('Networking opens with the shared subpage fade',modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="panel-net-mode"][data-id="static"]');click('#panel-screen [data-action="panel-net-field"][data-id="ip"]');
+  check('Opening an address editor fades without applying networking',modal().classList.contains('state-enter')&&JSON.stringify(state().network)===network);
+  click('#panel-screen [data-action="panel-net-key"][data-id="backspace"]');
+  check('Typing in an address editor does not replay page animation',!modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="panel-net-field-cancel"]');
+  check('Returning from the address editor animates its destination',modal().classList.contains('state-enter'));
+  click('#panel-screen [data-action="panel-net-close"]');
+  check('Closing administration reveals the underlying content with a fade',!!panel().querySelector('.p-content-enter')&&!modal());
+  tab('cues');click('#panel-screen [data-action="panel-browse"]');click('#panel-screen [data-action="media-type"][data-id="playlist"]');
+  check('Scene and playlist subpages use the context fade',!!panel().querySelector('.p-content-enter'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)check('Reduced motion removes context fades',getComputedStyle(panel().querySelector('.p-content-enter')).animationName==='none');
+  else check('Context fades use the shared fast duration',getComputedStyle(panel().querySelector('.p-content-enter')).animationDuration==='0.16s');
+  check('All navigation and form edits leave lighting and confirmed networking unchanged',JSON.stringify(state().runtime)===before&&JSON.stringify(state().network)===network&&!state().lastResult);
+  return {passed:checks.length,checks};
+}

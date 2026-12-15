@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example isolated input module" viewBox="0 0 540 195" font-family="Forma DJR Display, Arial, sans-serif">
+  <title>Example isolated input module</title>
+  <desc>Functional example only. Terminal order, electrical ratings and number of terminals vary by model.</desc>
+  <rect x="143" y="8" width="254" height="174" fill="#56765d" rx="7" stroke="none" stroke-width="1" />
+  <rect x="149" y="14" width="242" height="162" fill="none" rx="#92af88" stroke="5" stroke-width="1.2" />
+  <circle cx="158" cy="23" r="6.3" fill="#d7a277" />
+  <circle cx="158" cy="23" r="4" fill="#fff" />
+  <circle cx="382" cy="23" r="6.3" fill="#d7a277" />
+  <circle cx="382" cy="23" r="4" fill="#fff" />
+  <circle cx="158" cy="167" r="6.3" fill="#d7a277" />
+  <circle cx="158" cy="167" r="4" fill="#fff" />
+  <circle cx="382" cy="167" r="6.3" fill="#d7a277" />
+  <circle cx="382" cy="167" r="4" fill="#fff" />
+  <rect x="152" y="32" width="26" height="126" rx="3" fill="#92af88" />
+  <rect x="362" y="32" width="26" height="126" rx="3" fill="#92af88" />
+  <path d="M182 38h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="35" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="34" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="34" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="32" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="38" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="37" r="1.7" fill="#ffa889" />
+  <rect x="312" y="34" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="35" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 54h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="51" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="50" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="50" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="48" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="54" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="53" r="1.7" fill="#ffa889" />
+  <rect x="312" y="50" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="51" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 70h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="67" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="66" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="66" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="64" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="70" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="69" r="1.7" fill="#ffa889" />
+  <rect x="312" y="66" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="67" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 86h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="83" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="82" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="82" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="80" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="86" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="85" r="1.7" fill="#ffa889" />
+  <rect x="312" y="82" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="83" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 102h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="99" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="98" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="98" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="96" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="102" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="101" r="1.7" fill="#ffa889" />
+  <rect x="312" y="98" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="99" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 118h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="115" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="114" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="114" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="112" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="118" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="117" r="1.7" fill="#ffa889" />
+  <rect x="312" y="114" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="115" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 134h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="131" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="130" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="130" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="128" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="134" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="133" r="1.7" fill="#ffa889" />
+  <rect x="312" y="130" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="131" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M182 150h162" stroke="#82a286" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="190" y="147" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="206" y="146" width="20" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="233" y="146" width="43" height="8" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <rect x="238" y="144" width="33" height="12" fill="#222124" rx="2" stroke="none" stroke-width="1" />
+  <circle cx="294" cy="150" r="4.8" fill="#f15a2c" />
+  <circle cx="293" cy="149" r="1.7" fill="#ffa889" />
+  <rect x="312" y="146" width="26" height="8" fill="#353436" rx="1" stroke="none" stroke-width="1" />
+  <rect x="343" y="147" width="10" height="6" fill="#c8c7c9" rx="1" stroke="none" stroke-width="1" />
+  <path d="M208 21H333M208 169H333" stroke="#b4c5ac" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M119 94H162M378 94H421" stroke="#f15a2c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="162" cy="94" r="3" fill="#f15a2c" />
+  <circle cx="378" cy="94" r="3" fill="#f15a2c" />
+  <text x="65" y="85" font-size="15" font-weight="700" fill="#353436" text-anchor="middle">Field side</text>
+  <text x="65" y="109" font-size="14" font-weight="400" fill="#5c5b5f" text-anchor="middle">Inputs</text>
+  <text x="475" y="85" font-size="15" font-weight="700" fill="#353436" text-anchor="middle">Logic side</text>
+  <text x="475" y="109" font-size="14" font-weight="400" fill="#5c5b5f" text-anchor="middle">Outputs</text>
+</svg>

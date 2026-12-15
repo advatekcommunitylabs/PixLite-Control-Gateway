@@ -1,0 +1,18 @@
+# Save scroll and preview stability, 12 November 2026
+
+The browser cue editor reproduced a 112-pixel scroll jump during Save. The catalogue's pending state removed its password/refresh row and reduced the document height; completing the read expanded it again. Save also rebuilt the editor and preview at request start, restarting unchanged preview content and animations.
+
+The fix keeps catalogue controls in place with a reserved status line, disabling them during a read. Starting Save updates busy state and interaction guards without replacing the form. Same-route renders restore the current scroll position. The preview retains its existing nodes when generated content is unchanged, and observation-driven preview updates wait until Save has settled. Real content, route, authentication and output guards continue to update. The outgoing wake copy is still discarded on the next render.
+
+## Checks
+
+- The original narrow-screen reproduction changed scroll position from 2033 to 1921. The corrected reproduction remained at 2053 throughout. A manual browser-control check recorded 120 frames at exactly 2053, with the edited cue retained and no console errors. All traffic was supplied by disposable loopback fixtures.
+- The save regression passed 48 cases across Chromium, Firefox and WebKit, 390/1440-pixel viewports, normal/reduced motion, cue/display forms and successful/refused saves. Maximum measured scroll delta was zero. Pending requests retained form and preview nodes; repeated clicks sent one request; refused saves retained edits and sent no automatic retry.
+- Existing menu, wake, surface, workspace and maintenance checks passed 516 assertions in 36 evaluator runs. Same-page motion checks now verify retained element and animation identity rather than assuming the presence of an animation class proves a restart. The initial class-based failures are preserved. The retained-node renderer does not cancel a running animation merely to remove its class.
+- Strict application/tool/type checks, 1265 translated messages and 96 Node tests passed. The dedicated save fixture passed separate strict TypeScript checking. Production, ordinary embedded and installed web builds passed. Installed assets use 429447 raw bytes and 127870 stored bytes including the manifest, within unchanged limits.
+
+Early fixture revisions also exposed unrelated observation updates and a Firefox focus/scroll timing assumption in a synthetic DOM click. The final fixture waits for initial observation readiness and starts frame sampling from a real Save click. This preserves the actual pending-save assertion and checks for movement after the user's action. No authentication or output rule was relaxed to satisfy a test.
+
+Candidate 77 built and passed signature and image-contract verification for ESP32-S3 revision 2, profile schema 13 and storage layout 2. All 55 native overlay inputs match the prepared SDK; native artwork is unchanged. Signed application: 1445888 bytes, SHA-256 `464cf8c76336f993864cc9e3a5e3bc0b4d19f5f4e27ebebb10fc8928398d4443`. It is not installed. The last instrumented installed release remains 70. Automatic approval review previously blocked USB flashing with `blocked by policy`; no retry or alternate installation route was attempted.
+
+This verifies the reproducible web-editor issue. It does not establish physical LCD behaviour. No hardware, controller output or firmware write occurred. A4-S/E16-S validation, restoration and accepted cleanup/releases remain pending before GitHub publication. Private baseline, failure and corrected records are referenced by `.local/current-save-presentation-review-path.txt`.

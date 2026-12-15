@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": null,
+  "sourceRevision": null,
+  "boards": {
+    "portworld-yc-sm43p-395hsd": { "catalogSha256": null, "factorySha256": null },
+    "sonoff-dongle-m-mg24": { "catalogSha256": null, "sourceSha256": null }
+  }
+}

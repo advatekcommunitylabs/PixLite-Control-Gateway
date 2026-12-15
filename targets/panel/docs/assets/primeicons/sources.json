@@ -1,0 +1,103 @@
+{
+  "project": "PrimeIcons",
+  "version": "7.0.0",
+  "commit": "8257188285aea5a50ebbd340d71c9f673e8c0323",
+  "retrieved": "2026-10-23",
+  "files": [
+    {
+      "file": "play.svg",
+      "upstreamPath": "raw-svg/play.svg",
+      "gitBlobSha": "76dd8f2180eb400fa0511dc4b5b683baa47441ac",
+      "sha256": "ac6745ec598d29cbeada35df5c1bb0a6b1cbcf0b9ce26cc13a72daa9f5630923"
+    },
+    {
+      "file": "list.svg",
+      "upstreamPath": "raw-svg/list.svg",
+      "gitBlobSha": "0e39dc65b99385ed4ccde7c1da07dbd8e726ea07",
+      "sha256": "795c8236b480aa2a08bc8b3221f03ef1e7ce77356bfff8eebbe88e432f28dbd6"
+    },
+    {
+      "file": "stop.svg",
+      "upstreamPath": "raw-svg/stop.svg",
+      "gitBlobSha": "8ebbccab699fde9f49831cf8c99a2f6f41997341",
+      "sha256": "7d83a66fb60434145ba8b70f38d8bcaa87cc1897052c70d0edc85d34a2538187"
+    },
+    {
+      "file": "arrow-right.svg",
+      "upstreamPath": "raw-svg/arrow-right.svg",
+      "gitBlobSha": "89ebf32f0066d1d3ca20f7b6c07f5c49aadc5817",
+      "sha256": "e827d59e538dd2b1b21306962c06ba6b39db64a2bff7b42c6b7a4cf232752a4e"
+    },
+    {
+      "file": "th-large.svg",
+      "upstreamPath": "raw-svg/th-large.svg",
+      "gitBlobSha": "d70a1ef72152e69df048700940c6aaf95eb26939",
+      "sha256": "a7af7a02002f580c5a0c4debff99f5bc282707e05370678046832f447d4669b9"
+    },
+    {
+      "file": "server.svg",
+      "upstreamPath": "raw-svg/server.svg",
+      "gitBlobSha": "701853d84a2aaf43b99fe187846a950800ad096c",
+      "sha256": "81bba1667f5deb0611314751135b6bea9f77980e60e76149b98b49457b55109c"
+    },
+    {
+      "file": "sliders-h.svg",
+      "upstreamPath": "raw-svg/sliders-h.svg",
+      "gitBlobSha": "e69b9813d096fc6018e6b26ba6e5b111a65874e3",
+      "sha256": "f220dbe81e4c0465af733497d792b79069d92bd252bfd524fb05f4c87692af8c"
+    },
+    {
+      "file": "cog.svg",
+      "upstreamPath": "raw-svg/cog.svg",
+      "gitBlobSha": "98734e0ce13bf486524e65c2b549a34e32fd9bc3",
+      "sha256": "eb08dc08d50f78f538ffda5d0551d5808b2f5dca5f0d8651e6af3065717ab97f"
+    },
+    {
+      "file": "LICENSE",
+      "upstreamPath": "LICENSE",
+      "gitBlobSha": "0f489905a4a1a41b2d0d65d849b6a8cbb86cc9b7",
+      "sha256": "140e5886a54d897d852dbf7eeffd2c464467eddfcb04374241f90c61658493bd"
+    },
+    {
+      "file": "chevron-right.svg",
+      "upstreamPath": "raw-svg/chevron-right.svg",
+      "gitBlobSha": "ee6c9760a2d50ac51129954e5f3f3d8361357b39",
+      "sha256": "11402bb1430e8db0a5a3e8092b801939c8f96cb7ea62ac43816f546a609abc1e",
+      "retrieved": "2026-10-27"
+    },
+    {
+      "file": "moon.svg",
+      "upstreamPath": "raw-svg/moon.svg",
+      "gitBlobSha": "fac34957425ef116a38a17c9b0e2eef5e0bd97f8",
+      "sha256": "d45d61ab5b1677ab101c4f555625039095d0a3b0a210e18af631885802dea1ac",
+      "retrieved": "2026-10-27"
+    },
+    {
+      "file": "lock.svg",
+      "upstreamPath": "raw-svg/lock.svg",
+      "gitBlobSha": "f175aa3be5e3a53869300972a67f7460379ce165",
+      "sha256": "1b65ec816896d666d9bf53af4cb9575e05c9f2b82b74f1192c8de2de1b2d438e",
+      "retrieved": "2026-10-27"
+    },
+    {
+      "file": "sun.svg",
+      "upstreamPath": "raw-svg/sun.svg",
+      "gitBlobSha": "d637900ac1e2cd4c783a05a43d177921c6872543",
+      "sha256": "e03a4fb50470b738942834735b86fe6cd864cfd81195e7e2eeae9b1b23580cd0",
+      "retrieved": "2026-11-12"
+    },
+    {
+      "file": "palette.svg",
+      "upstreamPath": "raw-svg/palette.svg",
+      "gitBlobSha": "0cabfe5b70fa5dbb52ce2ae1131a792458ded6f5",
+      "sha256": "7159dafe4bc9a16e588e0137fb857437524c66da503ee6944f7eacd100145d0e"
+    },
+    {
+      "file": "replay.svg",
+      "upstreamPath": "raw-svg/replay.svg",
+      "gitBlobSha": "234c51c2d08f1e67de1ef0eb93cce740bb7539d2",
+      "sha256": "ef5df85a9125037c483ae90dc2bea7eb9dee499a893b6376e1f6578cac05badd",
+      "retrieved": "2026-11-14"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.build/
+build/
+dist/
+node_modules/
+__pycache__/
+.pio/
+/private/
+*.key
+*.pem
+*.pfx
+*.bin
+*.pcap*
+
+# Keep the internal discussion copy on the desktop.
+/docs/pixlite-control-gateway-discussion.html

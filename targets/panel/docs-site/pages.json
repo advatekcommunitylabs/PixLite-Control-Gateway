@@ -1,0 +1,21 @@
+[
+  {"label":"Start here","pages":[
+    ["docs/guide/index.md","index","Guide home","Portworld YC-SM43P setup, operation and prototype status."],
+    ["docs/guide/hardware.md","hardware","Hardware and ordering","Check the Portworld YC-SM43P model and gather the connections you need."],
+    ["docs/guide/installation.md","installation","Initial installation","Browser USB installer, offline operation and recovery options."],
+    ["docs/guide/setup.md","setup","Connect and configure","Open the panel, sign in, add PixLites, and save a clear starting configuration."]
+  ]},
+  {"label":"Make it yours","pages":[
+    ["docs/guide/panel-setup.md","panel-setup","Arrange pages and cues","Create useful buttons, hide unused choices, and confirm disruptive actions."],
+    ["docs/guide/display.md","display","Display and access","Set brightness and sleep, and distinguish local, web and screen-lock codes."]
+  ]},
+  {"label":"Use and maintain","pages":[
+    ["docs/guide/operation.md","operation","Everyday operation","Play lighting, choose colors, adjust intensity, and check your controllers."],
+    ["docs/guide/maintenance.md","maintenance","Maintenance","Change networking, back up your setup, and check updates and diagnostics."],
+    ["docs/guide/updates.md","updates","Later updates","Signed web-update workflow and the remaining release qualification."],
+    ["docs/guide/troubleshooting.md","troubleshooting","Troubleshooting","Find help with access, missing lighting choices, and connection problems."]
+  ]},
+  {"label":"Try it","pages":[
+    ["docs/guide/preview.md","preview","Try the preview","Explore the touchscreen and web setup with example devices."]
+  ]}
+]

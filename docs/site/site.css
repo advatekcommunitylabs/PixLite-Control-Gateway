@@ -1,0 +1,75 @@
+:root {
+  color: #353436;
+  background: #f9f9f9;
+  font: 100%/1.6 "Forma DJR Display", "Century Gothic", system-ui, sans-serif;
+  --ink: #353436;
+  --border: #dedcde;
+  --orange: #f15a2c;
+  --link: #923409;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+a { color: var(--link); text-underline-offset: .19em; }
+:focus-visible { outline: 3px solid #1260a4; outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(100% - clamp(2rem, 8vw, 6rem), 72rem); margin-inline: auto; }
+.site-header { background: #fff; border-bottom: 1px solid var(--border); }
+.site-header .wrap, .site-nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
+.site-header .wrap { justify-content: space-between; padding-block: .75rem; }
+.site-name { color: var(--ink); font-weight: 750; text-decoration: none; }
+.site-nav a { padding-block: .25rem; }
+.site-nav [aria-current] { color: var(--ink); font-weight: 700; }
+.skip { position: absolute; inset-inline-start: 1rem; padding: .55rem; background: #fff; transform: translateY(-130%); z-index: 2; }
+.skip:focus { transform: translateY(0); }
+
+main.wrap { padding-block: clamp(1.6rem, 5vw, 3.6rem); }
+h1, h2, h3 { color: var(--ink); line-height: 1.14; }
+h1 { font-size: clamp(2.25rem, 6.4vw, 4rem); letter-spacing: -.045em; margin: .55rem 0 1.1rem; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin: 0 0 .65rem; letter-spacing: -.025em; }
+h3 { margin: 0 0 .45rem; }
+p { margin: 0 0 1rem; }
+.labs { font-weight: 700; }
+.hero { display: grid; align-items: center; gap: clamp(1.4rem, 3vw, 2.3rem); }
+.hero-copy { border-inline-start: .3rem solid var(--orange); padding-inline-start: clamp(.8rem, 2vw, 1.5rem); }
+.hero-copy > p { font-size: clamp(1.04rem, 2vw, 1.3rem); max-width: 48rem; }
+.overview { width: 100%; border-radius: .55rem; }
+.button { display: inline-block; border: 1px solid #a6a2a6; border-radius: .35rem; background: #fff; color: var(--ink); font: inherit; font-weight: 690; padding: .53rem .85rem; text-align: center; text-decoration: none; cursor: pointer; }
+.button.primary { background: var(--link); border-color: var(--link); color: #fff; }
+.button:hover { box-shadow: 0 0 0 2px var(--border); }
+.hardware, .first-cue { margin-top: clamp(1.9rem, 4vw, 3rem); }
+.device-grid { display: grid; gap: .85rem; margin-block: 1.25rem; }
+.device { background: #fff; border: 1px solid var(--border); border-radius: .55rem; padding: 1.2rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.device .model { font-weight: 650; overflow-wrap: anywhere; }
+.device > a { margin-top: auto; font-weight: 650; }
+.first-cue { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding: clamp(1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); background: #fff; border-radius: .55rem; }
+.first-cue p { margin: 0; max-width: 39rem; }
+.site-footer { border-top: 1px solid var(--border); background: #fff; padding-block: 1.2rem; }
+.site-footer p { margin: 0; }
+
+.guide { max-width: 49rem; min-width: 0; overflow-wrap: anywhere; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.guide h2 { margin-top: 1.8rem; }
+.guide h3 { margin-top: 1.3rem; }
+.guide img { max-block-size: 36rem; object-fit: contain; }
+.guide ul, .guide ol { padding-inline-start: 1.5rem; }
+.guide li + li { margin-top: .45rem; }
+.guide table { display: block; overflow-x: auto; border-collapse: collapse; }
+.guide th, .guide td { border: 1px solid var(--border); background: #fff; padding: .55rem .7rem; text-align: start; }
+.guide pre { padding: 1rem; overflow-x: auto; background: #ededed; border-radius: .4rem; }
+.guide blockquote { margin-inline: 0; padding: .75rem 1rem; border-inline-start: .23rem solid var(--orange); background: #fff; }
+.guide blockquote > :last-child { margin-bottom: 0; }
+.guide-actions { margin-bottom: 1.2rem; }
+
+@media (min-width: 44rem) { .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 63rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+@media print {
+  .site-header, .site-footer, .skip, .guide-actions { display: none !important; }
+  body { background: #fff; color: #000; }
+  .wrap { width: 100%; }
+  main.wrap { padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
+  img, pre, blockquote { break-inside: avoid; }
+  .guide pre { white-space: pre-wrap; }
+}

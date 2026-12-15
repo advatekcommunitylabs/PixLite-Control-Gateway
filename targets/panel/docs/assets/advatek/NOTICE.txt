@@ -1,0 +1,12 @@
+Advatek logos are copyright and trademarks of Advatek Lighting.
+
+On 15 December 2026 Advatek authorised copying, modification and
+redistribution of the included logos with PixLite Control Gateway,
+including its installer, firmware and GPL-3.0-only corresponding source.
+The logos remain Advatek property and are excluded from the general MIT
+licence. Advatek reserves its trademark rights. This permission does
+not grant a trademark licence or imply endorsement of modified versions.
+
+Official standard and white logos, without tagline, from Advatek Partner
+Collateral. Scaled proportionally to 240 x 49 pixels and encoded as lossless
+WebP for the 480 x 480 panel. Artwork and transparent clear space are retained.

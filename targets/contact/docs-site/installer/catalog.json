@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "boards": [
+    {
+      "id": "waveshare-esp32-s3-eth",
+      "name": "Waveshare ESP32-S3-ETH / ESP32-S3-POE-ETH",
+      "status": "pending",
+      "message": "Prebuilt browser installation is awaiting USB qualification. Use the Arduino guide below."
+    },
+    {
+      "id": "waveshare-esp32-s3-eth-8di-8ro",
+      "name": "Waveshare ESP32-S3-ETH-8DI-8RO / ESP32-S3-POE-ETH-8DI-8RO",
+      "status": "pending",
+      "message": "Prebuilt browser installation is awaiting USB qualification. Use the Arduino guide below."
+    },
+    {
+      "id": "sonoff-dongle-m-mg24",
+      "name": "SONOFF Dongle-M with EFR32MG24",
+      "status": "pending",
+      "message": "Browser flashing is gated pending the release hardware checks. USB setup is available for an installed bench unit."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+/* Disposable host Simulator production preview only. Local fixtures, no hardware. */
+async () => {
+  const checks = [], state = () => window.TouchMock.snapshot();
+  const check = (name, ok) => { if (!ok) throw Error(name); checks.push(name); };
+  const click = selector => { const el = document.querySelector(selector); if (!el || el.disabled) throw Error('Unavailable ' + selector); el.click(); };
+  const until = async fn => { for (let i = 0; i < 250; i++) { if (fn()) return; await new Promise(resolve => setTimeout(resolve, 20)); } throw Error('Boot UI timeout'); };
+  click('[data-action="reset"]'); click('[data-action="reset-confirm"]');
+  click('[data-action="section"][data-id="display"]');
+  const originalDecode = Image.prototype.decode, initial = JSON.stringify(state().runtime);
+  const startupErrors=[];
+  const onStartupError=()=>startupErrors.push('error');
+  const onStartupRejection=()=>startupErrors.push('unhandledrejection');
+  window.addEventListener('error',onStartupError);window.addEventListener('unhandledrejection',onStartupRejection);
+  let release;
+  const blocked = new Promise(resolve => { release = resolve; });
+  try {
+    Image.prototype.decode = function () { return blocked.then(() => originalDecode.call(this)); };
+    click('[data-action="preview-boot"]');
+    check('Startup always supplies a branded splash and subtle progress bar', state().session.boot.active && !!document.querySelector('.p-startup .p-brand') && !!document.querySelector('.p-boot-progress[role="progressbar"]') && !document.querySelector('.p-startup [data-action="splash-dismiss"]'));
+    await new Promise(resolve => setTimeout(resolve, 850));
+    check('Delayed assets hold readiness instead of advancing a timed percentage to ready', state().session.boot.active && state().session.boot.completed < 5 && document.querySelector('.p-boot-progress').getAttribute('aria-valuenow') !== '5');
+    const overlay = document.querySelector('.p-startup'), screen = document.querySelector('#panel-screen');
+    const statusText=overlay.querySelector('.p-boot-status p');
+    overlay.click();statusText.click();
+    statusText.firstChild.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    await new Promise(resolve=>setTimeout(resolve,20));
+    check('Held startup safely ignores background, text and non-Element actionless clicks',!startupErrors.length&&state().session.boot.active&&!state().lastResult&&JSON.stringify(state().runtime)===initial);
+    check('Startup fits 480 square without scrolling', overlay.scrollWidth <= overlay.clientWidth && overlay.scrollHeight <= overlay.clientHeight && screen.offsetWidth === 480 && screen.offsetHeight === 480);
+    const cueControls = () => [...screen.querySelectorAll('[data-action="cue"]')];
+    check('Saved controls are prepared behind the inert overlay', cueControls().length > 0 && cueControls().every(el => !!el.closest('[inert]')) && document.querySelector('#editor').inert && !overlay.closest('[inert]'));
+    document.querySelector('[data-action="cue"][data-id="welcome"]').click();
+    check('A synthetic underlying touch cannot operate outputs during startup', !state().lastResult && JSON.stringify(state().runtime) === initial);
+    check('No Continue button can bypass startup readiness', !document.querySelector('.p-startup button'));
+    release(); await until(() => !state().session.boot.active);
+    check('Readiness completes all five milestones and hands over automatically', state().session.boot.completed === 5 && !document.querySelector('.p-startup') && !document.querySelector('#editor').inert && cueControls().length > 0 && cueControls().every(el => !el.closest('[inert]')));
+    check('Startup preserves saved configuration and output state', JSON.stringify(state().runtime) === initial && !state().lastResult && state().saved.targets.length === 2);
+    Image.prototype.decode = function () { return new Promise(() => {}); };
+    click('[data-action="preview-boot"]'); await until(() => !state().session.boot.active);
+    check('A hung optional decode reaches its deadline and releases local controls', !state().session.boot.error && state().session.boot.completed === 5 && document.querySelector('#toast').textContent.includes('artwork'));
+    Image.prototype.decode = function () { return this.src.includes('standard') ? Promise.reject(Error('Simulated missing artwork')) : originalDecode.call(this); };
+    click('[data-action="preview-boot"]'); await until(() => !state().session.boot.active);
+    check('Unavailable optional artwork uses a bounded fallback without blocking operation', !state().session.boot.error && document.querySelector('#toast').textContent.includes('artwork') && !state().lastResult);
+    let releaseOld;
+    const old = new Promise(resolve => { releaseOld = resolve; });
+    Image.prototype.decode = function () { return old.then(() => originalDecode.call(this)); };
+    click('[data-action="preview-boot"]');
+    click('[data-action="reset"]'); click('[data-action="reset-confirm"]');
+    releaseOld(); await new Promise(resolve => setTimeout(resolve, 250));
+    check('Reset cancels stale startup work without a later overlay or action', !state().session.boot.active && !document.querySelector('.p-startup') && !state().lastResult);
+    Image.prototype.decode = originalDecode;
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 64, 64);
+    const artwork = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const transfer = new DataTransfer(); transfer.items.add(new File([artwork], 'white-startup.png', { type: 'image/png' }));
+    document.querySelector('#splash-file').files = transfer.files; document.querySelector('#splash-file').dispatchEvent(new Event('change', { bubbles: true }));
+    await until(() => !!state().draft.display.appearance.image);
+    const use = document.querySelector('[data-appearance="imageUse"]'); use.value = 'both'; use.dispatchEvent(new Event('change', { bubbles: true }));
+    click('[data-action="preview-draft"]'); click('[data-action="preview-boot"]');
+    await until(() => document.querySelector('.p-boot-status') && getComputedStyle(document.querySelector('.p-boot-status')).color === 'rgb(0, 0, 0)');
+    check('Custom light startup artwork uses black text and the standard official logo', !!document.querySelector('.p-startup .p-wallpaper') && document.querySelector('.p-boot-brand img').src.includes('standard'));
+    await until(() => !state().session.boot.active); click('[data-action="preview-saved"]');
+    click('[data-action="section"][data-id="devices"]');
+    click('[data-action="toggle-online"][data-id="facade"]'); click('[data-action="toggle-online"][data-id="garden"]');
+    const offline = JSON.stringify(state().runtime);
+    click('[data-action="section"][data-id="display"]'); click('[data-action="preview-boot"]'); await until(() => !state().session.boot.active);
+    check('Offline controllers do not hold local startup or trigger reconnection writes', !state().runtime.facade.online && !state().runtime.garden.online && JSON.stringify(state().runtime) === offline && !state().lastResult);
+    const enabled = document.querySelector('[data-lock="enabled"]'); enabled.checked = true; enabled.dispatchEvent(new Event('change', { bubbles: true }));
+    for (const selector of ['#new-passcode', '#confirm-passcode']) { const el = document.querySelector(selector); el.value = '3456'; el.dispatchEvent(new Event('input', { bubbles: true })); }
+    click('[data-action="save"]'); await until(() => state().session.passcodeConfigured);
+    click('[data-action="preview-boot"]'); await until(() => !state().session.boot.active);
+    check('Startup preserves the touch lock and cannot bypass the passcode', state().session.locked && state().session.asleep && !!document.querySelector('.p-wake') && JSON.stringify(state().runtime) === offline && !state().lastResult);
+    click('[data-action="section"][data-id="backup"]'); click('[data-action="factory-reset"]'); click('[data-action="factory-reset-confirm"]');
+    click('[data-action="section"][data-id="display"]'); click('[data-action="preview-boot"]'); await until(() => !state().session.boot.active);
+    check('Unconfigured startup hands over to the IP setup instruction', !state().saved.targets.length && !!document.querySelector('.p-setup-address') && !document.querySelector('.p-wake'));
+    return { passed: checks.length, checks };
+  } finally { release(); Image.prototype.decode = originalDecode; window.removeEventListener('error',onStartupError); window.removeEventListener('unhandledrejection',onStartupRejection); }
+}

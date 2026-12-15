@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+web/dist/
+site/
+build/
+.build/
+.pio/
+.cache/
+coverage/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.inspect.ndjson
+docs/assets/hardware-schematics/Advatek-Trigger-Hardware-Schematics.pptx

@@ -1,0 +1,22 @@
+ADVATEK TOUCH PANEL USB INSTALLER
+
+1. Extract the whole package into a folder. Keep the usb folder with its
+   catalog, signed app and assets.
+2. Run "py -3 serve-offline.py" on Windows or "python3 serve-offline.py"
+   on macOS or Linux. Python 3 is needed and uses only its standard library.
+3. Open the printed localhost address in Chrome or Edge. The page and signed
+   app load from this copy. No Internet connection or driver download is used.
+4. Export the panel configuration, verify the hardware label and unplug
+   Ethernet. Check the panel over USB before choosing Install signed update.
+5. Wait for verification of the app and trial boot selection. Unplug USB,
+   reconnect power and confirm the running release in Firmware.
+6. If the write was interrupted, check the running release and settings
+   before reopening the installer. If the panel cannot start, follow the
+   recovery guide. Stop the offline server when finished.
+
+An approved release catalog and signed app are supplied together by the
+release maintainer. This installer does not convert factory firmware or
+support arbitrary .bin files. Its offline copy still needs a browser with
+Web Serial and a Windows/macOS/Linux USB connection that exposes the panel
+as a serial device. See installation.html for USB recovery and developer
+installation.

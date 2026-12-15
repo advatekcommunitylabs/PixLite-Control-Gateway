@@ -1,0 +1,42 @@
+# Identify and network services, candidate 91
+
+Status: offline firmware build, protocol/storage tests, native UI and relevant browser regressions pass. Orange/blue native and browser-preview renders have been reviewed. Not signed, installed, pushed or hardware-qualified. Candidate 90's earlier border-only build and all earlier images remain preserved separately.
+
+## Behaviour
+
+- Overview > Identify panel requests an eight-second display pattern after web administrator authentication. The native display uses expanding sonar rings, a rotating segmented scan, corner markers, device name and countdown. Every graphic uses the current global interface accent. The removed lighting caption is not displayed.
+- Drawing uses one temporary LVGL overlay object, bounded straight-line geometry and the existing navigation timer. Curves use five-degree vector segments, avoiding LVGL's large-radius mask cache. It allocates no image or wheel buffer and targets at most 25 visual updates per second. This is a scheduling limit, not a measured physical frame rate. Full-screen flashing and backlight strobing are absent. The host preview has corresponding accent-based geometry and honours browser reduced motion.
+- The display returns to its original screen and sleep brightness. Identify consumes pointer input without unlocking or changing the underlying page. A pending request lasts at most five seconds; failed response delivery cancels it. Busy requests do not extend the effect. Browser acknowledgement means requested, not physically observed. ADAR-triggered Identify is not implemented.
+- Controller API transport defaults to HTTP port 80. HTTPS port 4443 is an explicit saved choice and retains CA, certificate-name and date verification. Failed HTTPS does not downgrade automatically. Both modes preserve API family/MAC/version checks, Operator authentication, captured actions and dispatch/readback revalidation. HTTP provides no confidentiality or cryptographic peer identity.
+- NTP is off by default. Optional time synchronization and the configured server are available in browser Network > Network services > Refresh and local Admin settings > Network settings > Services. Save persists them independently of cue-profile schema 15. Edits and navigation do not send controller output.
+- A missing services record uses HTTP/on and NTP/off without writing flash. An uncertain write blocks services until restart and successful storage reconciliation. Factory reset includes this namespace. Normal stale forms must be read again before another save.
+- Disabled NTP starts no SNTP client. Enabled NTP waits for the wired interface, uses the configured IP/DNS server and retries failed initialization after 30 seconds. A TCP/IP callback queues time instead of directly changing the wall clock. The worker uses the shared controller transaction gate and revalidates the current enabled policy revision. Old or stale responses cannot update the clock after disable or a server change. NTP is unauthenticated.
+- Authenticated browser clock updates may be repeated, including backwards, within the existing 2026 to 2099 UTC range while no controller transaction is active. HTTP reads do not depend on a provisioned wall clock. Monotonic deadlines are unchanged.
+
+## Diagnosis limits
+
+ADAR responder and discovery use distinct sockets: responder port 49151 and an ephemeral client port. Discovery excludes the panel's own Ethernet MAC. No direct socket collision was found in source. This does not establish physical discovery or catalogue reliability.
+
+The former controller client rejected reads before connecting unless both approved trust and an explicit clock setting were present. This affected catalogue reads through the separate PixLite API `fileList` path. It is a source-level explanation consistent with missing readback, not a proven cause on the connected hardware. HTTP removes those prerequisites; actual A4-S/E16-S reads and output gates remain open.
+
+## Offline evidence
+
+- 112 Node tests, strict TypeScript and three-catalog validation passed, including lossless generated-catalog roundtrips and escaped-token/Unicode cases. Build-local dictionary packing changes only presentation strings, not protocol or saved data.
+- Full protocol/storage host suite passed, including HTTP without a clock, the retained HTTPS configuration, repeated clock changes, Identify admission, services origin/auth/type/revision rejection, persistent reload, five uncertain-write cases, corrupt records and the actual NTP worker with held time/network callbacks.
+- Full actual LVGL host suite passed within the unchanged 96 KiB pool. New Services tests use the shared keyboard, reject malformed server input, save explicitly, discard cancelled edits and close on authentication change. Identify verifies pointer consumption, sleep restoration, blue accent pixels and rendering over the maximum catalogue/power-monitoring fixture. Actual 480 by 480 frames and a complete sonar cycle are retained locally.
+- Final installed Identify and Services fixtures passed in Chromium, Firefox and WebKit at 390 and 1440 pixels. Services checks cover default HTTP/NTP-off, save/reload, explicit HTTPS, uncertain writes, no silent fallback, malformed input, French/Spanish layout and session expiry. All traffic is intercepted; no device or NTP server is contacted.
+- Browser network tests pass in six contexts, session boundaries in 18 contexts and localization in 12 contexts covering three catalogs and 12 routes. Orange/blue host Identify previews have the expected accent pixels, matching typography/corner markers, an eight-second return and no API requests.
+- Installed web assets: 427132 raw bytes and 130996 embedded bytes including the manifest, within the unchanged 420 KiB raw and 128 KiB storage limits. The offline embedded bundle also passes its unchanged limits. The private guide builds all 11 pages without overwriting previous outputs. The final host-only visual refinement leaves the installed asset manifest byte-for-byte unchanged.
+- ESP-IDF 5.5.1 builds the final unsigned release-91 application, 1769472 bytes in the existing 5 MiB application slot. All 84 application overlay files match the built SDK. SHA-256: `b1d1e6e4beca2f6b6974e303d1f202c8fa5225a0f3ea7c185279d34c9649e83c`. The linked `sntp_sync_time` symbol is the strong implementation in this overlay. The compiled application's profile/storage compatibility checks pass; this is not flash or boot evidence.
+
+Local evidence root: `.local/panel-identify-20261114-180447/`. Intermediate failed tests/builds remain retained. The ESP compiler caught an array-declaration mismatch, which was corrected. A parallel build failed with Windows error 1455, paging-file capacity; a browser run also timed out. Reduced compiler concurrency completed the build. A separate Firefox navigation timeout did not reproduce in an isolated 595 ms load or the final Identify/settings run. An existing colour fixture was initially pointed at the offline bundle through the wrong environment variable; the current installed bundle was then tested. A WebKit stability timeout passed on its isolated rerun. These are harness/environment observations, not device diagnoses.
+
+The maximum-catalogue Identify test found an actual LVGL circle-mask allocation failure. Fixed-size vector segments replace those arcs, and the same capacity test now passes. The native heap assertion waits for the existing closing transition before measuring steady-state free space, rather than relying on optional screenshot capture to advance animations. The input fixture supplies an idle release sample after identification, matching the existing consume-until-release behaviour.
+
+## Remaining acceptance
+
+Physical smoothness, LCD appearance, actual NTP synchronization, controller HTTP readback, ADAR visibility, A4-S/E16-S scene/playlist gates and release acceptance remain unverified. No USB, serial, flashing, controller access, GitHub push or publication occurred in this work.
+
+## References
+
+Advatek Lighting, PixLite Mk3 API v1.9, 17 June 2026, and ADAR v1.0, 22 October 2021, from the preserved versioned shared references. Espressif, [ESP-IDF 5.5.1 system time](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/system/system_time.html), for the optional SNTP client and weak clock-update override. See also [transport policy](CONTROLLER-TLS.md).

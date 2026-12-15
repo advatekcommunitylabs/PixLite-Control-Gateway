@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Install Advatek Touch Panel</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <p class="product">ADVATEK COMMUNITY LABS</p>
+    <h1>Install Touch Panel</h1>
+    <p><strong id="intro">Step 1 of 2. Install release 103 on the Portworld YC-SM43P 395HSD.</strong></p>
+    <p id="purpose">After the first restart, the installer checks that the panel started successfully. You can then save a working copy of the firmware on the panel in case an update fails to start.</p>
+    <details><summary>How much space does recovery use?</summary><p>The panel reserves two 5 MiB slots for firmware. Updates alternate between them, so the previous working version stays available. No extra copies build up. Cues and settings use separate space. Export them from Backup to keep a copy on your computer.</p></details>
+    <ol>
+      <li>Keep the panel powered, disconnect Ethernet and connect USB directly.</li>
+      <li id="install-step">Check the stock panel and install release 103. Wait for verification.</li>
+      <li id="confirm-step">Restart the panel. When Device setup appears, continue to step 2.</li>
+    </ol>
+    <p id="status" role="status" aria-live="polite">Checking installer files…</p>
+    <label><input id="ready" type="checkbox" disabled> <span id="ready-copy">I checked the 395HSD label, saved the original Portworld firmware for this panel and disconnected Ethernet.</span></label>
+    <div class="actions">
+      <button id="connect" disabled>Check stock panel</button>
+      <button id="install" disabled>Install release 103</button>
+      <button id="disconnect" disabled>Disconnect</button>
+    </div>
+    <p><a id="recovery-setup" href="?mode=recovery">Already at Device setup? Continue to step 2</a></p>
+    <p id="write-note">This replaces the Portworld firmware and settings. Keep power and USB connected until verification finishes. See the included README for recovery.</p>
+    <p><a href="./licenses/esptool-js.txt">Espressif serial library license</a> and <a href="./licenses/pako.txt">Pako license</a>.</p>
+  </main>
+  <script type="module" src="./stock-browser.ts"></script>
+</body>
+</html>

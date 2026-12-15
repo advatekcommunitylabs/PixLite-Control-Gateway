@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixLite Gateway | Ethernet</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<!--DEVICE_HEADER-->
+<div class="device-frame">
+<nav aria-label="Sections">
+<a href="#overview">Overview</a>
+<a href="#library">Cues</a>
+<a href="#input-title">Inputs</a>
+</nav>
+<main>
+<div class="bar" id="overview"><h1 id="name">PixLite Gateway</h1><button id="refresh">Refresh</button></div>
+<section aria-label="Overview">
+<div class="bar"><strong>Saved PixLites</strong><span id="clock"></span></div>
+<div id="target">Connecting…</div>
+<ol data-progress id="progress"></ol>
+<p id="last"></p>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="bar" id="library"><h2>Cues <small id="count"></small></h2>
+<div class="bar"><button id="watch" hidden>Watch cues</button><button class="primary" id="add" disabled>New cue</button></div></div>
+<p id="latest" role="status"></p>
+<section id="cues">Loading saved cues…</section>
+<h2 id="input-title">Inputs</h2>
+<section id="inputs">Loading inputs…</section>
+<p class="hint">Use USB setup to add PixLites, learn buttons or change the OSC sender. Use HTTP only on a trusted network.</p>
+</main>
+</div>
+<dialog aria-labelledby="title">
+<form id="editor">
+<div class="bar"><h2 id="title">New cue</h2><button type="button" id="cancel">Cancel</button></div>
+<div id="draft">
+<label for="label" id="name-label">Cue name</label>
+<input id="label" required maxlength="24" autocomplete="off">
+<div id="cue-options">
+<div id="actions"></div>
+<div id="more-targets"></div>
+<p id="capacity" class="hint"></p>
+<template id="template">
+<fieldset>
+<div data-key="selectors" class="grid"></div>
+<label data-key="fade-row">Playback fade (seconds)<input data-key="fade" type="number" min="0" max="60" step="0.001" required></label>
+<div data-key="media">
+<button type="button" data-key="browse">Find scenes and playlists</button>
+<p data-key="catalogue" role="status"></p>
+<div data-key="choices" hidden></div>
+<details data-key="manual"><summary>Enter filename manually</summary>
+<label>Exact filename<input data-key="file" maxlength="63" placeholder="Evening.scn or Evening.pl" required></label></details>
+<div data-key="repeat"></div>
+</div>
+<label>Pixel intensity<select data-key="level"><option value="">Keep current level</option><option value="set">Set level</option><option value="release">Release override</option></select></label>
+<div class="grid" data-key="adjust">
+<label>Level (%)<input data-key="percent" type="number" min="0" max="100" required></label>
+<label>Intensity fade (seconds)<input data-key="duration" type="number" min="0" max="60" step="0.001" required></label>
+</div>
+<div class="row"><button type="button" data-key="copy" aria-expanded="false">Copy to others</button>
+<button type="button" data-key="drop">Remove PixLite</button></div>
+<div data-key="copyPanel" hidden></div>
+<p data-key="copyResult" role="status"></p>
+</fieldset>
+</template>
+<div class="grid">
+<label>OSC cue<select id="osc"></select></label>
+<label>Learned press<select id="input"></select></label>
+</div>
+</div>
+<p id="help" class="hint"></p>
+</div>
+<footer>
+<p id="error" role="alert"></p>
+<div class="bar"><button type="button" id="remove">Delete</button><button class="primary" id="save">Save cue</button></div>
+</footer>
+</form>
+</dialog>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Preserve upstream licence texts verbatim in checkouts and source ZIPs.
+*.txt -text
+GPL-3.0-only.txt whitespace=cr-at-eol
+LGPL-2.1.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+picolibc.txt whitespace=-blank-at-eol,-blank-at-eof

@@ -1,0 +1,45 @@
+/* Disposable host Simulator production preview only. Local fixtures, no hardware. */
+async () => {
+  const checks = [], state = () => window.TouchMock.snapshot();
+  const check = (name, ok) => { if (!ok) throw Error(name); checks.push(name); };
+  const click = selector => { const e = document.querySelector(selector); if (!e || e.disabled) throw Error('Unavailable: ' + selector); e.click(); };
+  const change = (selector, value) => { const e = document.querySelector(selector); e.value = value; e.dispatchEvent(new Event('change', { bubbles: true })); };
+  const until = async predicate => { for (let i = 0; i < 150; i++) { if (predicate()) return; await new Promise(r => setTimeout(r, 20)); } throw Error('UI timeout'); };
+  const file = (name, bytes) => { const d = new DataTransfer(); d.items.add(new File([bytes], name, { type: 'application/octet-stream' })); const e = document.querySelector('#firmware-file'); e.files = d.files; e.dispatchEvent(new Event('change', { bubbles: true })); };
+  click('[data-action="reset"]'); click('[data-action="reset-confirm"]');
+  click('[data-action="section"][data-id="network"]');
+  document.querySelector('#admin-login').value='0000';click('[data-action="admin-login"]');await until(()=>!state().admin.busy);
+  if (!state().admin.authorized || document.querySelector('[data-action="network-apply"]').disabled) throw Error('Network must start unlocked before testing firmware maintenance blocking');
+  check('Network is Ethernet-only with both radios disabled', !document.querySelector('#editor').textContent.includes('Wi-Fi') && !document.querySelector('#editor').textContent.includes('Bluetooth') && !document.querySelector('[data-network="uplink"]') && !Object.hasOwn(state().network, 'wifi'));
+  click('[data-action="section"][data-id="firmware"]');
+  const baseline = JSON.stringify({ runtime: state().runtime, saved: state().saved, network: state().network });
+  file('wrong.zip', new Uint8Array(8)); await until(() => !state().firmware.loading);
+  check('Wrong file type is rejected', state().firmware.state === 'File rejected' && document.querySelector('.error-box').textContent.includes('.bin'));
+  file('empty.bin', new Uint8Array(0)); await until(() => !state().firmware.loading);
+  check('Empty file is rejected', !state().firmware.sha256 && state().firmware.error.includes('non-empty'));
+  const bytes = new Uint8Array([1,2,3,4,5]); file('test-panel.bin', bytes); await until(() => !!state().firmware.sha256);
+  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x => x.toString(16).padStart(2, '0')).join('');
+  check('Local file fingerprint is exact and compatibility stays unverified', state().firmware.sha256 === digest && state().firmware.size === 5 && state().firmware.state.includes('unverified'));
+  check('Selection changes no configuration or controller state', JSON.stringify({ runtime: state().runtime, saved: state().saved, network: state().network }) === baseline && !state().lastResult);
+  click('[data-action="firmware-start"]');
+  check('Update simulation starts explicitly', state().firmware.running && state().firmware.progress === 0);
+  click('[data-action="section"][data-id="network"]');
+  check('Network apply is blocked during simulated update', document.querySelector('[data-action="network-apply"]').disabled);
+  click('[data-action="cue"][data-id="welcome"]');
+  check('New output commands are blocked during simulated update', !state().lastResult && state().runtime.facade.mode === 'Live');
+  click('[data-action="section"][data-id="firmware"]'); await until(() => state().firmware.awaitingBoot);
+  check('Simulated restart requires a boot outcome', state().firmware.progress === 100 && state().firmware.state.includes('health check'));
+  click('[data-action="firmware-confirm"]');
+  check('Healthy boot completes simulation without claiming an installation', !state().firmware.awaitingBoot && state().firmware.state.includes('No firmware installed'));
+  change('[data-firmware-scenario]', 'upload-failure'); click('[data-action="firmware-start"]'); await until(() => !state().firmware.running);
+  check('Interrupted upload does not restart or retry', state().firmware.state.includes('interrupted') && state().firmware.error.includes('No automatic retry') && !state().firmware.awaitingBoot);
+  change('[data-firmware-scenario]', 'invalid-image'); click('[data-action="firmware-start"]'); await until(() => !state().firmware.running);
+  check('Image rejection ends the simulated update before restart', state().firmware.state.includes('image rejection') && state().firmware.progress === 70 && !state().firmware.awaitingBoot);
+  change('[data-firmware-scenario]', 'success'); click('[data-action="firmware-start"]'); await until(() => state().firmware.awaitingBoot); click('[data-action="firmware-rollback"]');
+  check('Failed boot can demonstrate rollback', state().firmware.state.includes('rollback complete') && !state().firmware.awaitingBoot);
+  click('[data-action="firmware-start"]'); click('[data-action="firmware-cancel"]'); await new Promise(r => setTimeout(r, 1900));
+  check('Cancellation prevents delayed callbacks from advancing the simulation', state().firmware.state === 'No file selected' && !state().firmware.running);
+  check('Updates preserve configuration playback and exclude image metadata from storage', JSON.stringify({ runtime: state().runtime, saved: state().saved, network: state().network }) === baseline && !localStorage.getItem('advatek-touch-offline-mock-v1').includes(digest));
+  click('[data-action="reset"]'); click('[data-action="reset-confirm"]');
+  return { passed: checks.length, checks };
+}

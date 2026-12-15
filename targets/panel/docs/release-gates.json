@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "model": "Portworld YC-SM43P",
+  "boardProfile": "395HSD",
+  "codeSHA256": "c850fd240456710d5f1c64d949c1dc4564e01a04924e05aed938810fea14b392",
+  "contentSHA256": null,
+  "gates": {
+    "code_audit": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "offline_suite": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "hardware_identity": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "usb_update_and_recovery": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "installed_web_setup": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "adar_dual_role": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "a4s_playback_restoration": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "e16s_playback_restoration": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "lcd_acceptance": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "publication_content_review": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    },
+    "browser_usb_installer": {
+      "status": "pending",
+      "evidence": null,
+      "sha256": null
+    }
+  }
+}

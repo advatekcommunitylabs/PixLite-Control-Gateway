@@ -1,0 +1,21 @@
+# Keep the USB console and the 395HSD display, touch and wired Ethernet profile.
+CONFIG_BOARD_ETH_CH390_ENABLE=y
+# CONFIG_BOARD_BEEP_VIA_IO_EXPANDER is not set
+# CONFIG_APP_FEATURE_BLE is not set
+# CONFIG_APP_FEATURE_MESH is not set
+# CONFIG_APP_FEATURE_MQTT is not set
+# CONFIG_APP_ENABLE_RS485 is not set
+# CONFIG_APP_USE_SPIFFS_UI_ASSETS is not set
+# CONFIG_LV_USE_FS_POSIX is not set
+# CONFIG_LV_USE_PNG is not set
+CONFIG_LWIP_AUTOIP=y
+CONFIG_LWIP_NETBUF_RECVINFO=y
+CONFIG_ESP_HTTPS_SERVER_ENABLE=y
+CONFIG_LV_MEM_SIZE_KILOBYTES=96
+
+# RGB bounce buffers must keep accessing PSRAM while NVS writes main flash.
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+
+# Profile storage extends the original map without moving existing partitions.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.provisioned-v2.csv"

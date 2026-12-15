@@ -1,0 +1,66 @@
+project_name: pixlite_virtual_light_probe
+label: PixLite Virtual Light Bench Probe
+package: zigbee
+category: Zigbee Application
+quality: experimental
+description: A standalone Zigbee dimmable-light endpoint for hub qualification.
+
+component:
+  - id: sl_main
+  - id: cli
+    instance: [example]
+  - id: iostream_recommended_stream
+  - id: iostream_eusart
+    instance: [vcom]
+  - id: clock_manager
+  - id: zigbee_debug_basic
+  - id: zigbee_debug_print
+  - id: zigbee_pro_stack
+  - id: zigbee_zcl_framework_core
+  - id: zigbee_zcl_cli
+  - id: zigbee_core_cli
+  - id: zigbee_basic
+  - id: zigbee_identify
+  - id: zigbee_groups_server
+  - id: zigbee_scenes
+  - id: zigbee_on_off
+  - id: zigbee_level_control
+  - id: zigbee_network_steering
+  - id: zigbee_scan_dispatch
+  - id: zigbee_update_tc_link_key
+  - id: zigbee_reporting
+  - id: zigbee_application_bootloader
+  - id: toolchain_gcc_lto
+
+configuration:
+  - name: SLI_ZIGBEE_PRIMARY_NETWORK_DEVICE_TYPE
+    value: SLI_ZIGBEE_NETWORK_DEVICE_TYPE_ROUTER
+  - name: SLI_ZIGBEE_PRIMARY_NETWORK_SECURITY_TYPE
+    value: SLI_ZIGBEE_NETWORK_SECURITY_TYPE_3_0
+  # Wait for an explicit Network Steering command over the bench UART.
+  - name: SL_ZIGBEE_AF_PLUGIN_NETWORK_STEERING_ENABLE_AUTOSTART
+    value: 0
+  - name: SL_CLI_MAX_INPUT_ARGUMENTS
+    value: 16
+  - name: NVM3_DEFAULT_NVM_SIZE
+    value: 32768
+  - name: SL_CLOCK_MANAGER_HFXO_CTUNE
+    value: 100
+  - name: SL_CLOCK_MANAGER_HFXO_FREQ
+    value: 38400000
+  - name: SL_CLOCK_MANAGER_HFXO_PRECISION
+    value: 10
+
+source:
+  - path: main.c
+  - path: app.c
+
+config_file:
+  - path: sl_iostream_eusart_vcom_config.h
+    override:
+      component: iostream_eusart
+      file_id: iostream_eusart_config
+      instance: vcom
+  - path: config/zcl/zcl_config.zap
+    file_id: zap_configuration_file_id
+    directory: zcl

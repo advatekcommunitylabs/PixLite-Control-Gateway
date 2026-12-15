@@ -1,0 +1,2 @@
+/* Reload after mock-localization-evaluate.js. */
+async()=>{for(let i=0;i<200&&TouchMock.snapshot().session.boot.active;i++)await new Promise(r=>setTimeout(r,20));const s=TouchMock.snapshot();if(document.documentElement.lang!=='fr'||s.saved.display.language!=='fr'||s.admin.authorized)throw Error('Language persistence or session boundary');return {passed:1,checks:['Reload retains shared language and ends the admin session']};}
