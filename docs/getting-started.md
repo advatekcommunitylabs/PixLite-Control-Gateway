@@ -1,8 +1,8 @@
-# Get started with PixLite Control Gateway
+# Get started with PixLite® Control Gateway
 
-Choose how you want to run lighting on your PixLite® Mk3. Match the complete hardware label and check installation availability before connecting USB. If your model is pending, keep its current firmware.
+Find your device below and check the full model name on its label. The two Waveshare boards use different firmware. For the Touch Panel, check the board profile too. If browser installation is pending for your device, keep its current firmware.
 
-![Hardware identification illustrations for the Portworld YC-SM43P Touch Panel, both Waveshare Contact Trigger models and the SONOFF Dongle-M. Full model names and setup routes follow below.](assets/hardware-guide.png)
+![The SONOFF Dongle-M uses an EFR32MG24 radio and the Portworld YC-SM43P uses the 395HSD profile. The compact Waveshare ESP32-S3-ETH has direct GPIO inputs. The ESP32-S3-ETH-8DI-8RO has eight isolated inputs.](assets/hardware-guide.png)
 
 ## Installation routes
 
