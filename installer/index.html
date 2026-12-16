@@ -30,16 +30,31 @@
 
     <section id="flash" class="surface flash-workspace" aria-labelledby="flash-title" tabindex="-1" hidden
         data-panel-update="" data-panel-stock="">
-      <a class="flash-back" href="./#hardware">Choose another device</a>
-      <h1 id="flash-title"></h1>
-      <p id="flash-description"></p>
-      <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
-        <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
-        <a href="?board=portworld-yc-sm43p-395hsd&amp;mode=stock#flash" data-panel-mode="stock">Factory Portworld firmware</a>
-      </nav>
-      <p id="flash-status" class="status" role="status"></p>
-      <div id="flash-controls"></div>
-      <div id="flash-help"></div>
+      <div class="flash-device">
+        <div class="board-id">
+          <svg hidden class="dongle-art" viewBox="0 0 112 80" aria-hidden="true">
+            <path d="M8 12v52h96V12" fill="none" stroke="#353436" stroke-width="7" stroke-linecap="round"/>
+            <rect x="14" y="50" width="84" height="24" rx="5" fill="#5c595d"/>
+            <rect x="12" y="50" width="88" height="10" rx="4" fill="#353436"/>
+            <rect x="76" y="61" width="14" height="9" rx="1" fill="#252426"/>
+            <circle cx="28" cy="63" r="2" fill="#f15a2c"/>
+          </svg>
+          <div>
+            <h1 id="flash-title"></h1>
+            <p id="flash-description"></p>
+            <a class="flash-back" href="./#hardware">Choose another device</a>
+          </div>
+        </div>
+      </div>
+      <div class="flash-task">
+        <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
+          <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
+          <a href="?board=portworld-yc-sm43p-395hsd&amp;mode=stock#flash" data-panel-mode="stock">Factory Portworld firmware</a>
+        </nav>
+        <p id="flash-status" class="status" role="status"></p>
+        <div id="flash-controls"></div>
+        <div id="flash-help"></div>
+      </div>
     </section>
 
     <section class="hardware-grid" aria-labelledby="hardware">

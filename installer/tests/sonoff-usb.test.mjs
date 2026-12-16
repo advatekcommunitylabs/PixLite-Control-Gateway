@@ -582,13 +582,13 @@ test('gateway nickname is bounded, distinct from the target and safe on one seri
 
 test('USB password setup transmits only a verifier and checks the reported enable state', async () => {
   const {createHash} = await import('node:crypto')
-  const password = 'fixture password for testing'
-  const hash = createHash('sha256').update('admin:PixLite Gateway:' + password).digest('hex')
+  const passwords = ['a'.repeat(15), 'pass phrase '.repeat(8)]
+  const hashes = passwords.map(value => createHash('sha256').update('admin:PixLite Gateway:' + value).digest('hex'))
   let enabled = false
   const {port, writes} = device((line, send) => {
     if (line === 'PixLiteProfile\n') send('PixLiteProfile ' + JSON.stringify({siteTimeReady:true,profile:null,webEnabled:enabled}) + '\r\n')
     else {
-      assert.ok(line === 'PixLiteWeb ' + hash + '\n' || line === 'PixLiteWeb off\n')
+      assert.ok(line === 'PixLiteWeb off\n' || line === 'PixLiteWeb ' + hashes.shift() + '\n')
       enabled = !line.includes(' off')
       send('PixLiteWebResult saved\r\n')
     }
@@ -596,12 +596,13 @@ test('USB password setup transmits only a verifier and checks the reported enabl
   const usb = new GatewayUsb(port, () => assert.fail('lost'))
   await usb.open()
   try {
-    await assert.rejects(usb.setWeb('short'))
+    for (const invalid of ['a'.repeat(14), 'b'.repeat(97), ' '.repeat(15), 'c'.repeat(15)+'é', 'x'.repeat(15)+'\n'])
+      await assert.rejects(usb.setWeb(invalid))
     assert.equal(writes.length, 0)
-    assert.equal(await usb.setWeb(password), true)
+    for (const value of passwords) assert.equal(await usb.setWeb(value), true)
     assert.equal(await usb.setWeb(null), false)
-    assert.equal(writes.length, 4)
-    assert.equal(writes.join('').includes(password), false)
-    assert.equal(gatewayReply('PixLiteWeb ' + hash), null)
+    assert.equal(writes.length, 6)
+    for (const value of passwords) assert.equal(writes.join('').includes(value), false)
+    assert.equal(gatewayReply(writes[0].trim()), null)
   } finally { await usb.close() }
 })

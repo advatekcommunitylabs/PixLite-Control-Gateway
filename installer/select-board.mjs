@@ -78,6 +78,12 @@ if (card instanceof HTMLDetailsElement && hardware.contains(card)) {
   flash.hidden = false
   document.querySelector('#flash-title').textContent = card.querySelector('summary strong').textContent
   document.querySelector('#flash-description').textContent = card.querySelector('[data-description]').textContent
+  if (card.id === 'sonoff-dongle-m-mg24') {
+    flash.classList.add('dongle-install')
+    flash.querySelector('.dongle-art').removeAttribute('hidden')
+    document.querySelector('#flash-title').textContent = 'SONOFF Dongle-M'
+    document.querySelector('#flash-description').textContent = 'EFR32MG24 · SKU 6920075743227'
+  }
   help.append(card.querySelector('[data-help]').cloneNode(true))
   flash.focus({ preventScroll: true })
 

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,existsSync,statSync,realpathSync,mkdirSync,copyFileSync,cpSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
@@ -19,6 +20,16 @@ export function copyInstallerAssets(root,output,{sourceRoot=root,folder='install
  // Apache 2.0 section 4(b) requires a notice in the modified file itself.
  const change='/*! ESP Web Tools 10.5.2, Apache-2.0. Advatek Community Labs modified the completion action to close the dialog and hand off to setup. */\n';
  writeFileSync(dialogPath,change+dialog.replace(success,'@click=${()=>{this.dispatchEvent(new CustomEvent("pixlite-install-finished",{bubbles:!0,detail:this.manifestPath}));this._closeDialog()}}$1Done$2'));
+ if(folder==='usb'){
+  // Reuse the exact esptool-js instance that installs the firmware. These
+  // export names are private to this pinned bundle, so fail a dependency
+  // update before publishing even if its completion handler still matches.
+  if(createHash('sha256').update(dialog).digest('hex')!=='eafa63234f09779380ca2421c1c91e2cd4dbf3ec375a07d14541f75f317ac25a')
+   throw Error('Review the pinned ESP Web Tools USB reader exports');
+  const exposed='\n/*! Advatek Community Labs also exposed the existing serial reader for local backup. */\nexport {ra as ESPLoader,Zs as Transport};\n';
+  writeFileSync(dialogPath,readFileSync(dialogPath,'utf8')+exposed);
+  writeFileSync(join(stage,'backup-driver.mjs'),`export { ESPLoader, Transport } from './esp-web-tools/${dialogs[0]}';\n`);
+ }
  const visited=new Set(),notices=[];
  function license(directory){
   directory=realpathSync(directory);const metadata=JSON.parse(readFileSync(join(directory,'package.json'),'utf8'));

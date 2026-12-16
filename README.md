@@ -1,5 +1,9 @@
 # PixLite® Control Gateway
 
+**[Install on a SONOFF Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
+
+Use desktop Chrome or Edge with a USB data cable. The installer saves a recovery copy to your computer and fetches the firmware automatically. Allow 10 to 15 minutes for the backup and a few more for installation. A factory install replaces ESP32 settings and can clear pairings.
+
 Trigger a scene or playlist on a PixLite® Mk3 from a Zigbee button, touchscreen or wired switch. The gateway sends cues over your local network. The controller plays the files from its microSD card, so the setup computer can disconnect.
 
 <picture>
@@ -9,21 +13,18 @@ Trigger a scene or playlist on a PixLite® Mk3 from a Zigbee button, touchscreen
   <img src="docs/assets/gateway-overview.png" alt="A Zigbee button via SONOFF Dongle-M, a Portworld touchscreen or a wired switch via Waveshare sends a cue over the local network. The PixLite® A4-S Mk3 plays a scene or playlist.">
 </picture>
 
-**Browser installation is available for the SONOFF Dongle-M with EFR32MG24 only.** Use Chrome or Edge on a computer. [Save a recovery copy](docs/dongle-m.md#before-you-install) first. A factory installation replaces ESP32 settings and can clear pairings.
-
-**[Install on a Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [Compare hardware](docs/getting-started.md)
-
 ## Choose your hardware
 
-| To trigger a cue from | Choose | Setup guide |
+| Input | Manufacturer's product page | Browser installation |
 | --- | --- | --- |
-| A Zigbee button | SONOFF Dongle-M with EFR32MG24 | [Dongle-M](docs/dongle-m.md) |
-| A wall touchscreen | Portworld YC-SM43P with the 395HSD board profile | [Touch Panel](docs/getting-started.md#touch-panel) |
-| A wired switch or relay contact | Waveshare ESP32-S3-ETH or ESP32-S3-ETH-8DI-8RO | [Contact Trigger](targets/contact/README.md) |
+| Zigbee button or OSC | [SONOFF Dongle-M](https://sonoff.tech/products/sonoff-dongle-max-zigbee-thread-poe-dongle-dongle-m) · EFR32MG24, SKU 6920075743227 | **[Install now](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** |
+| Touchscreen or OSC | [Portworld YC-SM43P](https://portworld-solu.com/portfolio-item/yc-sm43p-esp32-4-smart-touch-panel/) · confirm 395HSD before ordering | Pending |
+| Wired switch | [Waveshare ESP32-S3-ETH](https://www.waveshare.com/product/esp32-s3-eth.htm) | Pending |
+| Isolated wired inputs | [Waveshare ESP32-S3-ETH-8DI-8RO](https://www.waveshare.com/product/iot-communication/esp32-s3-eth-8di-8ro.htm) | Pending |
 
-The Dongle-M and Touch Panel also accept [OSC cues](docs/getting-started.md#try-one-input). Browser installation for the panel and both Waveshare boards is pending. [Check the installation route for your model](docs/getting-started.md#installation-routes).
+Product links open independent manufacturers' sites. Advatek is not responsible for their content, availability or sales.
 
-[Set up your first cue](docs/getting-started.md#try-one-input) · [Back up settings](docs/getting-started.md#back-up-a-configured-device) · [Troubleshoot playback](docs/getting-started.md#if-the-first-cue-does-not-run)
+[Compare models](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/get-started.html#installation-routes) · [Set up your first cue](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/get-started.html#try-one-input) · [Troubleshoot playback](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/get-started.html#if-the-first-cue-does-not-run)
 
 ## Development
 

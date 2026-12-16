@@ -10,7 +10,7 @@ Only the **SONOFF Dongle-M with EFR32MG24** has a browser installer. Keep the ex
 
 ### Zigbee and OSC gateway
 
-A factory install replaces ESP32 settings and can clear pairings. [Save the original firmware](dongle-m.md#before-you-install) before installing. For an existing Gateway, [connect over USB](dongle-m.md#connect-your-pixlite) and check **Saved setup**.
+[Install on a Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash) in desktop Chrome or Edge. The browser [saves a recovery copy](dongle-m.md#save-a-recovery-copy) before it installs the firmware. Installation replaces ESP32 settings and can clear pairings. For an existing Gateway, [configure over USB](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) without reinstalling.
 
 ### Touch Panel
 

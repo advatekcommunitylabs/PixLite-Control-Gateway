@@ -2,45 +2,50 @@
   <div class="hero-copy">
     <a class="labs" href="https://www.advateklighting.com/advatek-community-labs">Advatek Community Labs</a>
     <h1 id="title">PixLite® Control Gateway</h1>
+    <p>Trigger a scene or playlist on your PixLite® Mk3 from a button, touchscreen or OSC cue.</p>
     <!-- gateway-availability -->
-    <p>Recall a scene or playlist from a Zigbee button, touchscreen or wired switch. The gateway sends a cue over your local network and your PixLite® Mk3 plays the content from its microSD card. The Touch Panel and Dongle-M also accept OSC cues over Ethernet.</p>
     <div class="actions">
       <a class="button primary" href="#hardware">Choose your hardware</a>
       <a href="get-started.html#try-one-input">Set up your first cue</a>
     </div>
+    <!-- gateway-install-help -->
   </div>
-  <img class="overview" src="assets/gateway-overview.png" width="2560" height="1140" alt="A Zigbee button with a SONOFF Dongle-M, a Portworld touchscreen or a wired switch with a Waveshare board sends a cue to a PixLite® A4-S Mk3 over the local network.">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/gateway-overview-mobile.png" width="660" height="890">
+    <img class="overview" src="assets/gateway-overview.png" width="2560" height="1140" alt="A Zigbee button, touchscreen or wired switch sends a cue over the local network to a PixLite® A4-S Mk3.">
+  </picture>
 </section>
 
 <section id="hardware" class="hardware" aria-labelledby="hardware-title">
   <h2 id="hardware-title">Choose your hardware</h2>
-  <p>Check the model printed on your device. Each board has its own firmware and recovery steps.</p>
+  <p>Follow the model links to the manufacturers’ sites. Confirm the exact variant before ordering.</p>
   <div class="device-grid">
     <article class="device">
-      <h3>Wall touchscreen</h3>
-      <p class="model">Portworld YC-SM43P · 395HSD</p>
-      <p>Use tiles to run saved lighting cues. Check availability before connecting a panel.</p>
-      <a href="install/#portworld-yc-sm43p-395hsd">Touch Panel install and update</a>
-    </article>
-    <article class="device">
       <h3>Zigbee and OSC</h3>
-      <p class="model">SONOFF Dongle-M · EFR32MG24</p>
-      <p>Pair a Zigbee button or assign OSC cues. Use USB to review the saved setup.</p>
+      <a class="model" href="https://sonoff.tech/products/sonoff-dongle-max-zigbee-thread-poe-dongle-dongle-m" rel="external">SONOFF Dongle-M</a>
+      <p>Check for EFR32MG24 and SKU 6920075743227. Pair a Zigbee button or assign OSC cues.</p>
       <a href="install/#sonoff-dongle-m-mg24">Dongle-M install and setup</a>
     </article>
     <article class="device">
-      <h3>Wired button or relay</h3>
-      <p class="model">Waveshare ESP32-S3-ETH</p>
-      <p>For the compact board with direct GPIO inputs. Upload the prepared Arduino download without editing code.</p>
-      <a href="install/#waveshare-esp32-s3-eth">Compact board install</a>
+      <h3>Wall touchscreen</h3>
+      <a class="model" href="https://portworld-solu.com/portfolio-item/yc-sm43p-esp32-4-smart-touch-panel/" rel="external">Portworld YC-SM43P</a>
+      <p>Confirm the 395HSD profile with the supplier. Use tiles or OSC to run cues.</p>
+      <a href="install/#portworld-yc-sm43p-395hsd">Touch Panel availability</a>
+    </article>
+    <article class="device">
+      <h3>Wired switch</h3>
+      <a class="model" href="https://www.waveshare.com/product/esp32-s3-eth.htm" rel="external">Waveshare ESP32-S3-ETH</a>
+      <p>Compact board with direct GPIO inputs. Browser installation pending.</p>
+      <a href="install/#waveshare-esp32-s3-eth">Compact board options</a>
     </article>
     <article class="device">
       <h3>Isolated wired inputs</h3>
-      <p class="model">Waveshare ESP32-S3-ETH-8DI-8RO</p>
-      <p>For the industrial board with eight isolated inputs. Use its matching prepared Arduino download.</p>
-      <a href="install/#waveshare-esp32-s3-eth-8di-8ro">Industrial board install</a>
+      <a class="model" href="https://www.waveshare.com/product/iot-communication/esp32-s3-eth-8di-8ro.htm" rel="external">Waveshare ESP32-S3-ETH-8DI-8RO</a>
+      <p>Industrial board with eight isolated inputs. Browser installation pending.</p>
+      <a href="install/#waveshare-esp32-s3-eth-8di-8ro">Industrial board options</a>
     </article>
   </div>
+  <p>Advatek is not responsible for third-party sites, product availability or sales.</p>
   <p><a href="get-started.html#installation-routes">Compare installation routes and identify your board</a></p>
 </section>
 

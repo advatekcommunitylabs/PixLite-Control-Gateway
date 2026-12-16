@@ -95,6 +95,19 @@ sys.stdout.buffer.write(stream.getvalue())
   assert.equal(page.match(/>Open USB installer</g)?.length, 1)
   assert.match(page, /sonoff-dongle-m-mg24#flash">Open USB installer/)
   assert.match(page, /href="downloads\/sonoff-source\.zip"/)
+  const home = await readFile(join(site, 'index.html'), 'utf8')
+  const installLink = 'href="install/?board=sonoff-dongle-m-mg24#flash"'
+  assert.ok(home.includes(installLink))
+  assert.equal(home.match(/rel="external"/g)?.length, 4)
+  for (const guide of ['get-started.html', 'dongle-m.html']) {
+    const body = await readFile(join(site, guide), 'utf8')
+    assert.ok(body.includes(installLink), guide)
+    assert.ok(body.includes('href="install/setup.html"'), guide)
+    assert.doesNotMatch(body, /\.\.\/installer\/|esptool --chip/)
+  }
+  for (const module of ['backup-driver', 'backup-steps', 'flash-checksum', 'sonoff-backup']) {
+    assert.ok(paths.includes('install/usb/' + module + '.mjs'), module)
+  }
   const notices = await readFile(join(site, 'licences.html'), 'utf8')
   assert.match(notices, /GNU GENERAL PUBLIC LICENSE/)
   assert.match(notices, /Advatek authorised copying, modification/)
@@ -104,6 +117,12 @@ sys.stdout.buffer.write(stream.getvalue())
   assert.ok(paths.includes('assets/touch-panel/portworld.svg'))
   assert.match(await readFile(join(site, 'touch-panel-hardware.html'), 'utf8'), /assets\/touch-panel\/portworld\.svg/)
   assert.match(await readFile(join(site, 'markdown/touch-panel-hardware.md'), 'utf8'), /portworld\.svg/)
+  for (const guide of ['index.html', 'dongle-m.html', 'get-started.html']) {
+    const html = await readFile(join(site, guide), 'utf8')
+    assert.match(html, /href="install\/workspace.css"/)
+    assert.match(html, /src="install\/theme.mjs"/)
+    for (const logo of ['standard', 'white']) assert.ok(html.includes('install/advatek-logo-' + logo + '.webp'))
+  }
   for (const html of [page, await readFile(join(site, 'index.html'), 'utf8')]) {
     assert.match(html, /Touch Panel and Waveshare browser installs are pending/)
     assert.doesNotMatch(html, /Browser flashing is unavailable for all boards/)

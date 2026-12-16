@@ -1,4 +1,4 @@
-import { GatewayUsb, actionSlots, createSetupBackup, gestures, ikeaModel, learnedEventLabel, learnedLimits, operatorToken, profilePayload, readSetupBackup, rockerDoubles, setupBackupMaxBytes, validateProfile, validGatewayName, validSiteTime } from './sonoff-usb.mjs'
+import { GatewayUsb, actionSlots, createSetupBackup, gestures, ikeaModel, learnedEventLabel, learnedLimits, operatorToken, profilePayload, readSetupBackup, rockerDoubles, setupBackupMaxBytes, validateProfile, validGatewayName, validSiteTime, workspacePasswordError } from './sonoff-usb.mjs'
 import { showProgress, actionDescription } from './progress.mjs'
 import { defaultOscPort, oscAddress } from './osc-settings.mjs'
 
@@ -259,7 +259,7 @@ function renderOverview(unavailable) {
     // The dashboard opens separately. Keep USB until the user has verified access.
     byId('web-state').append(link, '. Once the dashboard opens, choose Disconnect USB here to free the port.')
   }
-  if (webCues) byId('web-state').append(' ' + webCues + ' Ethernet cues. USB backup excludes them. Remove them in the workspace before changing PixLite or clearing setup.')
+  if (webCues) byId('web-state').append(' ' + webCues + ' Ethernet cues. The JSON export excludes them. Remove them in the workspace before changing PixLite or clearing setup.')
   byId('web-save').textContent = webEnabled ? 'Change password' : 'Enable Ethernet access'
   byId('web-off').disabled = unavailable || !webEnabled
   for (const id of ['web-password', 'web-repeat', 'web-save']) byId(id).disabled = unavailable || webEnabled === undefined
@@ -380,13 +380,15 @@ function savedOperatorAvailable() {
   return savedProfile?.target === targetAddress.value.trim() && savedProfile.mac === targetMacValue()
 }
 
-function showConnection(message) {
-  byId('connection').textContent = message
+function showConnection(message, tone = '') {
+  const connection = byId('connection')
+  connection.textContent = message
+  connection.dataset.tone = tone
 }
 
 function showGatewayStatus(value) {
   gatewayResult = value
-  showConnection(value === 'Unconfigured' ? 'Ready to set up.' : `Gateway status: ${value}`)
+  showConnection(value === 'Unconfigured' ? 'Ready to set up.' : `Gateway status: ${value}`, value === 'Configured' ? 'success' : '')
 }
 
 function showResult(message) {
@@ -814,7 +816,7 @@ async function runUsb(operation) {
       usbLost = false
       if (session) {
         await closeSession()
-        showConnection('USB connection lost. Reconnect to continue.')
+        showConnection('USB connection lost. Reconnect to continue.', 'error')
       }
     }
     busy = false
@@ -875,7 +877,7 @@ async function connectUsb() {
   try {
     port = await navigator.serial.requestPort()
   } catch (error) {
-    showConnection(error.name === 'NotFoundError' ? 'No USB port selected.' : 'USB access was blocked. Check browser permissions.')
+    showConnection(error.name === 'NotFoundError' ? 'No USB port selected.' : 'USB access was blocked. Check browser permissions.', error.name === 'NotFoundError' ? 'warning' : 'error')
     return
   }
   showConnection('Opening the USB port…')
@@ -885,7 +887,7 @@ async function connectUsb() {
     if (busy) usbLost = true
     else runUsb(async () => {
       await closeSession()
-      showConnection('USB connection lost. Reconnect to continue.')
+      showConnection('USB connection lost. Reconnect to continue.', 'error')
     })
   })
   session = usb
@@ -893,7 +895,7 @@ async function connectUsb() {
     await usb.open()
   } catch {
     await closeSession()
-    showConnection('USB port unavailable. Choose Disconnect USB in other setup tabs, close any serial monitor and try again.')
+    showConnection('USB port unavailable. Choose Disconnect USB in other setup tabs, close any serial monitor and try again.', 'error')
     return
   }
   showConnection('Waiting for the gateway. This can take about 12 seconds.')
@@ -940,7 +942,7 @@ async function connectUsb() {
     if (directZigbee() && (savedProfile?.button || advancedActions)) await findPairedButtons()
   } catch {
     await closeSession()
-    showConnection('No gateway reply. Check the USB port and installed firmware.')
+    showConnection('No gateway reply. Check the USB port and installed firmware.', 'error')
   }
 }
 
@@ -1028,7 +1030,7 @@ status.addEventListener('click', () => runUsb(async () => {
     }
   } catch {
     await closeSession()
-    showConnection('Gateway status unavailable. Reconnect USB and try again.')
+    showConnection('Gateway status unavailable. Reconnect USB and try again.', 'error')
   }
 }))
 
@@ -1045,9 +1047,11 @@ function changeWeb(disable) {
   const password = byId('web-password')
   const repeat = byId('web-repeat')
   const status = byId('web-result')
-  if (!disable && (!/^[\x20-\x7e]{15,96}$/.test(password.value) || !password.value.trim() || password.value !== repeat.value)) {
-    status.textContent = 'Check the length and make sure both passwords match.'
-    password.focus()
+  const error = disable ? '' : workspacePasswordError(password.value)
+  if (!disable && (error || password.value !== repeat.value)) {
+    status.textContent = error || 'The passwords do not match. Repeat the new password.'
+    const field = error ? password : repeat
+    field.focus()
     return
   }
   const value = disable ? null : password.value
@@ -1059,7 +1063,7 @@ function changeWeb(disable) {
       status.textContent = webEnabled ? 'Password saved. Sign in as admin.' : 'Ethernet workspace disabled.'
     } catch {
       webEnabled = undefined
-      showConnection('Ethernet access unconfirmed. Reconnect USB to check.')
+      showConnection('Ethernet access unconfirmed. Reconnect USB to check.', 'error')
     }
   })
 }
@@ -1122,7 +1126,7 @@ exportBackup.addEventListener('click', () => runUsb(async () => {
     link.download = 'pixlite-dongle-m-backup.json'
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    backupResult.textContent = 'Saved configuration downloaded.'
+    backupResult.textContent = 'Download requested. Check your downloads for pixlite-dongle-m-backup.json.'
   } catch {
     backupResult.textContent = 'Could not read saved settings. Check USB and try exporting again.'
   }

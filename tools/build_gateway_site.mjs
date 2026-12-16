@@ -45,6 +45,7 @@ routes.set('installer/setup.html', 'install/setup.html')
 
 const assets = new Map([
   ['docs/assets/gateway-overview.png', 'assets/gateway-overview.png'],
+  ['docs/assets/gateway-overview-mobile.png', 'assets/gateway-overview-mobile.png'],
   ['docs/assets/hardware-guide.png', 'assets/hardware-guide.png'],
   ...['portworld.svg', 'panel-poe-pixlites.svg', 'panel-poe-pixlites-mobile.svg', 'web-network.png', 'web-pages.png']
     .map(file => [`targets/panel/docs/assets/guide/${file}`, `assets/touch-panel/${file}`]),
@@ -55,6 +56,10 @@ function escape(value) {
 }
 
 function resolveGuideLink(href, source, image = false) {
+  // GitHub must open the running app. A staged guide should stay on its own
+  // origin so a local preview never sends a tester to production firmware.
+  const published = 'https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/'
+  if (href.startsWith(published + 'install/')) return href.slice(published.length)
   if (href.startsWith('#') || /^https?:\/\//i.test(href)) return href
   const index = href.search(/[?#]/)
   const base = index < 0 ? href : href.slice(0, index)
@@ -102,16 +107,23 @@ function layout(title, active, content, customer) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)}</title>
+  <link rel="stylesheet" href="install/workspace.css">
   <link rel="stylesheet" href="site.css">
+  <script type="module" src="install/theme.mjs"></script>
   <script type="module" src="site.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to the guide</a>
   <header class="site-header"><div class="wrap">
-    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <a class="wordmark" href="index.html" aria-label="Advatek Gateway overview">
+      <img class="brand-light" src="install/advatek-logo-standard.webp" width="160" height="33" alt="Advatek">
+      <img class="brand-dark" src="install/advatek-logo-white.webp" width="160" height="33" alt="Advatek">
+    </a>
+    <div class="project-name">PixLite Control Gateway<span>Community Labs · User guides</span></div>
     <nav class="site-nav" aria-label="Guide navigation">
       ${links.map(([href, label]) => `<a href="${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
     </nav>
+    <button type="button" id="setup-theme" hidden aria-label="Switch theme"><span aria-hidden="true">&#9680;</span></button>
   </div></header>
   <main class="wrap" id="content" tabindex="-1">${content}</main>
   <footer class="site-footer"><div class="wrap">
@@ -135,9 +147,9 @@ function writeNotices(stage, install, customer, release) {
     '<article class="guide"><h1>Licences and credits</h1>',
     section('PixLite Control Gateway · MIT', [join(install, 'gateway-license.txt')]),
     section('Advatek logos and artwork', [join(install, 'brand-notice.txt')]),
-    '<p>Original Gateway graphics and PixLite render by Advatek Lighting, available for reuse. Advatek reserves its trademark rights.</p>',
+    '<p>Original Gateway graphics and PixLite illustration by Advatek Lighting, available for reuse. Advatek reserves its trademark rights.</p>',
     section('PrimeIcons 7.0.0 · PrimeTek · MIT', [join(install, 'primeicons-license.txt')]),
-    '<h2>USB installer</h2><p>Advatek Community Labs modified the ESP Web Tools completion button to close the dialog and continue to device setup.</p>',
+    '<h2>USB installer</h2><p>Advatek Community Labs exposed the bundled serial reader for local recovery backups and modified the ESP Web Tools completion button to close the dialog and continue to device setup.</p>',
     ...packages.map(({ name, version, license, files }) => {
       const id = name + '@' + version
       if (!files.length || !license) throw Error('Missing installer notice for ' + id)
@@ -191,7 +203,7 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
   if (customer && !release) {
     availability = '<p><strong>Installer preview.</strong> Browser flashing is unavailable for all boards. You can check your model and read the setup guides.</p>'
   } else if (release && !release.includesPanel) {
-    availability = '<p>Browser flashing is available for <strong>SONOFF Dongle-M (EFR32MG24)</strong> only. Touch Panel and Waveshare browser installs are pending.</p>'
+    availability = '<p>Browser installation is available for <strong>SONOFF Dongle-M (EFR32MG24)</strong> only. Touch Panel and Waveshare browser installs are pending.</p>'
   }
   let installerHtml = readFileSync(installerPage, 'utf8').replace('<!-- gateway-guides-link -->',
     '<nav aria-label="Gateway guides"><a href="../">&larr; Gateway overview</a> · <a href="../get-started.html#installation-routes">Installation guide</a></nav>')
@@ -250,6 +262,8 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
   if (release && !release.includesPanel) {
     home = home.replace('href="#hardware">Choose your hardware', 'href="install/?board=sonoff-dongle-m-mg24#flash">Install SONOFF Dongle-M')
       .replace('href="get-started.html#try-one-input">Set up your first cue', 'href="install/setup.html">Set up an installed Dongle-M')
+      .replace('href="install/#sonoff-dongle-m-mg24">Dongle-M install and setup', 'href="install/?board=sonoff-dongle-m-mg24#flash">Install via USB')
+      .replace('<!-- gateway-install-help -->', '<p>Use desktop Chrome or Edge and a USB data cable. The browser loads the firmware and saves a private recovery copy to your computer. Allow 10 to 15 minutes for the backup and a few more for installation.</p>')
   }
   writeFileSync(join(stage, 'index.html'), layout('PixLite Control Gateway', 'index.html', home, customer))
   mkdirSync(join(stage, 'markdown'))

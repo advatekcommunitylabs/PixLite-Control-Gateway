@@ -360,6 +360,16 @@ export function validPeer(p) {
     !!p.name && textEncoder.encode(p.name).length <= 24 && !/[\x00-\x1f\x7f{}\[\]]/.test(p.name)
 }
 
+// The ESP32 receives only the Digest verifier. Apply the same password
+// policy before either the setup form or another USB client submits it.
+export function workspacePasswordError(value) {
+  if (typeof value !== 'string' || value.length < 15) return 'Use at least 15 characters. Try several unrelated words.'
+  if (value.length > 96) return 'Use at most 96 characters. Nothing was saved.'
+  if (/[^\x20-\x7e]/.test(value)) return 'Use English letters, numbers, spaces or standard ASCII punctuation.'
+  if (!value.trim()) return 'Use more than just spaces.'
+  return ''
+}
+
 export function validGatewayName(name) {
   return typeof name === 'string' && name.length > 0 && name.length <= 31 &&
     name === name.trim() && !/[^\x20-\x7e]|["\\]/.test(name)
@@ -539,8 +549,8 @@ export class GatewayUsb {
   async setWeb(password) {
     let value = 'off'
     if (password !== null) {
-      if (typeof password !== 'string' || !/^[\x20-\x7e]{15,96}$/.test(password) || !password.trim())
-        throw new Error('Use 15 to 96 printable ASCII characters.')
+      const error = workspacePasswordError(password)
+      if (error) throw new Error(error)
       const bytes = new TextEncoder().encode('admin:PixLite Gateway:' + password)
       try {
         const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))

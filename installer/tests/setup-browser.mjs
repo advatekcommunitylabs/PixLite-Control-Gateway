@@ -1,12 +1,13 @@
 // Isolate every request, including Web Serial. No local server or device required.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
+import { readFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 const { chromium } = createRequire(new URL('../../targets/panel/package.json', import.meta.url))('playwright')
 if (!process.argv[2]) throw Error('Pass the staged install directory.')
 const directory = resolve(process.argv[2])
 const base = 'http://127.0.0.1:9898/gateway/install/'
-const browser = await chromium.launch()
+const browser = await chromium.launch(process.argv.includes('--edge') ? { channel:'msedge' } : {})
 try {
   for (const width of [320, 390, 768, 1024, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, serviceWorkers: 'block' })
@@ -22,6 +23,7 @@ try {
       await route.fulfill({ path })
     })
     await page.addInitScript(() => {
+      window.webWrites = 0
       let connectedBefore = false, portBusy = true
       Object.defineProperty(navigator, 'serial', { value: { async requestPort() {
         if (portBusy) {
@@ -64,6 +66,7 @@ try {
               replies.PixLitePeers = 'PixLitePeers ' + JSON.stringify({peers:peer.remove ? [] : [{mac:peer.mac,ip:peer.ip,name:peer.n}]})
             }
             if (/^PixLiteWeb (?:[a-f0-9]{64}|off)$/.test(command)) {
+              window.webWrites++
               replies[command] = 'PixLiteWebResult saved'
               replies.PixLiteProfile = replies.PixLiteProfile.replace(/"webEnabled":(true|false)/,
                 '"webEnabled":' + !command.endsWith(' off'))
@@ -94,7 +97,9 @@ try {
     await checkLogo('standard')
     await page.locator('#setup-theme').click()
     await checkLogo('white')
-    await page.locator('#sonoff-dongle-m-mg24 summary').click()
+    // A qualified single-board release opens this card by default.
+    const card = page.locator('#sonoff-dongle-m-mg24')
+    if (!await card.evaluate(node => node.open)) await card.locator('summary').click()
     await page.getByRole('link', { name: 'Set up an installed Dongle-M' }).click()
     await page.locator('body.setup-page #setup-theme:not([hidden])').waitFor()
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
@@ -110,13 +115,29 @@ try {
     await page.getByText('2 PixLite controllers found.').waitFor()
     assert.equal(await page.locator('#manual-controller').evaluate(el => el.open), false)
     assert.equal(await page.locator('#setup-progress li[data-done=true]').count(), 0)
+    for (const [value,message] of [
+      ['a'.repeat(14), /at least 15/], ['b'.repeat(97), /at most 96/],
+      [' '.repeat(15), /just spaces/], ['an accent in café', /ASCII/],
+    ]) {
+      for (const id of ['#web-password','#web-repeat']) {
+        await page.fill(id,value)
+        assert.equal(await page.inputValue(id),value)
+      }
+      await page.locator('#web-save').click()
+      assert.match(await page.innerText('#web-result'),message)
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'web-password')
+    }
     await page.locator('#web-password').fill('test only passphrase')
     await page.locator('#web-repeat').fill('different')
     await page.locator('#web-save').click()
-    await page.getByText(/make sure both passwords match/).waitFor()
+    await page.getByText(/passwords do not match/).waitFor()
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'web-repeat')
+    assert.equal(await page.evaluate(()=>window.webWrites),0)
     await page.locator('#web-repeat').fill('test only passphrase')
     await page.locator('#web-save').click()
     await page.getByText(/Password saved/).waitFor()
+    assert.equal(await page.evaluate(()=>window.webWrites),1)
+    assert.equal(await page.inputValue('#web-repeat'),'')
     assert.equal(await page.locator('#web-password').inputValue(), '')
     assert.equal(await page.locator('#web-state a').getAttribute('href'), 'http://192.0.2.25/')
     assert.match(await page.innerText('#web-state'), /Disconnect USB here/)
@@ -134,8 +155,12 @@ try {
     await fits()
     await page.locator('#setup-theme').click()
     await checkLogo('standard')
+    await page.fill('#web-password','unsubmitted fixture')
+    await page.fill('#web-repeat','unsubmitted fixture')
     await page.locator('#disconnect').click()
     await page.locator('#usb-state[data-connected=false]').waitFor()
+    assert.equal(await page.inputValue('#web-password'),'')
+    assert.equal(await page.inputValue('#web-repeat'),'')
     assert.equal(await page.locator('#saved-setup').isVisible(), false)
     await page.locator('#connect').click()
     await page.locator('#extra-controllers').waitFor()
@@ -149,6 +174,22 @@ try {
     await page.locator('#peer-list').getByText('Stage east').waitFor()
     assert.equal(await page.inputValue('#peer-password'),'')
     assert.equal(await page.inputValue('#mac'),'02AABBCCDDEE')
+    // Exercise a real JSON download and reimport in the isolated browser.
+    // Extra Ethernet controllers and passwords must stay out of the export.
+    const pendingDownload = page.waitForEvent('download')
+    await page.locator('#export-backup').click()
+    const download = await pendingDownload
+    assert.equal(download.suggestedFilename(),'pixlite-dongle-m-backup.json')
+    const file = await download.path()
+    const json = await readFile(file,'utf8')
+    assert.doesNotMatch(json,/password|token|02AABBCCDDEF|192\.0\.2\.11|Stage east|test only passphrase|unsubmitted fixture/i)
+    assert.equal(JSON.parse(json).settings.cues.pixlite.mac,'02AABBCCDDEE')
+    await page.locator('#setup-backup summary').first().click()
+    await page.locator('#backup-file').setInputFiles(file)
+    await page.locator('#import-backup').click()
+    await page.locator('#backup-result').getByText(/Backup loaded/).waitFor({timeout:5000})
+    assert.equal(await page.evaluate(()=>window.webWrites),2)
+    await download.delete()
     await fits()
     page.once('dialog', d => d.accept())
     await page.locator('#peer-list').getByText('Remove').click()

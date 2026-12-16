@@ -1,6 +1,11 @@
-# Preview and release the installer
+# Gateway USB installer
 
-For an installed unit, use [Dongle-M setup](../docs/dongle-m.md). The [release manifest](release.json) selects the approved hardware and files for the [public installer](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/).
+**[Install on a SONOFF Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
+
+Use desktop Chrome or Edge. The browser saves your recovery copy and loads the firmware. Only the EFR32MG24 model is ready for browser installation.
+
+<details>
+<summary>Preview and release the installer</summary>
 
 ## Guide site preview
 
@@ -80,6 +85,6 @@ Require `npm --prefix targets/panel run release:check`, both controllers, signed
 
 [Full panel packaging requirements and standalone preview](https://github.com/advatekcommunitylabs/PixLite-Control-Gateway/blob/5ea2b778fe9a9e6d2f495f56b9c706a3c87cce82/installer/README.md#combined-dongle-m-and-touch-panel-release)
 
-## Configure an installed Dongle-M
+To check USB parsing and profiles locally, run `node --test installer/tests/sonoff-usb.test.mjs`.
 
-Use [USB setup](setup.html) in desktop Chrome or Edge over HTTPS or localhost. Follow the [setup and recovery guide](../docs/dongle-m.md). To check USB parsing and profiles locally, run `node --test installer/tests/sonoff-usb.test.mjs`.
+</details>

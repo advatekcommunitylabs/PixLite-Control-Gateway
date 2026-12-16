@@ -2,8 +2,6 @@
 
 /* The installer owns layout only. Theme, controls and type come from the
    same small stylesheet compiled into the Touch Panel workspace. */
-:root { --link: #923414; }
-[data-theme=dark] { --link: #ff9976; }
 [hidden] { display: none !important; }
 body { line-height: 1.5; }
 /* Reserve one letter height around the artwork, including on wrapped headers. */
@@ -27,17 +25,18 @@ nav { margin-bottom: 16px; }
 .usb-state[data-connected=true] { color: var(--good); }
 .setup-nav { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 0; background: var(--page); padding: 6px 0; z-index: 1; }
 .setup-nav small { display: none; }
-.setup-nav a { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 7px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.setup-nav a { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .setup-nav svg, #setup-theme svg { fill: currentColor; width: 18px; height: 18px; }
 .setup-nav a[aria-current] svg { color: var(--orange); }
-.setup-nav a:hover, .setup-nav a[aria-current] { background: var(--orange-soft); }
+.setup-nav a:hover { background: var(--soft); }
+.setup-nav a[aria-current] { background: var(--orange-soft); box-shadow: inset 3px 0 var(--orange); }
 .setup-page section, .setup-inputs { scroll-margin-top: 64px; }
 .hardware-grid, .setup-layout, .setup-side, .setup-inputs, .setup-form, .fields, .cue-list {
   display: grid; gap: 16px; min-width: 0; align-items: start;
 }
 .hardware-grid > h2 { grid-column: 1 / -1; margin-bottom: 0; }
 .hardware-grid > h2:not(:first-child) { margin-top: 16px; }
-details, .surface, fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+details, .surface, fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 summary { padding: 18px; cursor: pointer; }
 summary::marker { color: var(--orange); }
 summary small { display: inline-block; margin: 10px 0 0 16px; padding: 4px 10px; color: var(--ink); background: var(--soft); border-radius: 16px; }
@@ -46,7 +45,7 @@ details[open] > summary { border-bottom: 1px solid var(--line); }
 .hardware-grid details:is(:hover,[open]) { border-color: var(--orange); }
 .board { padding: 12px 18px; overflow-wrap: anywhere; }
 .board ol { padding-inline-start: 20px; }
-a.primary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; border-radius: 7px; padding: 8px 14px; text-decoration: none; }
+a.primary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; border-radius: 8px; padding: 8px 14px; text-decoration: none; }
 .primary:hover:not(:disabled) { background: #ff7549; }
 button:disabled { opacity: .65; }
 .surface { padding: clamp(16px, 2vw, 24px); }
@@ -57,9 +56,9 @@ button:disabled { opacity: .65; }
 [data-after-install] li { margin-block: .55rem; }
 [data-after-install] > a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 12px; }
 .flash-workspace nav { margin: 16px 0; }
-.flash-workspace [aria-current=page] { color: inherit; background: var(--orange-soft); padding: 8px; font-weight: 600; text-decoration: none; border-radius: 7px; }
+.flash-workspace [aria-current=page] { color: inherit; background: var(--orange-soft); padding: 8px; font-weight: 600; text-decoration: none; border-radius: 8px; }
 .status:not(:empty), [data-status], .gateway-panel-embed #status {
-  padding: 12px; background: var(--soft); border-radius: 7px; border-inline-start: 3px solid var(--orange);
+  padding: 12px; background: var(--soft); border-radius: 8px; border-inline-start: 3px solid var(--orange);
 }
 .status:empty, #flash-help:empty { display: none; }
 #flash-help { margin-top: 16px; }
@@ -115,12 +114,12 @@ input:not([type="checkbox"]), select {
 .setup-page .controller-output dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; margin: .6rem 0 0; }
 .setup-page .controller-output dd { margin: 0; text-align: end; }
 .setup-page .device-list { display: grid; gap: .5rem; margin-block: .65rem; }
-.setup-page .device-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; background: var(--page); border: 1px solid var(--line); border-radius: .4rem; padding: .65rem; overflow-wrap: anywhere; }
+.setup-page .device-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: .65rem; overflow-wrap: anywhere; }
 .setup-page .device-row small, .setup-page .device-row strong { display: block; }
 .setup-page .device-row small { color: var(--muted); }
 .setup-page .device-row ul { flex-basis: 100%; margin: 0; padding-inline-start: 1.4rem; }
-.setup-page .empty-state { border: 1px dashed var(--line); border-radius: .4rem; padding: .65rem; color: var(--muted); }
-.setup-page .learned-device { border: 1px solid var(--line); border-radius: .4rem; padding: .7rem; min-width: 0; }
+.setup-page .empty-state { border: 1px dashed var(--line); border-radius: 8px; padding: .65rem; color: var(--muted); }
+.setup-page .learned-device { border: 1px solid var(--line); border-radius: 8px; padding: .7rem; min-width: 0; }
 .setup-page .learned-device .cue-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .setup-page .learned-device .links { margin-block: .5rem; }
 .setup-page #legacy-input > label, .setup-page #legacy-input > div, .setup-page #legacy-input > details { margin: .6rem; }
@@ -191,15 +190,79 @@ input:not([type="checkbox"]), select {
 /* Keep the source download accessible on direct links, below the selected device. */
 main:has(> #flash:not([hidden])) { display: flex; flex-direction: column; align-items: center; }
 main:has(> #flash:not([hidden])) > * { width: 100%; max-width: 760px; }
+main:has(> #flash.dongle-install) > * { max-width: 1080px; }
 main:has(> #flash:not([hidden])) > header { order: 1; margin: 0; font-size: .9rem; }
 main:has(> #flash:not([hidden])) > header > :not(:has(a)) { display: none; }
-#flash [data-install-steps] ol { padding-left: 1.5rem; }
-#flash [data-install-steps] li { margin-block: .6rem; }
-#flash [data-install-steps] label { display: flex; align-items: flex-start; gap: .6rem; padding: .9rem; background: var(--soft); border-radius: 7px; cursor: pointer; }
+#flash [data-install-steps] label { display: flex; align-items: flex-start; gap: .6rem; padding: .9rem; background: var(--soft); border-radius: 8px; cursor: pointer; }
 #flash [data-install-steps] input { margin: .18rem 0 0; }
 #flash [data-connect]:not(:empty) { margin-top: 1rem; }
 #flash [data-connect] button { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
 #flash-help { border-top: 1px solid var(--line); padding-top: .5rem; }
 #flash-title { font-size: clamp(1.3rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
-#flash [data-install-steps] li { padding-left: .35rem; }
-#flash [data-install-steps] li::marker { font-weight: 700; color: var(--link); }
+
+#flash [data-backup] h2, #flash [data-connect] h2, #flash [data-after-install] h3 { font: 650 clamp(22px, 3vw, 28px)/1.2 var(--title); margin: 0 0 12px; letter-spacing: -.5px; }
+/* Keep the native accessible value without a repeating system animation. */
+#flash [data-backup] progress { width: 100%; accent-color: var(--orange); height: 12px; margin-top: 8px; }
+@media (forced-colors: none) {
+  #flash [data-backup] progress { appearance: none; border: 0; border-radius: 8px; overflow: hidden; }
+  #flash [data-backup] progress::-webkit-progress-bar { background: var(--line); }
+  #flash [data-backup] progress::-webkit-progress-value { background: var(--orange); }
+}
+#flash [data-backup] button { min-height: 44px; }
+#flash [data-backup] [data-note] { overflow-wrap: anywhere; }
+
+/* Keep recovery warnings and any retry message visible throughout the read. */
+#flash:focus { outline: none; }
+#flash:has([data-status] a) #flash-help a[href="setup.html"],
+#flash:has([data-read][hidden]) #flash-help a[href="setup.html"],
+#flash:has([data-read][hidden]) [data-status]:has(a),
+#flash [data-backup]:has([data-read][hidden]) :is([data-preflight],label),
+#flash .backup-actions:not(:has(button:not([hidden]))) { display: none; }
+#flash [data-counter] { font-variant-numeric: tabular-nums; font-weight: 600; }
+#flash [data-status]:has(a) { background: none; padding: 0; border: 0; margin: 16px 0 0; color: var(--muted); order: 1; }
+#flash [data-status]:empty { display: none; }
+[data-tone=success] { color: var(--good); }
+[data-tone=warning] { color: var(--warn); }
+[data-tone=error] { color: var(--bad); }
+#flash [data-status][data-tone], .status[data-tone] { border-color: currentColor; }
+#flash [data-stages] { display: flex; gap: 8px; list-style: none; padding: 0; margin: 20px 0; font: 600 14px var(--label); }
+#flash [data-stages] li { flex: 1; border-top: 4px solid var(--line); padding-top: 8px; color: var(--muted); }
+#flash [data-stages] li:has(~ [aria-current]) { color: var(--good); border-color: currentColor; }
+#flash [data-stages] li[aria-current] { border-color: var(--orange); color: var(--ink); }
+#flash [data-backup]:has([data-note][data-tone=success]) h2 { color: var(--good); font-size: 20px; }
+#flash [data-after-install] li { margin-bottom: 12px; }
+
+/* Selecting a board keeps the model beside the task. The step list is
+   informational: a progress label must never skip the backup check. */
+.dongle-install.surface { display: grid; grid-template-columns: 268px minmax(0,1fr); gap: 24px; padding: 0; background: none; border: 0; }
+.dongle-install :is(.flash-device,.flash-task) { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 24px; }
+.dongle-art { width: 92px; display: block; margin-bottom: 16px; }
+.dongle-install #flash-title { font-size: 21px; margin: 0; }
+.dongle-install #flash-description { color: var(--muted); margin: 4px 0 8px; }
+.dongle-install .flash-back { margin: 0; font-weight: 600; }
+.dongle-install #flash-controls { display: flex; flex-direction: column; }
+.dongle-install [data-note] { margin: 16px 0; }
+.dongle-install .steps { margin-block: 16px 20px; }
+.dongle-install .steps li { min-height: 32px; padding-top: 6px; }
+.dongle-install .steps strong { display: inline; }
+.dongle-install .steps li::before { background: var(--soft); font-weight: 600; }
+.dongle-install [data-backup] p:last-child { margin: 16px 0; }
+.dongle-install .flash-task #flash-help { margin-top: 16px; padding-top: 12px; }
+.dongle-install #flash-help p { margin: 0; }
+.dongle-install [data-connect] h2 { padding-top: 8px; }
+@media(min-width: 761px) {
+  #flash [data-stages] { counter-reset: stage; flex-direction: column; gap: 4px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  #flash [data-stages] li { counter-increment: stage; display: flex; align-items: center; min-height: 44px; border: none; border-radius: 8px; padding: 8px 12px; gap: 12px; }
+  #flash [data-stages] li::before { content: counter(stage); }
+  #flash [data-stages] li:has(~ [aria-current])::before { content: "\2713"; }
+  #flash [data-stages] li[aria-current] { background: var(--orange-soft); box-shadow: inset 3px 0 var(--orange); }
+}
+@media(max-width: 760px) {
+  .dongle-install.surface { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .dongle-install :is(.flash-device,.flash-task) { padding: 16px; }
+  .dongle-install .board-id { display: flex; align-items: center; gap: 12px; }
+  .dongle-art { width: 16%; max-width: 72px; margin: 0; flex: none; }
+  .dongle-install #flash-title { font-size: 18px; }
+  .dongle-install #flash-description { font-size: 13px; }
+  #flash [data-stages] { margin: 16px 0 0; }
+}

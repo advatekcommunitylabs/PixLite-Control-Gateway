@@ -1,3 +1,4 @@
+import {mockBackup,runBackup} from './backup-browser.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { fixtureRelease } from './fixture-release.mjs'
@@ -110,9 +111,11 @@ try {
   if (sonoffOnly) {
     // Check the production entry points and the common mobile / non-serial case.
     await page.goto(preview)
+    await mockBackup(page)
     const entry = page.locator('#' + dongle + ' a.primary')
     assert(await entry.isVisible())
     await entry.click()
+    await runBackup(page,true)
     await page.locator('#flash [data-confirm]:enabled').waitFor()
     assert.equal(await page.locator('esp-web-install-button').count(), 0)
     const backup = page.locator('#flash [data-backup-guide]')
@@ -132,13 +135,29 @@ try {
     assert.equal(await unsupported.locator('esp-web-install-button').count(), 0)
     await unsupported.close()
 
-    // A failed integrity check happens before the USB picker. Never suggest
+    const noPicker = await browser.newPage()
+    await noPicker.addInitScript(() => {
+      Object.defineProperty(navigator, 'serial', { value:{ requestPort() { throw Error('Unexpected USB access') } } })
+      Object.defineProperty(window, 'showSaveFilePicker', { value:undefined })
+    })
+    await noPicker.goto(installationUrl(dongle))
+    await noPicker.getByText(/Saving a local recovery file requires/).waitFor()
+    assert(await noPicker.locator('#flash [data-read]').isHidden())
+    assert(await noPicker.locator('#flash [data-confirm]').isDisabled())
+    assert.equal(await noPicker.locator('#flash [manifest]').count(), 0)
+    await noPicker.close()
+
+    // A firmware integrity failure precedes any flash write. Never suggest
     // recovery when the user only needs to retry a download.
     await page.route('**/firmware-factory.bin', route => route.fulfill({ body: 'invalid firmware' }))
     await page.locator('#flash [data-confirm]').check()
     await page.getByText(/Nothing was written/).waitFor()
     assert.equal(await page.locator('esp-web-install-button').count(), 0)
     await page.unroute('**/firmware-factory.bin')
+    await page.evaluate(()=>window.testPort.dispatchEvent(new Event('disconnect')))
+    await page.getByText(/USB disconnected\. Your saved backup is safe/).waitFor()
+    assert(await page.locator('[data-confirm]').isDisabled())
+    assert.equal(await page.locator('#flash [manifest]').count(), 0)
   }
 
   // For a staged SONOFF release use the actual catalogue and download.
@@ -165,16 +184,24 @@ try {
         const path = new URL(request.url()).pathname
         if (path.includes('/usb/releases/')) downloads.push(path.split('/usb/releases/')[1])
       })
+      if (board === dongle) await mockBackup(qualified)
       await qualified.goto(installationUrl(board))
+      if (board === dongle) await runBackup(qualified)
       await qualified.locator('#flash [data-confirm]:enabled').waitFor()
       assert.deepEqual(downloads, [])
       await qualified.locator('#flash [data-confirm]').check()
-      const installer = qualified.locator('#flash esp-web-install-button')
+      const installer = qualified.locator('#flash [manifest]')
       await installer.waitFor()
       if (sonoffOnly) {
+        assert.equal(await qualified.locator('#flash a[href$="setup.html"]:visible').count(), 0)
         for (const width of [320, 390, 768, 1280]) {
           await qualified.setViewportSize({ width, height: 850 })
           await withinViewport(qualified)
+          if (width >= 761) {
+            const tick = await qualified.locator('[data-stages] li').first()
+              .evaluate(el => getComputedStyle(el, '::before').content)
+            assert.equal(tick, '"✓"')
+          }
         }
       }
       const manifest = await installer.evaluate(async element => (await fetch(element.getAttribute('manifest'))).json())
@@ -191,6 +218,7 @@ try {
         const bundle = /import\("(\.\/install-dialog-[\w-]+\.js)"\)/.exec(source)?.[1]
         if (!bundle) throw new Error('Pinned installer dialog bundle is missing')
         await import(new URL(bundle, entry))
+        if(!window.testPort){
         const events = window.portEvents = []
         Object.defineProperty(navigator, 'serial', { value: {
           async requestPort() {
@@ -201,6 +229,7 @@ try {
             }
           },
         } })
+        }
         // Only device communications and the write result are simulated.
         const Dialog = customElements.get('ewt-install-dialog')
         Dialog.prototype._initialize = async function () {
@@ -208,7 +237,7 @@ try {
           this._state = 'INSTALL'
         }
       })
-      await qualified.locator('esp-web-install-button [slot="activate"]').click()
+      await qualified.locator('#flash [manifest] [slot="activate"]').click()
       // Entering INSTALL resets progress. Wait for the confirmation screen
       // before simulating a verified write on this isolated mock port.
       await qualified.getByText('Confirm Installation', { exact: true }).waitFor({ timeout: 5000 })
@@ -229,9 +258,11 @@ try {
       const instructions = qualified.locator('[data-after-install]')
       assert.equal(await instructions.locator('li').count(), 4)
       if (board === dongle) {
+        assert.equal(await qualified.locator('[data-stages] [aria-current="step"]').textContent(), 'Set up')
         assert.equal(await qualified.locator('#flash a[href$="setup.html"]:visible').count(), 1)
         assert.equal(await qualified.locator('#flash-help a[href*="dongle.sonoff.tech"]').isVisible(), true)
         assert.match(await instructions.innerText(), /CP210x/)
+        assert.match(await qualified.locator('[data-status]').innerText(), /Installation complete\. Backup saved and verified\./)
         assert.match(await instructions.innerText(), /Enable Ethernet access/)
         const manual = instructions.getByRole('link', { name: 'Dongle-M user manual' })
         assert.equal(await manual.getAttribute('href'), '../dongle-m.html')
@@ -243,8 +274,12 @@ try {
       }
       assert.equal(await qualified.locator('ewt-install-dialog').count(), 0)
       assert.equal(await qualified.getByRole('button', { name: 'Reconnect for logs or recovery' }).isVisible(), false)
-      await qualified.getByText('Troubleshooting', { exact: true }).click()
-      await qualified.getByRole('button', { name: 'Reconnect for logs or recovery' }).waitFor()
+      if (board !== dongle) {
+        await qualified.getByText('Troubleshooting', { exact: true }).click()
+        await qualified.getByRole('button', { name: 'Reconnect for logs or recovery' }).waitFor()
+      } else {
+        assert.equal(await qualified.locator('#flash [manifest]').count(), 0)
+      }
       assert.deepEqual(await qualified.evaluate(() => window.portEvents), ['picker', 'open', 'close'])
     } finally {
       await context.close()
