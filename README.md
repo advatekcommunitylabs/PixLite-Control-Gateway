@@ -2,7 +2,12 @@
 
 Trigger a scene or playlist on a PixLite® Mk3 from a Zigbee button, touchscreen or wired switch. The gateway sends cues over your local network. The controller plays the files from its microSD card, so the setup computer can disconnect.
 
-![A Zigbee button with a SONOFF Dongle-M, a Portworld touchscreen or a wired switch with a Waveshare board sends a cue over the local network to a PixLite® A4-S Mk3.](docs/assets/gateway-overview.png)
+<picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="docs/assets/gateway-overview-mobile.gif">
+  <source media="(max-width: 700px)" srcset="docs/assets/gateway-overview-mobile.png">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/assets/gateway-overview.gif">
+  <img src="docs/assets/gateway-overview.png" alt="A Zigbee button via SONOFF Dongle-M, a Portworld touchscreen or a wired switch via Waveshare sends a cue over the local network. The PixLite® A4-S Mk3 plays a scene or playlist.">
+</picture>
 
 **Browser installation is available for the SONOFF Dongle-M with EFR32MG24 only.** Use Chrome or Edge on a computer. [Save a recovery copy](docs/dongle-m.md#before-you-install) first. A factory installation replaces ESP32 settings and can clear pairings.
 

@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="570" viewBox="0 0 1280 570" role="img" aria-labelledby="title desc">
+  <title id="title">Trigger a lighting cue</title>
+  <desc id="desc">A Zigbee button via SONOFF Dongle-M, a Portworld touchscreen or a wired switch via Waveshare sends a cue over the local network. The PixLite A4-S Mk3 plays the scene or playlist.</desc>
+  <style>
+    text { font-family: "Forma DJR Display", Arial, sans-serif; font-weight: 700; letter-spacing: .7px; fill: #353436 }
+    .label { font-size: 36px; fill: white }
+    .detail { font-size: 27px; fill: #e9e8e9; font-weight: 400; letter-spacing: .45px }
+    .case { fill: #353436 }
+    .dark { fill: #222124 }
+    .grey { fill: #5c5b5f }
+    .plate { fill: #48474a }
+    .outputs text { fill: #e9e8e9 }
+    .metal { fill: #c8c7c9 }
+    .light { fill: #e9e8e9 }
+    .accent { fill: #f15a2c }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none } }
+    /* For a narrow export use class="compact" on the root and a 660 x 890 viewBox. */
+    .narrow, .compact .wide { display: none }
+    .compact .narrow { display: inline }
+    .compact .controller { transform: translate(-257px, 566px) scale(.7) }
+  </style>
+  <defs>
+    <g id="pin-pair" fill="#e8bc8a">
+      <circle r="1.7"/><circle cy="44" r="1.7"/>
+    </g>
+    <g id="pin-bank">
+      <use href="#pin-pair"/><use href="#pin-pair" x="6"/><use href="#pin-pair" x="12"/>
+      <use href="#pin-pair" x="18"/><use href="#pin-pair" x="24"/>
+    </g>
+    <g id="pixel">
+      <circle r="9.5" class="accent"/>
+      <circle r="4.5" fill="#ffb16e"/>
+    </g>
+    <g id="pulse">
+      <circle r="17" fill="#f15a2c" opacity=".22"/>
+      <circle r="9" class="accent" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g id="terminal">
+      <rect width="26" height="15" rx="1.5" fill="#92af88"/>
+      <path d="M0 12h26v3H0z" fill="#698564"/>
+      <g fill="#e9e8e9">
+        <circle cx="4" cy="7" r="2"/><circle cx="10" cy="7" r="2"/>
+        <circle cx="16" cy="7" r="2"/><circle cx="22" cy="7" r="2"/>
+      </g>
+    </g>
+    <g id="power">
+      <rect width="12" height="44" rx="1" class="light"/>
+      <rect x="3" y="3" width="6" height="22" rx="1" class="metal"/>
+      <path stroke="#c8c7c9" d="M2 32h8m-8 4h8m-8 4h8"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="570" fill="#f9f9f9"/>
+  <path class="wide case" d="M0 0H709L621 570H0z"/>
+  <rect class="narrow" width="660" height="890" fill="#f9f9f9"/>
+  <path class="narrow case" d="M0 0H660V566H0z"/>
+  <image href="../../installer/advatek-logo-white.webp" x="36" y="22" width="164" height="33"/>
+  <path stroke="#929194" d="M224 22v32"/>
+  <text x="248" y="47" class="detail" style="fill:white">Community Labs</text>
+  <text x="42" y="119" font-size="58" style="fill:white">Trigger a lighting cue</text>
+
+  <g fill="#f9f9f9">
+    <rect x="44" y="155" width="154" height="112" rx="14"/>
+    <rect x="44" y="285" width="154" height="112" rx="14"/>
+    <rect x="44" y="415" width="154" height="112" rx="14"/>
+  </g>
+  <text class="label" x="226" y="207">Zigbee button</text>
+  <text class="detail" x="226" y="242">SONOFF Dongle-M</text>
+  <text class="label" x="226" y="337">Touchscreen</text>
+  <text class="detail" x="226" y="372">Portworld Touch Panel</text>
+  <text class="label" x="226" y="467">Wired switch</text>
+  <text class="detail" x="226" y="502">Waveshare Contact Trigger</text>
+
+  <!-- Dongle-M with hinged antennas, viewed from the front. -->
+  <g id="dongle-m" transform="translate(62 168)">
+    <rect x="7" y="56" width="104" height="28" rx="6" class="grey"/>
+    <rect x="5" y="53" width="108" height="14" rx="5" class="case"/>
+    <rect x="1" y="1" width="9" height="70" rx="4.5" class="case"/>
+    <rect x="108" y="1" width="9" height="70" rx="4.5" class="case"/>
+    <path d="M1 56h9m98 0h9" stroke="#5c5b5f" stroke-width="2"/>
+    <rect x="80" y="67" width="19" height="10" rx="2" class="dark"/>
+    <circle cx="25" cy="70" r="2.7" class="accent"/>
+  </g>
+  <!-- Same four example tiles as the Portworld front view in the panel guide. -->
+  <g id="portworld" transform="translate(75 294) scale(.63)">
+    <rect y="4" width="146" height="146" rx="10" class="grey"/>
+    <rect width="146" height="146" rx="10" class="case"/>
+    <rect x="7" y="7" width="132" height="132" rx="6" class="dark"/>
+    <circle cx="73" cy="12" r="2.2" class="grey"/>
+    <rect x="15" y="18" width="116" height="111" rx="5" class="plate"/>
+    <rect x="22" y="25" width="49" height="46" rx="5" class="accent"/>
+    <path d="M40 36l17 12-17 12z" fill="white"/>
+    <g class="light">
+      <rect x="75" y="25" width="49" height="46" rx="5"/>
+      <rect x="22" y="76" width="49" height="46" rx="5"/>
+      <rect x="75" y="76" width="49" height="46" rx="5"/>
+    </g>
+  </g>
+  <!-- Compact ESP32-S3-ETH. Header pads are illustrative, not a wiring guide. -->
+  <g id="waveshare" transform="translate(59 444)">
+    <rect width="124" height="54" rx="5" class="case"/>
+    <g transform="translate(5 5)">
+      <use href="#pin-bank"/><use href="#pin-bank" x="30"/>
+      <use href="#pin-bank" x="60"/><use href="#pin-bank" x="90"/>
+    </g>
+    <rect x="-2" y="18" width="14" height="18" rx="2" class="metal"/>
+    <rect x="17" y="13" width="8" height="8" rx="2" class="grey"/>
+    <rect x="17" y="33" width="8" height="8" rx="2" class="grey"/>
+    <rect x="33" y="12" width="30" height="30" rx="2" class="dark" stroke="#908f92"/>
+    <circle cx="39" cy="18" r="1.7" class="grey"/>
+    <rect x="69" y="19" width="15" height="16" rx="2" class="dark" stroke="#78777a"/>
+    <rect x="91" y="10" width="35" height="34" rx="2" class="metal"/>
+    <path d="M100 15v24m5-24v24" stroke="#a09fa2" stroke-width="2"/>
+    <path d="M121 11v32" stroke="#e9e8e9" stroke-width="3"/>
+  </g>
+
+  <!-- Three alternative inputs feed one site network. -->
+  <g class="narrow">
+    <path d="M576 211H600Q620 211 620 231V832Q620 852 600 852H430Q410 852 410 832V825M576 341H620M576 471H620"
+          stroke="#f15a2c" stroke-width="4" fill="none"/>
+    <path class="accent" d="M400 829l10-16 10 16z"/>
+    <circle class="accent" cx="620" cy="471" r="7"/>
+    <text x="44" y="663" font-size="29">Local network</text>
+    <text x="44" y="725" font-size="38">PixLite® A4-S Mk3</text>
+    <text x="44" y="766" class="detail" style="fill:#48474a;font-size:29px">Plays a scene or playlist</text>
+  </g>
+  <g class="wide" stroke="#f15a2c" stroke-width="4" fill="none" stroke-linejoin="round">
+    <path d="M576 211H600Q620 211 620 231V451Q620 471 600 471H576"/>
+    <path d="M576 341H795Q815 341 815 361V384Q815 404 835 404H933Q953 404 953 384V373"/>
+  </g>
+  <g class="accent">
+    <circle cx="576" cy="211" r="6"/><circle cx="576" cy="341" r="6"/><circle cx="576" cy="471" r="6"/>
+    <circle cx="620" cy="341" r="7"/><path class="wide" d="M943 378l10-16 10 16z"/>
+  </g>
+  <g class="wide" text-anchor="middle">
+    <text x="781" y="316" font-size="27">Local network</text>
+    <text x="1028" y="477" font-size="42">PixLite® A4-S Mk3</text>
+    <text x="1028" y="520" class="detail" style="fill:#48474a;font-size:30px">Plays a scene or playlist</text>
+  </g>
+  <g class="controller">
+  <!-- Top view based on Figure 17 of the A4-S Mk3 manual (2025-05-27).
+       Only the terminal blocks project beyond the enclosure. -->
+  <g id="a4-s" transform="translate(888 84) scale(1.4)">
+    <use href="#terminal" x="44"/><use href="#terminal" x="73"/>
+    <use href="#terminal" x="102"/><use href="#terminal" x="131"/>
+    <use href="#terminal" transform="translate(132 208) rotate(180)"/>
+    <path class="grey" d="M23 29h154l16 14v122l-16 14H23L7 165V43z"/>
+    <g fill="#f9f9f9">
+      <circle cx="19" cy="39" r="3"/><circle cx="181" cy="39" r="3"/>
+      <circle cx="19" cy="169" r="3"/><circle cx="181" cy="169" r="3"/>
+    </g>
+    <path class="case" d="M29 14H171Q180 14 180 23V45L197 57Q200 59 200 63V146Q200 150 197 152L180 164V185Q180 194 171 194H29Q20 194 20 185V164L3 152Q0 150 0 146V63Q0 59 3 57L20 45V23Q20 14 29 14Z"/>
+    <g class="plate">
+      <rect x="44" y="22" width="26" height="18" rx="2"/>
+      <rect x="73" y="22" width="26" height="18" rx="2"/>
+      <rect x="102" y="22" width="26" height="18" rx="2"/>
+      <rect x="131" y="22" width="26" height="18" rx="2"/>
+    </g>
+    <g text-anchor="middle" font-size="10" class="outputs">
+      <text x="57" y="35">1</text>
+      <text x="86" y="35">2</text>
+      <text x="115" y="35">3</text>
+      <text x="144" y="35">4</text>
+    </g>
+    <rect x="8" y="70" width="184" height="66" rx="6" class="dark"/>
+    <rect x="15" y="83" width="8" height="4" rx="2" fill="#53c2dd"/>
+    <rect x="13" y="116" width="12" height="10" rx="1" class="plate"/>
+    <rect x="178" y="82" width="10" height="44" rx="4" class="plate"/>
+    <path d="M178 104h10" stroke="#222124" stroke-width="2"/>
+    <rect x="31" y="62" width="138" height="82" rx="4" class="plate"/>
+    <image href="../../installer/advatek-logo-white.webp" x="43" y="81" width="114" height="22"/>
+    <rect x="50" y="103" width="100" height="2" rx="1" class="accent"/>
+    <text x="100" y="119" font-size="9" text-anchor="middle" style="fill:#e9e8e9">PixLite A4-S Mk3</text>
+    <g class="dark">
+      <rect x="33" y="165" width="27" height="7" rx="3"/>
+      <rect x="62" y="165" width="27" height="7" rx="3"/>
+      <rect x="103" y="165" width="22" height="7" rx="3"/>
+      <rect x="138" y="151" width="30" height="43" rx="2"/>
+    </g>
+    <use href="#power" x="140" y="155"/><use href="#power" x="154" y="155"/>
+  </g>
+
+  <!-- One output feeding a short run of pixels. -->
+  <path d="M968 85V44H1228" stroke="#5c5b5f" stroke-width="5" fill="none"/>
+  <g transform="translate(0 44)">
+    <use href="#pixel" x="968"/>
+    <use href="#pixel" x="994"/>
+    <use href="#pixel" x="1020"/>
+    <use href="#pixel" x="1046"/>
+    <use href="#pixel" x="1072"/>
+    <use href="#pixel" x="1098"/>
+    <use href="#pixel" x="1124"/>
+    <use href="#pixel" x="1150"/>
+    <use href="#pixel" x="1176"/>
+    <use href="#pixel" x="1202"/>
+    <use href="#pixel" x="1228"/>
+  </g>
+  </g>
+  <g class="motion">
+    <rect x="44" y="155" width="154" height="112" rx="14" fill="none" stroke="#f15a2c" stroke-width="5" opacity="0">
+      <animate attributeName="opacity" begin="0s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.025;.18;.24;1"/>
+    </rect>
+    <use class="wide" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="0s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="0s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 211H600Q620 211 620 231V341H795Q815 341 815 361V384Q815 404 835 404H933Q953 404 953 384V375"/>
+    </use>
+    <use class="narrow" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="0s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="0s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 211H600Q620 211 620 231V471V832Q620 852 600 852H430Q410 852 410 832V825"/>
+    </use>
+    <rect x="44" y="285" width="154" height="112" rx="14" fill="none" stroke="#f15a2c" stroke-width="5" opacity="0">
+      <animate attributeName="opacity" begin="-5.6s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.025;.18;.24;1"/>
+    </rect>
+    <use class="wide" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="-5.6s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="-5.6s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 341H620H795Q815 341 815 361V384Q815 404 835 404H933Q953 404 953 384V375"/>
+    </use>
+    <use class="narrow" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="-5.6s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="-5.6s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 341H620V471V832Q620 852 600 852H430Q410 852 410 832V825"/>
+    </use>
+    <rect x="44" y="415" width="154" height="112" rx="14" fill="none" stroke="#f15a2c" stroke-width="5" opacity="0">
+      <animate attributeName="opacity" begin="-2.8s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.025;.18;.24;1"/>
+    </rect>
+    <use class="wide" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="-2.8s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="-2.8s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 471H600Q620 471 620 451V341H795Q815 341 815 361V384Q815 404 835 404H933Q953 404 953 384V375"/>
+    </use>
+    <use class="narrow" href="#pulse" opacity="0">
+      <animate attributeName="opacity" begin="-2.8s" dur="8.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.035;.19;.206;1"/>
+      <animateMotion begin="-2.8s" dur="8.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.026;.198;1" keyPoints="0;0;1;1"
+        path="M576 471H620V832Q620 852 600 852H430Q410 852 410 832V825"/>
+    </use>
+    <g class="controller">
+    <g transform="translate(0 44)" opacity="0">
+      <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.59;.65;.87;.96;1"/>
+      <circle r="18" fill="#f15a2c" opacity=".25"/>
+      <circle r="9" fill="#ffe5ad" stroke="#f15a2c" stroke-width="3"/>
+      <animateMotion dur="2.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.62;.93;1" path="M968 0H1228"/>
+    </g>
+    </g>
+  </g>
+</svg>
