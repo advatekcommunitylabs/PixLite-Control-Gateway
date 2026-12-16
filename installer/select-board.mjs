@@ -5,11 +5,16 @@ const controls = document.querySelector('#flash-controls')
 const status = document.querySelector('#flash-status')
 const help = document.querySelector('#flash-help')
 
+// Keep old #model guide links usable. Only known cards may supply a route.
+/** @param {string | null} id */
+function findBoard(id) {
+  const board = id && document.getElementById(id)
+  return board instanceof HTMLElement && board.matches('article') && board.parentElement === hardware ? board : null
+}
+
 function openLinkedBoard() {
-  const board = document.getElementById(location.hash.slice(1))
-  if (!(board instanceof HTMLDetailsElement) || !hardware.contains(board)) return
-  board.open = true
-  board.scrollIntoView({ block: 'nearest' })
+  const link = findBoard(location.hash.slice(1))?.querySelector('.board-action')
+  if (link instanceof HTMLAnchorElement) location.replace(link.href)
 }
 
 function showPanelFrame(path, title) {
@@ -72,19 +77,29 @@ function selectPanel(params) {
 if (flash.dataset.panelUpdate) document.querySelector('[data-panel-state]').textContent = 'Signed update'
 if (flash.dataset.panelStock) document.querySelector('[data-panel-state]').textContent = 'Factory installation'
 const params = new URLSearchParams(location.search)
-const card = document.getElementById(params.get('board'))
-if (card instanceof HTMLDetailsElement && hardware.contains(card)) {
+const card = findBoard(params.get('board'))
+if (card) {
+  // Move the selected card’s artwork and help into the common workspace.
+  // Availability still comes from the signed panel slots or the ESP catalogue.
+  const art = card.querySelector('.board-art')
+  const title = card.querySelector('h2')
+  const description = card.querySelector('[data-description]')
+  const links = card.querySelector('[data-help]')
+  if (!(art instanceof SVGSVGElement) || !title || !description || !(links instanceof HTMLElement)) {
+    throw new Error('Incomplete hardware card')
+  }
   hardware.hidden = true
   flash.hidden = false
-  document.querySelector('#flash-title').textContent = card.querySelector('summary strong').textContent
-  document.querySelector('#flash-description').textContent = card.querySelector('[data-description]').textContent
-  if (card.id === 'sonoff-dongle-m-mg24') {
-    flash.classList.add('dongle-install')
-    flash.querySelector('.dongle-art').removeAttribute('hidden')
-    document.querySelector('#flash-title').textContent = 'SONOFF Dongle-M'
-    document.querySelector('#flash-description').textContent = 'EFR32MG24 · SKU 6920075743227'
+  flash.querySelector('.board-id').prepend(art)
+  document.querySelector('#flash-title').textContent = title.textContent
+  document.querySelector('#flash-description').textContent = description.textContent
+  links.hidden = false
+  help.append(links)
+  if (card.id !== 'sonoff-dongle-m-mg24') {
+    document.querySelector('#flash-options').hidden = false
+    const source = document.querySelector('[data-firmware-source]')
+    if (source instanceof HTMLElement) source.hidden = true
   }
-  help.append(card.querySelector('[data-help]').cloneNode(true))
   flash.focus({ preventScroll: true })
 
   if (card.id === panelBoard) {

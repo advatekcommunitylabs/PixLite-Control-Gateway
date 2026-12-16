@@ -98,6 +98,9 @@ sys.stdout.buffer.write(stream.getvalue())
   const home = await readFile(join(site, 'index.html'), 'utf8')
   const installLink = 'href="install/?board=sonoff-dongle-m-mg24#flash"'
   assert.ok(home.includes(installLink))
+  assert.ok(home.includes('href="install/">Open the USB installer'))
+  assert.equal(page.match(/<svg class="board-art"/g)?.length, 4)
+  assert.equal(page.match(/>View details<\/a>/g)?.length, 3)
   assert.equal(home.match(/rel="external"/g)?.length, 4)
   for (const guide of ['get-started.html', 'dongle-m.html']) {
     const body = await readFile(join(site, guide), 'utf8')

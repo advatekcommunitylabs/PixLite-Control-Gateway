@@ -1,6 +1,6 @@
 # PixLite® Control Gateway
 
-**[Install on a SONOFF Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
+**[Open the USB installer](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
 
 Use desktop Chrome or Edge with a USB data cable. The installer saves a recovery copy to your computer and fetches the firmware automatically. Allow 10 to 15 minutes for the backup and a few more for installation. A factory install replaces ESP32 settings and can clear pairings.
 

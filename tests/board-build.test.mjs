@@ -44,7 +44,7 @@ test('SONOFF packs only line-oriented modules and pins the served script', () =>
 test('installer routes and target build profiles use the same board IDs', async () => {
   const profiles = Object.entries(await readJSON('core/boards.json'));
   const installer = await read('installer/index.html');
-  const installerIds = Array.from(installer.matchAll(/<details id="([^"]+)">/g), match => match[1]);
+  const installerIds = Array.from(installer.matchAll(/<article id="([^"]+)">/g), match => match[1]);
   assert.deepEqual(installerIds.sort(), profiles.map(([id]) => id).sort());
 
   const espCatalog = await readJSON('targets/contact/docs-site/installer/catalog.json');

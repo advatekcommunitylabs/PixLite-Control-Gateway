@@ -208,15 +208,16 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
   let installerHtml = readFileSync(installerPage, 'utf8').replace('<!-- gateway-guides-link -->',
     '<nav aria-label="Gateway guides"><a href="../">&larr; Gateway overview</a> · <a href="../get-started.html#installation-routes">Installation guide</a></nav>')
   if (release && !installerHtml.includes('<!-- gateway-availability -->')) throw Error('Missing firmware source link slot.')
-  const sourceLink = release ? '<p><a href="downloads/sonoff-source.zip">Dongle-M firmware source and licences (ZIP)</a> · Includes modified Tasmota (GPLv3).</p>' : ''
-  installerHtml = installerHtml.replace('<!-- gateway-availability -->', availability + sourceLink)
+  const sourceLink = release ? '<p data-firmware-source><a href="downloads/sonoff-source.zip">Dongle-M firmware source and licences (ZIP)</a> · Includes modified Tasmota (GPLv3).</p>' : ''
+  installerHtml = installerHtml.replace('<!-- gateway-availability -->', availability)
+    .replace('<!-- gateway-downloads -->', sourceLink)
   installerHtml = installerHtml.replace('id="flash-controls"', 'id="flash-controls" data-dongle-manual="../dongle-m.html"')
   installerHtml = installerHtml.replace('<!-- gateway-panel-guide -->',
     '<p><a href="../touch-panel-install.html">Panel setup and recovery guide</a></p>')
   // Leave the board visible without offering a write path on SONOFF-only sites.
   if (customer && !release?.includesPanel) {
     installerHtml = installerHtml.replace(/<!-- panel-action-start -->[\s\S]*?<!-- panel-action-end -->/,
-      '<p data-description>The Touch Panel is awaiting hardware checks. Keep your current firmware installed.</p>')
+      '<a class="board-action" aria-label="View details for Portworld YC-SM43P" href="?board=portworld-yc-sm43p-395hsd#flash">View details</a>')
     if (installerHtml.includes('href="?board=portworld-yc-sm43p-395hsd#flash">Open USB installer')) {
       throw Error('Unexpected Touch Panel install action on a gated site')
     }
@@ -231,9 +232,12 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
     installerHtml = installerHtml.replace('USB setup only', 'USB installation and setup')
       .replace('USB installer</span>', 'USB installer ' + release.version + '</span>')
   }
-  // Promote only a validated offer. Firmware-free previews must never imply availability.
-  if (release && !release.includesPanel) {
-    installerHtml = installerHtml.replace('<details id="sonoff-dongle-m-mg24">', '<details id="sonoff-dongle-m-mg24" open>')
+  // The generic preview and local panel kits never imply SONOFF approval.
+  if (release) {
+    installerHtml = installerHtml.replace(
+      '<a class="board-action" href="?board=sonoff-dongle-m-mg24#flash">View options</a>',
+      '<a class="board-action primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a>')
+    if (!installerHtml.includes('sonoff-dongle-m-mg24#flash">Open USB installer')) throw Error('Missing SONOFF card')
   }
   if (stock) {
     const downloads = join(install, 'downloads')
@@ -260,7 +264,7 @@ async function renderSite(stage, dependencies, panel, stock, releaseDir, custome
   for (const file of ['site.css', 'site.mjs']) copyFileSync(join(templates, file), join(stage, file))
   let home = readFileSync(join(templates, 'home.html'), 'utf8').replace('<!-- gateway-availability -->', availability)
   if (release && !release.includesPanel) {
-    home = home.replace('href="#hardware">Choose your hardware', 'href="install/?board=sonoff-dongle-m-mg24#flash">Install SONOFF Dongle-M')
+    home = home.replace('href="#hardware">Choose your hardware', 'href="install/">Open the USB installer')
       .replace('href="get-started.html#try-one-input">Set up your first cue', 'href="install/setup.html">Set up an installed Dongle-M')
       .replace('href="install/#sonoff-dongle-m-mg24">Dongle-M install and setup', 'href="install/?board=sonoff-dongle-m-mg24#flash">Install via USB')
       .replace('<!-- gateway-install-help -->', '<p>Use desktop Chrome or Edge and a USB data cable. The browser loads the firmware and saves a private recovery copy to your computer. Allow 10 to 15 minutes for the backup and a few more for installation.</p>')

@@ -59,19 +59,24 @@ try {
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 })
     await page.goto(preview)
-    await page.locator(`#${panel} summary`).click()
+    await withinViewport(page)
+    const drawings = page.locator('.hardware-grid article .board-art:visible')
+    assert.equal(await drawings.count(), 4)
+    assert.equal(await page.locator('.hardware-grid article .board-action:visible').count(), 4)
+    if (sonoffOnly) assert.equal(await page.locator('.hardware-grid .primary').count(), 1)
     const panelAction = page.locator(`#${panel} a.primary`)
     if (sonoffOnly || (gated && await panelAction.count() === 0)) {
       // Customers see the guide. A bookmarked installer URL must stay gated too.
       assert.equal(await panelAction.count(), 0)
-      assert.equal(await page.locator('summary small').filter({ hasText: 'USB installer pending' }).count(), 3)
+      assert.equal(await page.locator('.hardware-grid small').filter({ hasText: 'USB installer pending' }).count(), 3)
+      await page.locator(`#${panel} .board-action`).click()
       await page.getByRole('link', { name: 'Panel setup and recovery guide' }).waitFor()
+      assert(await page.locator('.board-id .board-art').isVisible())
       await withinViewport(page)
-      await page.goto(installationUrl(panel))
     } else {
       await panelAction.click()
     }
-    await page.getByRole('heading', { name: 'Portworld YC-SM43P · 395HSD', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Portworld YC-SM43P', exact: true }).waitFor()
     assert.equal(new URL(page.url()).pathname, new URL(preview).pathname)
     if (gated) {
       await page.getByText(/Signed updates are awaiting hardware checks/).waitFor()
@@ -101,7 +106,10 @@ try {
   })
   for (const board of espBoards) {
     if (sonoffOnly && board === dongle) continue
-    await page.goto(installationUrl(board))
+    await page.goto(preview)
+    await page.locator('#' + board + ' .board-action').click()
+    assert.equal(page.url(), installationUrl(board))
+    assert(await page.locator('.board-id .board-art').isVisible())
     await page.locator('#flash [data-status]').filter({ hasText: /qualification|gated/ }).waitFor()
     assert.equal(await page.locator('esp-web-install-button').count(), 0)
     await withinViewport(page)

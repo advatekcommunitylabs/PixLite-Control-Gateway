@@ -1,6 +1,6 @@
 # Gateway USB installer
 
-**[Install on a SONOFF Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/?board=sonoff-dongle-m-mg24#flash)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
+**[Open the USB installer](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/)** · [Configure an installed Dongle-M](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/install/setup.html) · [User guide](https://advatekcommunitylabs.github.io/PixLite-Control-Gateway/)
 
 Use desktop Chrome or Edge. The browser saves your recovery copy and loads the firmware. Only the EFR32MG24 model is ready for browser installation.
 

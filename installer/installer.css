@@ -10,6 +10,7 @@ body { line-height: 1.5; }
 .wordmark img { height: auto; }
 main { max-width: 1200px; margin: auto; padding: clamp(16px, 3vw, 32px); }
 main > header { margin-bottom: 24px; }
+main > header p { margin: 4px 0; }
 h1, h2 { line-height: 1.25; margin: 0 0 10px; }
 h1 { max-width: 32em; }
 p { margin: 8px 0 12px; overflow-wrap: anywhere; }
@@ -34,15 +35,41 @@ nav { margin-bottom: 16px; }
 .hardware-grid, .setup-layout, .setup-side, .setup-inputs, .setup-form, .fields, .cue-list {
   display: grid; gap: 16px; min-width: 0; align-items: start;
 }
-.hardware-grid > h2 { grid-column: 1 / -1; margin-bottom: 0; }
-.hardware-grid > h2:not(:first-child) { margin-top: 16px; }
+.hardware-grid { align-items: stretch; margin: 0 0 24px; }
+.hardware-grid article {
+  display: grid; grid-template-columns: minmax(112px, 31%) minmax(0,1fr);
+  gap: 22px; position: relative; align-items: center; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.hardware-grid article:is(:hover,:focus-within) { border-color: var(--orange); }
+.hardware-grid article:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.board-art { display: block; width: 100%; background: #f8f8f8; border-radius: 10px; }
+.hardware-grid article > div:not([hidden]) { display: flex; align-items: flex-start; flex-direction: column; align-self: stretch; }
+.hardware-grid h2 { font-size: 20px; margin: 10px 0 0; overflow-wrap: anywhere; }
+.hardware-grid p { color: var(--muted); margin: 5px 0 16px; }
+.hardware-grid small { font: 600 13px var(--label); color: var(--muted); }
+.hardware-grid article:has(.primary) small { color: var(--good); }
+.hardware-grid article:has(.primary) small::before {
+  display: inline-block; content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; margin-right: 7px;
+}
+.board-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-weight: 600; }
+.board-action::before { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.board-action::after { content: ""; border: solid currentColor; border-width: 2px 2px 0 0; width: 6px; height: 6px; transform: rotate(45deg); }
+@media (max-width: 920px) {
+  .hardware-grid article { gap: 14px; padding: 16px; grid-template-columns: minmax(70px,26%) minmax(0,1fr); }
+  .hardware-grid h2 { font-size: 18px; }
+}
+@media (max-width: 720px) {
+  .hardware-grid article { grid-template-columns: minmax(64px,25%) minmax(0,1fr); }
+  .hardware-grid p { margin-bottom: 6px; }
+}
 details, .surface, fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 summary { padding: 18px; cursor: pointer; }
 summary::marker { color: var(--orange); }
 summary small { display: inline-block; margin: 10px 0 0 16px; padding: 4px 10px; color: var(--ink); background: var(--soft); border-radius: 16px; }
 summary strong { display: block; font-size: 17px; margin: 4px 0 0 16px; overflow-wrap: anywhere; }
 details[open] > summary { border-bottom: 1px solid var(--line); }
-.hardware-grid details:is(:hover,[open]) { border-color: var(--orange); }
 .board { padding: 12px 18px; overflow-wrap: anywhere; }
 .board ol { padding-inline-start: 20px; }
 a.primary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; border-radius: 8px; padding: 8px 14px; text-decoration: none; }
@@ -50,7 +77,6 @@ a.primary { display: inline-flex; align-items: center; min-height: 44px; font-we
 button:disabled { opacity: .65; }
 .surface { padding: clamp(16px, 2vw, 24px); }
 .surface > :last-child { margin-bottom: 0; }
-.flash-workspace { max-width: 760px; }
 .flash-back { display: inline-block; margin-bottom: 16px; }
 [data-after-install] { margin-block: 1rem; overflow-wrap: anywhere; }
 [data-after-install] li { margin-block: .55rem; }
@@ -142,12 +168,9 @@ input:not([type="checkbox"]), select {
 #saved-devices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 /* Target first, then the named inputs that control it. */
 #saved-devices > :first-child { grid-column: 1 / -1; }
+@media (min-width: 721px) { .hardware-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 640px) {
-  .hardware-grid, .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Match paired cards without leaving a tall empty card when only one is open. */
-  .hardware-grid { align-items: stretch; }
-  .hardware-grid > details[open] + details:not([open]),
-  .hardware-grid > details:not([open]):has(+ details[open]) { align-self: start; }
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .setup-layout:has(#setup-start:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1040px) {
@@ -189,10 +212,8 @@ input:not([type="checkbox"]), select {
 
 /* Keep the source download accessible on direct links, below the selected device. */
 main:has(> #flash:not([hidden])) { display: flex; flex-direction: column; align-items: center; }
-main:has(> #flash:not([hidden])) > * { width: 100%; max-width: 760px; }
-main:has(> #flash.dongle-install) > * { max-width: 1080px; }
-main:has(> #flash:not([hidden])) > header { order: 1; margin: 0; font-size: .9rem; }
-main:has(> #flash:not([hidden])) > header > :not(:has(a)) { display: none; }
+main:has(> #flash:not([hidden])) > * { width: 100%; max-width: 1080px; }
+main:has(> #flash:not([hidden])) > header { display: none; }
 #flash [data-install-steps] label { display: flex; align-items: flex-start; gap: .6rem; padding: .9rem; background: var(--soft); border-radius: 8px; cursor: pointer; }
 #flash [data-install-steps] input { margin: .18rem 0 0; }
 #flash [data-connect]:not(:empty) { margin-top: 1rem; }
@@ -234,22 +255,22 @@ main:has(> #flash:not([hidden])) > header > :not(:has(a)) { display: none; }
 
 /* Selecting a board keeps the model beside the task. The step list is
    informational: a progress label must never skip the backup check. */
-.dongle-install.surface { display: grid; grid-template-columns: 268px minmax(0,1fr); gap: 24px; padding: 0; background: none; border: 0; }
-.dongle-install :is(.flash-device,.flash-task) { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 24px; }
-.dongle-art { width: 92px; display: block; margin-bottom: 16px; }
-.dongle-install #flash-title { font-size: 21px; margin: 0; }
-.dongle-install #flash-description { color: var(--muted); margin: 4px 0 8px; }
-.dongle-install .flash-back { margin: 0; font-weight: 600; }
-.dongle-install #flash-controls { display: flex; flex-direction: column; }
-.dongle-install [data-note] { margin: 16px 0; }
-.dongle-install .steps { margin-block: 16px 20px; }
-.dongle-install .steps li { min-height: 32px; padding-top: 6px; }
-.dongle-install .steps strong { display: inline; }
-.dongle-install .steps li::before { background: var(--soft); font-weight: 600; }
-.dongle-install [data-backup] p:last-child { margin: 16px 0; }
-.dongle-install .flash-task #flash-help { margin-top: 16px; padding-top: 12px; }
-.dongle-install #flash-help p { margin: 0; }
-.dongle-install [data-connect] h2 { padding-top: 8px; }
+.flash-workspace.surface { display: grid; grid-template-columns: 268px minmax(0,1fr); gap: 24px; padding: 0; background: none; border: 0; }
+.flash-workspace :is(.flash-device,.flash-task) { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 24px; }
+.board-id .board-art { width: 130px; display: block; margin-bottom: 16px; }
+.flash-workspace #flash-title { font-size: 21px; margin: 0; }
+.flash-workspace #flash-description { color: var(--muted); margin: 4px 0 8px; }
+.flash-workspace .flash-back { margin: 0; font-weight: 600; }
+.flash-workspace #flash-controls { display: flex; flex-direction: column; }
+.flash-workspace [data-note] { margin: 16px 0; }
+.flash-workspace .steps { margin-block: 16px 20px; }
+.flash-workspace .steps li { min-height: 32px; padding-top: 6px; }
+.flash-workspace .steps strong { display: inline; }
+.flash-workspace .steps li::before { background: var(--soft); font-weight: 600; }
+.flash-workspace [data-backup] p:last-child { margin: 16px 0; }
+.flash-workspace .flash-task #flash-help { margin-top: 16px; padding-top: 12px; }
+.flash-workspace #flash-help p { margin: 0; }
+.flash-workspace [data-connect] h2 { padding-top: 8px; }
 @media(min-width: 761px) {
   #flash [data-stages] { counter-reset: stage; flex-direction: column; gap: 4px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
   #flash [data-stages] li { counter-increment: stage; display: flex; align-items: center; min-height: 44px; border: none; border-radius: 8px; padding: 8px 12px; gap: 12px; }
@@ -258,11 +279,11 @@ main:has(> #flash:not([hidden])) > header > :not(:has(a)) { display: none; }
   #flash [data-stages] li[aria-current] { background: var(--orange-soft); box-shadow: inset 3px 0 var(--orange); }
 }
 @media(max-width: 760px) {
-  .dongle-install.surface { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .dongle-install :is(.flash-device,.flash-task) { padding: 16px; }
-  .dongle-install .board-id { display: flex; align-items: center; gap: 12px; }
-  .dongle-art { width: 16%; max-width: 72px; margin: 0; flex: none; }
-  .dongle-install #flash-title { font-size: 18px; }
-  .dongle-install #flash-description { font-size: 13px; }
+  .flash-workspace.surface { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .flash-workspace :is(.flash-device,.flash-task) { padding: 16px; }
+  .flash-workspace .board-id { display: flex; align-items: center; gap: 12px; }
+  .board-id .board-art { width: 22%; max-width: 72px; margin: 0; flex: none; }
+  .flash-workspace #flash-title { font-size: 18px; }
+  .flash-workspace #flash-description { font-size: 13px; }
   #flash [data-stages] { margin: 16px 0 0; }
 }
