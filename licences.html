@@ -4,19 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Licences and credits</title>
+  <link rel="stylesheet" href="install/workspace.css">
   <link rel="stylesheet" href="site.css">
+  <script type="module" src="install/theme.mjs"></script>
   <script type="module" src="site.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to the guide</a>
   <header class="site-header"><div class="wrap">
-    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <a class="wordmark" href="index.html" aria-label="Advatek Gateway overview">
+      <img class="brand-light" src="install/advatek-logo-standard.webp" width="160" height="33" alt="Advatek">
+      <img class="brand-dark" src="install/advatek-logo-white.webp" width="160" height="33" alt="Advatek">
+    </a>
+    <div class="project-name">PixLite Control Gateway<span>Community Labs · User guides</span></div>
     <nav class="site-nav" aria-label="Guide navigation">
       <a href="index.html">Overview</a>
       <a href="get-started.html">Get started</a>
       <a href="install/">Install firmware</a>
       <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
     </nav>
+    <button type="button" id="setup-theme" hidden aria-label="Switch theme"><span aria-hidden="true">&#9680;</span></button>
   </div></header>
   <main class="wrap" id="content" tabindex="-1"><article class="guide"><h1>Licences and credits</h1>
 <details><summary>PixLite Control Gateway · MIT</summary>
@@ -54,7 +61,7 @@ not grant a trademark licence or imply endorsement of modified versions.
 Official standard and white logos, without tagline, from Advatek Partner
 Collateral. Scaled proportionally to 240 x 49 pixels and encoded as lossless
 WebP for the 480 x 480 panel. Artwork and transparent clear space are retained.</pre></details>
-<p>Original Gateway graphics and PixLite render by Advatek Lighting, available for reuse. Advatek reserves its trademark rights.</p>
+<p>Original Gateway graphics and PixLite illustration by Advatek Lighting, available for reuse. Advatek reserves its trademark rights.</p>
 <details><summary>PrimeIcons 7.0.0 · PrimeTek · MIT</summary>
     <pre style="white-space:pre-wrap;overflow-wrap:anywhere">MIT License
 
@@ -77,7 +84,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
-<h2>USB installer</h2><p>Advatek Community Labs modified the ESP Web Tools completion button to close the dialog and continue to device setup.</p>
+<h2>USB installer</h2><p>Advatek Community Labs exposed the bundled serial reader for local recovery backups and modified the ESP Web Tools completion button to close the dialog and continue to device setup.</p>
 <details><summary>esp-web-tools@10.5.2 · Apache-2.0</summary>
     <pre style="white-space:pre-wrap;overflow-wrap:anywhere">Apache License
                            Version 2.0, January 2004

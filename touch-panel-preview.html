@@ -4,19 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Touch Panel preview | PixLite Control Gateway</title>
+  <link rel="stylesheet" href="install/workspace.css">
   <link rel="stylesheet" href="site.css">
+  <script type="module" src="install/theme.mjs"></script>
   <script type="module" src="site.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to the guide</a>
   <header class="site-header"><div class="wrap">
-    <a class="site-name" href="index.html">PixLite Control Gateway</a>
+    <a class="wordmark" href="index.html" aria-label="Advatek Gateway overview">
+      <img class="brand-light" src="install/advatek-logo-standard.webp" width="160" height="33" alt="Advatek">
+      <img class="brand-dark" src="install/advatek-logo-white.webp" width="160" height="33" alt="Advatek">
+    </a>
+    <div class="project-name">PixLite Control Gateway<span>Community Labs · User guides</span></div>
     <nav class="site-nav" aria-label="Guide navigation">
       <a href="index.html">Overview</a>
       <a href="get-started.html">Get started</a>
       <a href="install/">Install firmware</a>
       <a href="get-started.html#if-the-first-cue-does-not-run">Troubleshooting</a>
     </nav>
+    <button type="button" id="setup-theme" hidden aria-label="Switch theme"><span aria-hidden="true">&#9680;</span></button>
   </div></header>
   <main class="wrap" id="content" tabindex="-1"><article class="guide"><div class="guide-actions actions">
       <button type="button" class="button" data-print hidden>Print / Save PDF</button>

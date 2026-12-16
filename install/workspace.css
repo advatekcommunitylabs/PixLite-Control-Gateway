@@ -11,14 +11,20 @@
   --page:#f9f9f9;
   --surface:#fff;
   --soft:#f1f0f0;
-  --line:#dedddd;
+  --line:#e8e8e8;
+  --link:#923414;
   --control-line:#858187;
   --good:#176444;
   --bad:#b33527;
   --warn:#8b5708;
   --orange-soft:#fff0e9;
   --shadow:0 20px 70px #24212412;
-  font-family:'Forma DJR Variable','Forma DJR Text','Forma DJR Display','Inter','Segoe UI',Arial,sans-serif;
+  /* Use installed optical cuts where available. Offline boards need no font downloads. */
+  --fallback:'Century Gothic Pro','Century Gothic',Aptos,'Segoe UI',Arial,sans-serif;
+  --title:'Forma DJR Variable','Forma DJR Deck',var(--fallback);
+  --label:'Forma DJR Variable','Forma DJR Micro',var(--fallback);
+  font-family:'Forma DJR Variable','Forma DJR Text',var(--fallback);
+  font-optical-sizing:auto;
   font-size:14px
 }
 [data-theme=dark]{
@@ -29,6 +35,7 @@
   --surface:#262526;
   --soft:#313031;
   --line:#454244;
+  --link:#ff9976;
   --control-line:#8b8589;
   --good:#83d4ab;
   --bad:#ff9c8f;
@@ -52,12 +59,12 @@ button{
 }
 button,input,select{
   border:1px solid var(--line);
-  border-radius:7px;
+  border-radius:8px;
   background:var(--surface);
   color:var(--ink)
 }
 button{
-  min-height:42px;
+  min-height:44px;
   padding:8px 12px;
   font-weight:600;
   display:inline-flex;
@@ -79,11 +86,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 input,select{
   width:100%;
   padding:10px 11px;
-  min-height:42px
+  min-height:44px
 }
 input:not([type=range]):not([type=checkbox]),select,textarea{border-color:var(--control-line)}
+h1,h2,h3,.project-name{font-family:var(--title)}
+small,.project-name span,[data-progress] span{font-family:var(--label)}
 h1{
-  font-size:27px;
+  font-size:28px;
   letter-spacing:-.7px;
   font-weight:650
 }
@@ -110,7 +119,40 @@ p{
   display:flex;
   align-items:center;
   padding:0 32px;
-  gap:40px;
+  gap:24px;
+  background:var(--surface)
+}
+.project-name{font-family:var(--title)}
+small,.project-name span,[data-progress] span{font-family:var(--label)}
+h1{
+  font-size:28px;
+  letter-spacing:-.7px;
+  font-weight:650
+}
+h2{
+  font-size:19px;
+  font-weight:650;
+  letter-spacing:-.3px
+}
+h3{
+  font-size:15px;
+  font-weight:650
+}
+p{
+  line-height:1.55
+}
+.primary{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#151515
+}
+.app-header{
+  height:85px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  padding:0 32px;
+  gap:24px;
   background:var(--surface)
 }
 .wordmark{
@@ -129,7 +171,7 @@ p{
 }
 .project-name{
   border-left:1px solid var(--line);
-  padding-left:28px;
+  padding-left:24px;
   font-size:16px;
   font-weight:600
 }
@@ -143,10 +185,8 @@ p{
 .brand-dark{display:none}
 [data-theme=dark] .brand-light{display:none}
 [data-theme=dark] .brand-dark{display:block}
-.wordmark img{display:block;object-fit:contain}
-.wordmark .brand-dark{display:none}
-[data-theme=dark] .wordmark .brand-dark{display:block}
-[data-theme=dark] .wordmark .brand-light{display:none}
+.wordmark img{object-fit:contain}
+.brand-light{display:block}
 
 [data-progress] {
   list-style: none;
@@ -164,6 +204,7 @@ p{
   padding: .45rem 0;
 }
 [data-progress] span { font-size: .85rem; white-space: nowrap; }
+[data-progress] [data-done="true"] span { color: var(--good); }
 [data-progress] [data-done="true"] span::before { content: "✓ "; }
 [data-progress] button {
   min-height: 42px;
@@ -173,4 +214,32 @@ p{
   color: inherit;
   text-decoration: underline;
   text-align: left;
+}
+
+/* Count only values reported by this board. Saved targets can be offline. */
+.overview-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;margin-bottom:20px}
+.overview-stats>div{background:var(--surface);padding:16px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.overview-stats small{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.overview-stats strong{display:block;font:600 26px var(--title);font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .overview-stats{gap:8px;margin-bottom:12px}
+  .overview-stats>div{padding:12px 8px}
+  .overview-stats small{font-size:12px}
+  .overview-stats strong{font-size:22px}
+}
+
+/* The two workspaces use different routers. Both expose aria-current on
+   the real destination so the visual state also works without icons. */
+.workspace-nav>small{display:block;color:var(--muted);font:600 10px var(--label);text-transform:uppercase;letter-spacing:1px;margin:16px 12px 8px}
+.workspace-nav>:where(a,button){display:flex;align-items:center;justify-content:flex-start;gap:10px;border:0;padding:12px;font-size:14px;line-height:1.35;min-height:44px;background:none;color:var(--ink);font-weight:500;text-align:left;text-decoration:none;border-radius:8px}
+.workspace-nav>:where(a,button):hover{background:var(--soft)}
+.workspace-nav>[aria-current=page]{background:var(--orange-soft);font-weight:650;box-shadow:inset 3px 0 var(--orange)}
+.workspace-nav svg{flex:none;width:18px;height:18px}
+.workspace-nav>[aria-current] svg{color:var(--accent-label,var(--orange))}
+.overview-hero h2{font-size:22px;letter-spacing:-.3px;margin:0 0 8px}
+@media(max-width:760px){
+  .workspace-nav>small{display:none}
+  .workspace-nav svg{display:none}
+  .workspace-nav>:where(a,button){padding:8px;font-size:13px;flex:none;white-space:nowrap}
+  .overview-stats small{min-height:2.5em}
 }

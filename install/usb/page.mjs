@@ -7,15 +7,29 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
  <p data-board-advice>Check the exact model label before connecting. Several boards use the same ESP chip.</p>
  <label>Hardware <select data-board><option value="">Choose hardware</option></select></label>
  <p data-model></p>
+ ${isDongle?'<ol data-stages aria-label="Installation progress" hidden><li>Back up</li><li>Install</li><li>Set up</li></ol>':''}
  <p data-status role="status">Loading installation options...</p>
  <div data-install-steps hidden>
- ${isDongle?`<ol>
-   <li><strong>Save the original firmware.</strong> Keep a recovery copy from this unit. The installer cannot make one. <a data-backup-guide target="_blank" rel="noopener" href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">How to back up</a></li>
-   <li><strong>Use USB only.</strong> Unplug Ethernet (PoE). Connect the Dongle-M directly with a USB data cable. Close other serial tools.</li>
-   <li><strong>Choose Silicon Labs CP210x</strong> when prompted. Leave whole-chip erase unchecked. Keep USB connected until you select Done.</li>
- </ol>`:''}
- <label><input type="checkbox" data-confirm disabled> ${isDongle?
-   'I checked the MG24 label and saved a stock recovery backup. I understand this replaces ESP32 settings and may clear pairings.':
+ ${isDongle?`<section data-backup>
+   <h2>Back up your Dongle-M</h2>
+   <p data-preflight><strong>Allow 10 to 15 minutes for the backup.</strong> Installation takes a few more minutes.</p>
+   <ol class="steps" data-preflight>
+     <li>Match the model and SKU on the label. Unplug Ethernet (PoE).</li>
+     <li>Connect the USB data cable directly. Close other serial tools.</li>
+     <li>Choose <strong>Silicon Labs CP210x</strong> when prompted. Keep this tab visible and your computer awake.</li>
+   </ol>
+   <label><input type="checkbox" data-label disabled> I checked the MG24 label and disconnected Ethernet.</label>
+   <progress aria-label="USB backup progress" max="16777216" hidden></progress>
+   <p data-counter hidden></p>
+   <p role="status" data-note>The 16 MiB backup stays on this computer. You choose where to save it.</p>
+   <div class="backup-actions">
+     <button type="button" class="primary" data-read disabled>Connect and back up</button>
+     <button type="button" class="primary" data-save hidden>Save backup</button>
+   </div>
+   <p><a data-backup-guide target="_blank" rel="noopener" href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">About recovery copies</a></p>
+ </section>`:''}
+ <label ${isDongle?'hidden':''}><input type="checkbox" data-confirm disabled> ${isDongle?
+   'I have my original SONOFF backup. I understand installing Gateway replaces ESP32 settings and may clear pairings.':
    'I checked the board label and saved a redacted backup if already configured.'}</label>
  ${isDongle?'':'<p>Keep field contacts and controller Ethernet disconnected while installing. Close Arduino Serial Monitor first. Installation choices can erase settings.</p>'}</div>
  <div data-connect></div><p data-arduino><a href="flashing-with-arduino.html">Use Arduino IDE instead</a></p>`;
@@ -28,12 +42,13 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
   root.querySelector('[data-board-advice]').hidden=true;
   root.querySelector('[data-arduino]').hidden=true;
  }
- let boards=[],epoch=0,urls=[],installEvents;
+ let boards=[],epoch=0,urls=[],installEvents,backup,openInstaller;
  const clear=()=>{installEvents?.abort();connect.replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls=[];};
- const error=()=>{status.textContent=isDongle?'The installer could not load or verify its files. Nothing was written. Check your connection and reload this page. If it happens again, stop and try later.':
+ const error=()=>{status.dataset.tone='error';status.textContent=isDongle?'The installer could not load or verify its files. Nothing was written. Check your connection and reload this page. If it happens again, stop and try later.':
   'The browser installer is unavailable. Use the Arduino guide.';};
  const available=()=>window.isSecureContext&&('serial'in navigator||'usb'in navigator);
  const prepare=async()=>{
+  delete status.dataset.tone;
   const current=++epoch;clear();const board=boards.find(b=>b.id===select.value);
   root.querySelector('[data-model]').textContent=board?.name??'';
   if(!board){status.textContent='Choose your hardware. Arduino IDE remains available as the fallback.';return;}status.textContent=board.message??'Ready to prepare the selected installation.';
@@ -41,11 +56,31 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
   if(isDongle){
    // The CP210x uses Web Serial. WebUSB alone cannot offer the required port picker.
    if(!window.isSecureContext||!navigator.serial?.requestPort){
+    root.querySelector('[data-backup]').hidden=true;
     confirm.disabled=true;
     status.textContent='USB serial is unavailable here. Open this page over HTTPS in desktop Chrome or Edge.';
     return;
    }
-   status.textContent='Use desktop Chrome or Edge. Already installed? Use the setup link below to keep your settings.';
+   if(typeof window.showSaveFilePicker!=='function'){
+    root.querySelector('[data-backup]').hidden=true;
+    status.textContent='Saving a local recovery file requires desktop Chrome or Edge. Open this page in its own tab.';
+    return;
+   }
+   if(!backup){
+    let steps;
+    try{steps=await import('./backup-steps.mjs');}catch{error();return;}
+    openInstaller=steps.openInstaller;
+    backup=steps.backupSteps(root,status,()=>void prepare());
+   }
+   // Keep setup within reach before a factory install replaces settings.
+   status.textContent='';
+   if(!backup.port){
+    const setup=document.createElement('a');
+    setup.href=new URL('../setup.html',import.meta.url).href;
+    setup.textContent='Set up an installed Dongle-M';
+    status.append('Already running Gateway? ',setup);
+   }
+   if(!backup.port)return;
   }
   if(!confirm.checked)return;
   if(!available()){status.textContent='Use a browser with USB serial support over HTTPS or localhost.';return;}
@@ -57,10 +92,19 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
    for(const part of parts)urls.push(URL.createObjectURL(new Blob([part.bytes],{type:'application/octet-stream'})));
    const manifest=webManifest(value,urls);
    const manifestURL=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));urls.push(manifestURL);
-   if(!customElements.get('esp-web-install-button'))await import('./esp-web-tools/install-button.js');
+   if(!isDongle&&!customElements.get('esp-web-install-button'))await import('./esp-web-tools/install-button.js');
    if(current!==epoch)return;
-   const button=document.createElement('esp-web-install-button');button.setAttribute('manifest',manifestURL);
+   const button=document.createElement(isDongle?'div':'esp-web-install-button');button.setAttribute('manifest',manifestURL);
    const activate=document.createElement('button');activate.slot='activate';activate.className='button primary';activate.textContent='Connect and install '+value.version;activate.type='button';button.append(activate);connect.append(button);
+   if(isDongle){
+    const title=document.createElement('h2');
+    title.textContent='Install Gateway';
+    const advice=document.createElement('p');
+    advice.textContent='Allow a few minutes. Leave whole-chip erase unchecked and keep USB connected until you select Done.';
+    button.prepend(title,advice);
+    activate.textContent='Install Gateway '+value.version;
+    activate.onclick=()=>void openInstaller(backup,manifestURL,activate,status);
+   }
    const finish=event=>{
     if(event.detail!==manifestURL||event.target.localName!=='ewt-install-dialog')return;
     document.removeEventListener('pixlite-install-finished',finish);
@@ -70,7 +114,8 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
      next.textContent=isDongle?'Continue to Dongle-M setup':'Open Contact Trigger setup guide';
      next.href=isDongle?new URL('../setup.html',import.meta.url).href:fixedBoard?
       'https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/user-guide.html':'user-guide.html';
-     status.textContent='Installation complete.';
+     status.dataset.tone='success';
+     status.textContent=isDongle?'Installation complete. Backup saved and verified. Keep the file private for this Dongle-M.':'Installation complete.';
      const setup=document.createElement('section');
      setup.setAttribute('data-after-install','');
      const heading=document.createElement('h3');
@@ -113,19 +158,24 @@ export async function initialize(root,fixedBoard=root.dataset.browserInstaller){
      const help=document.createElement('details');
      const summary=document.createElement('summary');summary.textContent='Troubleshooting';
      activate.textContent='Reconnect for logs or recovery';
-     help.append(summary,button);connect.replaceChildren(setup,help);
+     if(isDongle){
+      backup.finish();
+      connect.replaceChildren(setup);
+     }else{
+      help.append(summary,button);connect.replaceChildren(setup,help);
+     }
      requestAnimationFrame(()=>next.focus());
     },{once:true});
    };
    installEvents=new AbortController();
    document.addEventListener('pixlite-install-finished',finish,{signal:installEvents.signal});
-   status.textContent=isDongle?'Firmware files checked. Select Silicon Labs CP210x in the USB prompt.':'Firmware files checked. Connect only the selected board. After installation, verify its version and web interface.';
+   status.textContent=isDongle?'Firmware files checked. Ready to install on the same Dongle-M.':'Firmware files checked. Connect only the selected board. After installation, verify its version and web interface.';
   }catch{if(current===epoch){clear();error();}}
  };
  select.addEventListener('change',()=>{
    const qualified=boards.some(board=>board.id===select.value&&board.status==='qualified');
    confirm.checked=false;
-   confirm.disabled=!qualified;
+   confirm.disabled=isDongle||!qualified;
    root.querySelector('[data-install-steps]').hidden=!qualified;
    void prepare();
  });

@@ -72,7 +72,7 @@
         </section>
         <section id="extra-controllers" class="surface" hidden>
           <h2>Additional PixLites</h2>
-          <p class="hint">Save your main PixLite first. Add up to <span id="peer-limit">3</span> more for Ethernet cues. USB backups exclude these controllers.</p>
+          <p class="hint">Save your main PixLite first. Add up to <span id="peer-limit">3</span> more for Ethernet cues. The JSON export excludes these controllers.</p>
           <div id="peer-list"></div>
           <label>Detected PixLite<select id="peer-select"></select></label>
           <label>Name<input id="peer-name" maxlength="24" autocomplete="off"></label>
@@ -86,10 +86,12 @@
           <h2 id="web-title">Ethernet workspace</h2>
           <p id="web-state"></p>
           <p class="hint">Trusted networks only. HTTP does not encrypt your settings or protect commands from changes in transit. Use a unique password.</p>
-          <label for="web-password">New password (15 to 96 printable ASCII characters)</label>
-          <input id="web-password" type="password" minlength="15" maxlength="96" autocomplete="new-password">
+          <label for="web-password">New admin password</label>
+          <p class="hint" id="web-password-help">Use 15 to 96 characters. Try several unrelated words with spaces. Use English letters, numbers or ASCII punctuation.</p>
+          <!-- Reject oversized entries explicitly. maxlength silently truncates pasted passphrases. -->
+          <input id="web-password" type="password" minlength="15" autocomplete="new-password" aria-describedby="web-password-help web-result">
           <label for="web-repeat">Repeat password</label>
-          <input id="web-repeat" type="password" maxlength="96" autocomplete="new-password">
+          <input id="web-repeat" type="password" autocomplete="new-password" aria-describedby="web-result">
           <button id="web-save" type="button" disabled>Enable Ethernet access</button>
           <button id="web-off" type="button" disabled>Disable access</button>
           <p id="web-result" role="status"></p>
@@ -292,7 +294,8 @@
         </div>
         <section id="setup-backup" class="surface" aria-labelledby="backup-title">
           <h2 id="backup-title">Backup</h2>
-          <p class="hint">Save cue mappings, the site time server and supported Assistant tags. Passwords, gateway network settings and Zigbee pairings stay on the device.</p>
+          <p class="hint">The JSON file includes main PixLite mappings, site time and supported Assistant tags. It excludes Ethernet workspace cues, extra PixLites, passwords, network settings and Zigbee pairings.</p>
+          <p class="hint">For firmware recovery, keep the original 16 MiB .bin file from the installer.</p>
           <button type="button" id="export-backup" disabled>Export configuration</button>
           <details class="pair-help">
             <summary>Restore from a backup</summary>

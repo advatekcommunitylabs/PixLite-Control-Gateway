@@ -23,77 +23,137 @@
   <main>
     <nav aria-label="Gateway guides"><a href="../">&larr; Gateway overview</a> · <a href="../get-started.html#installation-routes">Installation guide</a></nav>
     <header>
-      <h1>Install your device</h1>
-      <p>Browser flashing is available for <strong>SONOFF Dongle-M (EFR32MG24)</strong> only. Touch Panel and Waveshare browser installs are pending.</p><p><a href="downloads/sonoff-source.zip">Dongle-M firmware source and licences (ZIP)</a> · Includes modified Tasmota (GPLv3).</p>
-      <p>Use desktop Chrome or Edge and a USB data cable. Check the full model before you connect.</p>
+      <h1 id="hardware">Choose your device</h1>
+      <p>Browser installation is available for <strong>SONOFF Dongle-M (EFR32MG24)</strong> only. Touch Panel and Waveshare browser installs are pending.</p>
+      <p>Match the model on the label. Use desktop Chrome or Edge with a USB data cable.</p>
     </header>
 
     <section id="flash" class="surface flash-workspace" aria-labelledby="flash-title" tabindex="-1" hidden
         data-panel-update="" data-panel-stock="">
-      <a class="flash-back" href="./#hardware">Choose another device</a>
-      <h1 id="flash-title"></h1>
-      <p id="flash-description"></p>
-      <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
-        <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
-        <a href="?board=portworld-yc-sm43p-395hsd&amp;mode=stock#flash" data-panel-mode="stock">Factory Portworld firmware</a>
-      </nav>
-      <p id="flash-status" class="status" role="status"></p>
-      <div id="flash-controls" data-dongle-manual="../dongle-m.html"></div>
-      <div id="flash-help"></div>
+      <div class="flash-device">
+        <div class="board-id">
+          <div>
+            <h1 id="flash-title"></h1>
+            <p id="flash-description"></p>
+            <a class="flash-back" href="./">Choose another device</a>
+          </div>
+        </div>
+      </div>
+      <div class="flash-task">
+        <h2 id="flash-options" hidden>Installation options</h2>
+        <nav id="panel-install-path" class="links" aria-label="Touch Panel firmware state" hidden>
+          <a href="?board=portworld-yc-sm43p-395hsd#flash" data-panel-mode="update">Advatek firmware installed</a>
+          <a href="?board=portworld-yc-sm43p-395hsd&amp;mode=stock#flash" data-panel-mode="stock">Factory Portworld firmware</a>
+        </nav>
+        <p id="flash-status" class="status" role="status"></p>
+        <div id="flash-controls" data-dongle-manual="../dongle-m.html"></div>
+        <div id="flash-help"></div>
+      </div>
     </section>
 
     <section class="hardware-grid" aria-labelledby="hardware">
-      <h2 id="hardware">Gateway hardware</h2>
-
-      <details id="sonoff-dongle-m-mg24" open>
-        <summary><span>Zigbee and OSC</span><strong>SONOFF Dongle-M · EFR32MG24</strong><small data-dongle-state>USB installation and setup</small></summary>
-        <div class="board">
-          <p data-description>Check the enclosure for EFR32MG24 and SKU 6920075743227.</p>
-          <p class="links"><a class="primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a></p>
-          <p class="links" data-help>
+      <article id="sonoff-dongle-m-mg24">
+        <svg class="board-art" viewBox="0 0 160 128" aria-hidden="true">
+          <rect x="28" y="79" width="104" height="28" rx="6" fill="#5c5b5f"/>
+          <path d="M26 27v59h108V27" fill="none" stroke="#353436" stroke-width="9" stroke-linecap="round"/>
+          <rect x="26" y="76" width="108" height="14" rx="5" fill="#353436"/>
+          <rect x="101" y="90" width="19" height="10" rx="2" fill="#222124"/>
+          <circle cx="46" cy="93" r="3" fill="#f15a2c"/>
+        </svg>
+        <div>
+          <small data-dongle-state>USB installation and setup</small>
+          <h2>SONOFF Dongle-M</h2>
+          <p data-description>EFR32MG24 · SKU 6920075743227</p>
+          <a class="board-action primary" href="?board=sonoff-dongle-m-mg24#flash">Open USB installer</a>
+        </div>
+        <div hidden data-help>
+          <p class="links">
             <a href="setup.html">Set up an installed Dongle-M</a>
             <a href="https://dongle.sonoff.tech/guide/dongle-m/running-tasmota-firmware-on-dongle-m/">Open the SONOFF hardware and recovery guide</a>
           </p>
         </div>
-      </details>
+      </article>
 
-      <details id="portworld-yc-sm43p-395hsd">
-        <summary><span>Touchscreen and OSC</span><strong>Portworld YC-SM43P · 395HSD</strong><small data-panel-state>USB installer pending</small></summary>
-        <div class="board">
-          <p data-description>The Touch Panel is awaiting hardware checks. Keep your current firmware installed.</p>
-          <div data-help>
-            <p><a href="../touch-panel-install.html">Panel setup and recovery guide</a></p>
-            <!-- gateway-stock-download -->
-          </div>
+      <article id="portworld-yc-sm43p-395hsd">
+        <svg class="board-art" viewBox="0 0 160 128" aria-hidden="true">
+          <rect x="33" y="18" width="94" height="96" rx="7" fill="#5c5b5f"/>
+          <rect x="33" y="15" width="94" height="96" rx="7" fill="#353436"/>
+          <rect x="38" y="20" width="84" height="86" rx="5" fill="#222124"/>
+          <circle cx="80" cy="23" r="1.5" fill="#5c5b5f"/>
+          <rect x="43" y="27" width="74" height="72" rx="4" fill="#48474a"/>
+          <rect x="47" y="31" width="31" height="30" rx="3" fill="#f15a2c"/>
+          <path d="M59 38l11 8-11 8z" fill="#fff"/>
+          <g fill="#e9e8e9">
+            <rect x="82" y="31" width="31" height="30" rx="3"/>
+            <rect x="47" y="65" width="31" height="30" rx="3"/>
+            <rect x="82" y="65" width="31" height="30" rx="3"/>
+          </g>
+        </svg>
+        <div>
+          <small data-panel-state>USB installer pending</small>
+          <h2>Portworld YC-SM43P</h2>
+          <p data-description>395HSD · Touch Panel</p>
+          <a class="board-action" aria-label="View details for Portworld YC-SM43P" href="?board=portworld-yc-sm43p-395hsd#flash">View details</a>
         </div>
-      </details>
-
-      <h2>Contact Trigger</h2>
-      <details id="waveshare-esp32-s3-eth">
-        <summary><span>Wired inputs · Arduino guide</span><strong>Waveshare ESP32-S3-ETH</strong><small>USB installer pending</small></summary>
-        <div class="board">
-          <p data-description>Compact board with direct GPIO inputs. Includes the PoE variant.</p>
-          <p><a class="primary" href="?board=waveshare-esp32-s3-eth#flash">View install options</a></p>
-          <p class="links" data-help>
-            <a href="https://github.com/advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH.zip">Download compact-board sketch</a>
-            <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Follow the no-code Arduino upload guide</a>
-          </p>
+        <div hidden data-help>
+          <p><a href="../touch-panel-install.html">Panel setup and recovery guide</a></p>
+          <!-- gateway-stock-download -->
         </div>
-      </details>
+      </article>
 
-      <details id="waveshare-esp32-s3-eth-8di-8ro">
-        <summary><span>Wired inputs · Arduino guide</span><strong>Waveshare ESP32-S3-ETH-8DI-8RO</strong><small>USB installer pending</small></summary>
-        <div class="board">
-          <p data-description>Eight isolated inputs and relay outputs. Includes the PoE variant.</p>
-          <p><a class="primary" href="?board=waveshare-esp32-s3-eth-8di-8ro#flash">View install options</a></p>
-          <p class="links" data-help>
-            <a href="https://github.com/advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH-8DI-8RO.zip">Download industrial-board sketch</a>
-            <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Follow the no-code Arduino upload guide</a>
-          </p>
+      <article id="waveshare-esp32-s3-eth">
+        <svg class="board-art" viewBox="0 0 160 128" aria-hidden="true">
+          <rect x="18" y="37" width="124" height="54" rx="5" fill="#353436"/>
+          <path d="M23 42h116M23 86h116" stroke="#e8bc8a" stroke-width="3.5" stroke-dasharray="3 3"/>
+          <rect x="16" y="55" width="14" height="18" rx="2" fill="#c8c7c9"/>
+          <path d="M35 54h8m-8 20h8" stroke="#646367" stroke-width="8"/>
+          <rect x="51" y="49" width="30" height="30" rx="2" fill="#222124" stroke="#908f92"/>
+          <circle cx="57" cy="55" r="1.7" fill="#5c5b5f"/>
+          <rect x="87" y="56" width="15" height="16" rx="2" fill="#222124" stroke="#78777a"/>
+          <rect x="109" y="47" width="35" height="34" rx="2" fill="#c8c7c9"/>
+          <path d="M118 52v24m5-24v24" stroke="#a09fa2" stroke-width="2"/>
+          <path d="M139 48v32" stroke="#e9e8e9" stroke-width="3"/>
+        </svg>
+        <div>
+          <small>USB installer pending</small>
+          <h2>Waveshare ESP32-S3-ETH</h2>
+          <p data-description>Compact board · Direct GPIO inputs</p>
+          <a class="board-action" aria-label="View details for Waveshare ESP32-S3-ETH" href="?board=waveshare-esp32-s3-eth#flash">View details</a>
         </div>
-      </details>
+        <div hidden data-help>
+          <p>Also covers ESP32-S3-POE-ETH. Check the full model before wiring.</p>
+          <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Contact Trigger guide</a>
+        </div>
+      </article>
 
+      <article id="waveshare-esp32-s3-eth-8di-8ro">
+        <svg class="board-art" viewBox="0 0 160 128" aria-hidden="true">
+          <rect x="10" y="38" width="140" height="58" rx="4" fill="#5c5b5f"/>
+          <rect x="14" y="32" width="132" height="60" rx="4" fill="#353436"/>
+          <rect x="22" y="37" width="116" height="51" rx="2" fill="#222124"/>
+          <rect x="23" y="38" width="114" height="34" rx="2" fill="#48474a"/>
+          <path d="M27 43h14m2 0h9" stroke="#92af88" stroke-width="5"/>
+          <path d="M56 43h76" stroke="#a09fa2" stroke-dasharray="3 2" stroke-width="4"/>
+          <rect x="27" y="52" width="16" height="15" rx="2" fill="#c8c7c9"/>
+          <rect x="30" y="55" width="10" height="8" fill="#222124"/>
+          <path d="M54 56h70" stroke="#222124" stroke-dasharray="6 3" stroke-width="8"/>
+          <path d="M54 65h70" stroke="#92af88" stroke-dasharray="3 6" stroke-width="3"/>
+          <path d="M24 80h112" stroke="#92af88" stroke-width="11" stroke-dasharray="13 1"/>
+          <path d="M26 79h108" stroke="#353436" stroke-width="3" stroke-dasharray="2 2.5"/>
+        </svg>
+        <div>
+          <small>USB installer pending</small>
+          <h2>Waveshare ESP32-S3-ETH-8DI-8RO</h2>
+          <p data-description>Industrial board · Eight isolated inputs</p>
+          <a class="board-action" aria-label="View details for Waveshare ESP32-S3-ETH-8DI-8RO" href="?board=waveshare-esp32-s3-eth-8di-8ro#flash">View details</a>
+        </div>
+        <div hidden data-help>
+          <p>Also covers ESP32-S3-POE-ETH-8DI-8RO. Check the full model before wiring.</p>
+          <a href="https://advatekcommunitylabs.github.io/PixLite-Mk3-Contact-Trigger/flashing-with-arduino.html">Contact Trigger guide</a>
+        </div>
+      </article>
     </section>
+    <p data-firmware-source><a href="downloads/sonoff-source.zip">Dongle-M firmware source and licences (ZIP)</a> · Includes modified Tasmota (GPLv3).</p>
   <p class="links"><a href="../licences.html">Licences and credits</a></p></main>
 </body>
 </html>
