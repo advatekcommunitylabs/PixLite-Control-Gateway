@@ -1,4 +1,5 @@
 import english, {messageKeys} from './locales/en-US.ts';
+import { optionalCatalogs } from './catalog-loaders.ts';
 import type { Language } from './types.ts';
 type Catalog = Record<string, string>;
 const fallback: Catalog = english;
@@ -10,7 +11,7 @@ export const languages = Object.freeze([
 ]);
 let locale: Language = 'en-US', catalog: Catalog = english;
 const staticNodes: [Node, string][] = [], staticAttributes: [Element, string, string][] = [];
-const loaders = { 'en-US': async () => english, fr: () => import('./locales/fr.ts').then(m => m.default), es: () => import('./locales/es.ts').then(m => m.default) };
+const loaders = { 'en-US': async () => english, ...optionalCatalogs };
 export const current = () => locale;
 export const valid = (code: string): code is Language => Object.hasOwn(loaders, code);
 export async function load(code: string) {
