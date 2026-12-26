@@ -250,7 +250,12 @@ describe('repository contracts', () => {
 
   it('ships a beginner download path, pinout, and self-contained release guide', () => {
     const readme = readFileSync('README.md', 'utf8');
-    const release = readFileSync('.github/workflows/release.yml', 'utf8');
+    // The unified repository stages releases locally. Check the inputs
+    // shipped with both board profiles, independent of the old workflow.
+    for (const board of manifest.boards) {
+      const folder = board.artifact.replace(/\.ino$/, '');
+      expect(existsSync(`generated/${folder}/${board.artifact}`)).toBe(true);
+    }
     const startHere = readFileSync('docs/RELEASE-START-HERE.md', 'utf8');
     expect(readme).toContain(
       'advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH.zip',
@@ -260,8 +265,7 @@ describe('repository contracts', () => {
     );
     expect(readme).toContain('docs/HARDWARE.md');
     expect(existsSync('docs/waveshare-esp32-s3-eth-project-pinout.svg')).toBe(true);
-    expect(release).toContain('docs/RELEASE-START-HERE.md');
-    expect(release).toContain('waveshare-esp32-s3-eth-project-pinout.svg');
+    expect(startHere).toContain('(waveshare-esp32-s3-eth-project-pinout.svg)');
     expect(startHere).toContain('ESP32S3 Dev Module');
     expect(startHere).toContain('100 ms');
     const directDiagram = readFileSync(
@@ -376,14 +380,17 @@ describe('repository contracts', () => {
 
   it('keeps the required PixLite v1 operation vocabulary in the codec', () => {
     const protocol = readFileSync('firmware/AdvatekTrigger/src/core/PixLiteProtocol.h', 'utf8');
-    for (const operation of ['fileList', 'modePlayback', 'modeLive', 'modeTestData', 'setColor', 'colorFade', 'Blank', 'progInt', 'HiSet', 'Lo', 'statusRead']) {
+    const commands = readFileSync('../../core/pixlite_commands.h', 'utf8');
+    expect(protocol).toContain('#include "pixlite_commands.h"');
+    for (const operation of ['modePlayback', 'modeLive']) expect(commands).toContain(operation);
+    for (const operation of ['fileList', 'modeTestData', 'setColor', 'colorFade', 'Blank', 'progInt', 'HiSet', 'Lo', 'statusRead']) {
       expect(protocol).toContain(operation);
     }
-    expect(protocol).not.toContain('\\"req\\":\\"modeCtrl\\"');
-    expect(protocol).toContain('\\"op\\":\\"File\\"');
-    expect(protocol).toContain('\\"op\\":\\"Blank\\"');
-    expect(protocol).not.toContain('\\"mode\\":\\"File\\"');
-    expect(protocol).not.toContain('\\"mode\\":\\"Blank\\"');
+    expect(protocol + commands).not.toContain('\\"req\\":\\"modeCtrl\\"');
+    expect(commands).toContain('\\"op\\":\\"File\\"');
+    expect(commands).toContain('\\"op\\":\\"Blank\\"');
+    expect(protocol + commands).not.toContain('\\"mode\\":\\"File\\"');
+    expect(protocol + commands).not.toContain('\\"mode\\":\\"Blank\\"');
     expect(protocol).toContain('PixLite v1.9 rejects Lo');
     const releaseGuard = protocol.indexOf('if (strcmp(operation, "Lo") != 0) {');
     const durationField = protocol.indexOf('if (fadeMs) body += ",\\"durMs\\":"');
