@@ -13,7 +13,7 @@
         <span><b>ADVATEK COMMUNITY LABS</b><small>Contact Trigger</small></span>
       </a>
       <nav aria-label="Sections">
-        <a href="#status">Status</a>
+        <a href="#status">Overview</a>
         <a href="#pixlites">PixLite Mk3 controllers</a>
         <a href="#inputs">Inputs</a>
         <a href="#network">Network</a>
@@ -31,7 +31,7 @@
           <span id="setup-progress" class="tag">Checking setup…</span>
         </div>
         <div id="status-grid" class="status-grid"></div>
-        <div class="quick-start" id="quick-start" aria-label="Setup"></div>
+        <ol class="quick-start" id="quick-start" data-progress aria-label="Setup checklist"></ol>
       </section>
 
       <section id="pixlites" class="wide">
@@ -82,7 +82,7 @@
               <button id="add-input">Add input</button>
             </div>
         </div>
-        <p class="intro">Add an input, choose its terminal, then configure its close and open actions.</p>
+        <p class="intro">Add an input and choose its pin or terminal. Assign a cue for closing or opening the contact. Changes save automatically. Hold to test can operate the lights.</p>
         <div id="input-empty" class="empty-state">
           <b>No inputs configured</b>
           <span>Add a button, relay contact or maintained switch.</span>
@@ -94,7 +94,7 @@
         <div class="section-heading"><div><p class="eyebrow">Controller</p><h2>System</h2></div></div>
         <div class="setting-row">
           <div><b>Status LED</b><small>Orange while running; flashes for input edges.</small></div>
-          <label class="switch"><input id="status-led-enabled" type="checkbox" /><span></span></label>
+          <label class="switch"><input id="status-led-enabled" aria-label="Status LED" type="checkbox" /><span></span></label>
         </div>
         <label>LED brightness
           <div class="range-row"><input id="status-led-brightness" type="range" min="1" max="100" value="100" aria-label="Status LED brightness" /><output id="status-led-output">100%</output></div>

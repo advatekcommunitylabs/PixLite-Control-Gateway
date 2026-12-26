@@ -1,4 +1,5 @@
 import './style.css';
+import {showProgress} from '../../../../installer/progress.mjs';
 import {configurationSettings, createConfigurationBackup, isConfigurationBackup} from '../../../../installer/backup-format.mjs';
 
 type Json = Record<string, any>;
@@ -16,6 +17,8 @@ let isolatedInputs = false;
 let inputSaveTimer: number | undefined;
 let inputSaveRevision = 0;
 let inputSaveActive = false;
+let inputsSaved = false;
+let lastProgress = '';
 let inputPollActive = false;
 const inputEventSequences: number[] = [];
 const media = new Map<string, Json>();
@@ -79,7 +82,7 @@ async function api(path: string, init: RequestInit = {}) {
 function toast(message: unknown, error = false) {
   const target = $('toast');
   target.textContent = message instanceof Error ? message.message : String(message);
-  target.style.borderLeftColor = error ? '#d6503b' : '#f15a2c';
+  target.style.borderInlineStartColor = error ? '#d6503b' : '#f15a2c';
   target.classList.add('show');
   setTimeout(() => target.classList.remove('show'), 3500);
 }
@@ -139,15 +142,28 @@ function renderStatus() {
     `<div class="status-card"><small>${escapeHtml(label)}</small>${href
       ? `<a href="${escapeHtml(href)}" title="Open ${escapeHtml(content)}">${escapeHtml(content)}</a>`
       : `<strong title="${escapeHtml(content)}">${escapeHtml(content)}</strong>`}</div>`).join('');
-  const steps = [
-    ['Connect the network', !!state.uplinkOnline, '#network'],
-    ['Add a PixLite Mk3', !!config.pixlites?.length, '#pixlites'],
-    ['Add an input', enabled > 0, '#inputs'],
+  renderProgress();
+}
+
+// An enabled input may still have no assigned action. Draft changes and
+// rejected saves must never imply that the controller is ready for a test.
+function renderProgress() {
+  const assigned = inputsSaved && !state.pinRemappingRequired && config.inputs.some((input: Json) =>
+    input.enabled && pins.includes(input.gpio) &&
+    [input.onAction, input.offAction].some(action => action?.kind && action.kind !== 'none' &&
+      config.pixlites.some((target: Json) => target.id === action.targetId)));
+  const steps: [string, string, boolean][] = [
+    ['Connect network', '#network', !!state.uplinkOnline],
+    ['Choose PixLite', '#pixlites', !!config.pixlites.length],
+    ['Assign cue', '#inputs', assigned],
   ];
-  $('quick-start').innerHTML = steps.map(([label, done, href], index) =>
-    `<a class="step ${done ? 'done' : ''}" href="${href}"><i>${done ? '✓' : index + 1}</i>${label}</a>`).join('');
-  const done = steps.filter(x => x[1]).length;
-  $('setup-progress').textContent = done === 3 ? 'Ready' : `${done} of 3 setup steps`;
+  // Preserve keyboard focus when the two-second status poll has no new step.
+  const progress = steps.map(step => Number(step[2])).join('');
+  if (lastProgress === progress) return;
+  lastProgress = progress;
+  showProgress($('quick-start'), steps, 'Done', 'Set up');
+  const done = steps.filter(step => step[2]).length;
+  $('setup-progress').textContent = done === steps.length ? 'Cue assigned' : `${done} of ${steps.length} setup steps`;
 }
 
 async function refreshState() {
@@ -227,7 +243,7 @@ function openPixLite(target: Json = {}) {
   setValue('pix-host', target.host || '');
   setValue('pix-user', target.username || 'oper');
   setValue('pix-password', '');
-  $('pixlite-form').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  $('pixlite-form').scrollIntoView({behavior: 'auto', block: 'nearest'});
 }
 
 async function loadMedia(targetId: string) {
@@ -289,7 +305,7 @@ function actionEditor(index: number, edge: Edge, title: string, action: Json) {
     <div class="action-grid">
       <label>Action<select id="${prefix}-kind">${kinds.map(([kind, label]) => `<option value="${kind}" ${action.kind === kind ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
       <label data-field="target">Destination PixLite Mk3<select id="${prefix}-target">${targetOptions(action.targetId)}</select></label>
-      <label class="span-2" data-field="media">Scene or playlist<input id="${prefix}-media" value="${escapeHtml(action.mediaName)}" list="${prefix}-files" placeholder="Choose or type a media filename" /><datalist id="${prefix}-files">${mediaList(action)}</datalist></label>
+      <label class="span-2" data-field="media">Scene or playlist<input dir="auto" id="${prefix}-media" value="${escapeHtml(action.mediaName)}" list="${prefix}-files" placeholder="Choose or type a media filename" /><datalist id="${prefix}-files">${mediaList(action)}</datalist></label>
       <span class="field-help span-2" data-field="sceneStep">Uses alphabetical scene order and wraps at either end.</span>
       <label data-field="repeat">Play selected scene<select id="${prefix}-repeat"><option value="forever" ${action.repeat === 'forever' ? 'selected' : ''}>Loop until stopped</option><option value="once" ${action.repeat === 'once' ? 'selected' : ''}>Once</option></select></label>
       <label class="span-2" data-field="color">Test colour<div class="color-row"><input id="${prefix}-color" type="color" value="${escapeHtml(action.testColor || '#ff0000')}" aria-label="${title} test colour" /><output id="${prefix}-color-value">${escapeHtml(String(action.testColor || '#ff0000').toUpperCase())}</output></div><span class="field-help">Applies to all pixels until Live mode. Requires the destination's Administrator account.</span></label>
@@ -315,10 +331,10 @@ function renderInputs() {
   $('add-input').toggleAttribute('disabled', active.length >= 8);
   $('input-list').innerHTML = active.map(({input, index}: Json) => `
     <details class="input-card" data-input="${index}" open>
-      <summary><span class="input-summary"><span class="input-title"><i id="i${index}-activity" class="input-activity" role="img" aria-label="Input activity; flashes white on contact make and break"></i><strong>${escapeHtml(input.name || `Input ${index + 1}`)}</strong></span><small>${input.gpio == null ? `Select ${isolatedInputs ? 'an input terminal' : 'a pin'}` : inputLabel(input.gpio)} · ${input.mode === 'maintained' ? 'Maintained switch' : 'Momentary button'}</small></span><span class="tag">${input.debounceMs || 100} ms debounce</span></summary>
+      <summary><span class="input-summary"><span class="input-title"><i id="i${index}-activity" class="input-activity" role="img" aria-label="Input activity; flashes white on contact make and break"></i><strong dir="auto">${escapeHtml(input.name || `Input ${index + 1}`)}</strong></span><small>${input.gpio == null ? `Select ${isolatedInputs ? 'an input terminal' : 'a pin'}` : inputLabel(input.gpio)} · ${input.mode === 'maintained' ? 'Maintained switch' : 'Momentary button'}</small></span><span class="tag">${input.debounceMs || 100} ms debounce</span></summary>
       <div class="input-body">
         <div class="input-basics">
-          <label>Name<input id="i${index}-name" maxlength="31" value="${escapeHtml(input.name || `Input ${index + 1}`)}" /></label>
+          <label>Name<input dir="auto" id="i${index}-name" maxlength="31" value="${escapeHtml(input.name || `Input ${index + 1}`)}" /></label>
           <label>${isolatedInputs ? 'Input terminal' : 'GPIO pin'}<select id="i${index}-gpio"><option value="-1">Select ${isolatedInputs ? 'input' : 'pin'}</option>${pins.map(pin => `<option value="${pin}" ${input.gpio === pin ? 'selected' : ''}>${inputLabel(pin)}</option>`).join('')}</select></label>
           <label>Contact type<select id="i${index}-mode"><option value="momentary">Momentary button</option><option value="maintained" ${input.mode === 'maintained' ? 'selected' : ''}>Maintained switch</option></select></label>
           <label>Debounce (ms)<input id="i${index}-debounce" type="number" min="10" max="2000" value="${input.debounceMs || 100}" /></label>
@@ -464,6 +480,8 @@ const setInputSaveStatus = (message: string) => $('input-save-status').textConte
 function scheduleInputSave() {
   captureInputs();
   inputSaveRevision++;
+  inputsSaved = false;
+  renderProgress();
   window.clearTimeout(inputSaveTimer);
   setInputSaveStatus('Unsaved changes');
   inputSaveTimer = window.setTimeout(saveInputsNow, 800);
@@ -488,7 +506,11 @@ async function saveInputsNow() {
   setInputSaveStatus('Saving...');
   try {
     await api('/api/config', {method: 'POST', body: JSON.stringify({inputs: config.inputs})});
-    if (revision === inputSaveRevision) setInputSaveStatus('Saved');
+    if (revision === inputSaveRevision) {
+      inputsSaved = true;
+      setInputSaveStatus('Saved');
+      renderProgress();
+    }
   } catch (error) {
     setInputSaveStatus('Retrying save');
     inputSaveTimer = window.setTimeout(saveInputsNow, 3000);
@@ -526,6 +548,7 @@ async function reloadConfig() {
 // This adapter lets maintainers preview a new UI against an older bench unit;
 // release firmware and its embedded UI always ship together on schema v5.
 function normalizeLegacyConfig() {
+  inputsSaved = true;
   if (!config.pixlites) {
     config.pixlites = config.pixlite?.host ? [{
       id: 'primary', name: 'Primary PixLite Mk3', mac: config.pixlite.mac,
@@ -612,6 +635,7 @@ $('add-input').onclick = () => {
     normallyClosed: false, mode: 'momentary', debounceMs: 100, onAction: defaultAction(), offAction: defaultAction()};
   renderInputs();
   scheduleInputSave();
+  $(`i${index}-gpio`).focus();
 };
 
 // Delegation survives renderInputs() replacing individual editor cards.
@@ -710,7 +734,7 @@ $<HTMLInputElement>('import').onchange = async event => {
     toast('Backup imported');
   } catch (error) {
     if (error instanceof ApiError && error.payload.remapRequired && settings) {
-      config = settings; renderConfig();
+      inputsSaved = false; config = settings; renderConfig(); renderProgress();
       toast('Backup loaded. Select valid GPIOs before saving.', true);
     } else toast(error, true);
   }
