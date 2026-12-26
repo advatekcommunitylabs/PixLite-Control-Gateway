@@ -28,6 +28,8 @@ Product links open independent manufacturers' sites. Advatek is not responsible 
 
 ## Development
 
+[Contributor map](CONTRIBUTING.md) · [Hardware and usability test plan](docs/commissioning-test-plan.md)
+
 [Build and test](docs/development.md) · [Hardware results](docs/gateway-implementation.md) · [Preview and release the installer](installer/README.md)
 
 [Advatek Community Labs](https://www.advateklighting.com/advatek-community-labs) projects are outside the scope of Advatek Technical Support. [Official PixLite® product support](https://www.advateklighting.com/contact)
