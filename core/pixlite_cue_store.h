@@ -24,20 +24,31 @@ typedef struct {
     pg_saved_cue_t items[PG_CUE_LIMIT];
 } pg_store_t;
 
+/* Output validation is shared by compact rows and saved cue records. Keep
+ * it independent of the cue's name and trigger fields so a dispatch does not
+ * need to construct a second, larger record on the receive task's stack. */
+static inline bool pg_valid_action_fields(uint32_t id, uint16_t targets, uint16_t roster,
+    uint16_t fade_ms, uint16_t level_ms, uint8_t playback, uint8_t loop,
+    uint8_t level, uint8_t percent, const char file[PG_MEDIA_NAME_CAPACITY])
+{
+    if (!id || !targets || (targets & ~roster) ||
+        playback > PG_CUE_LIVE || level > PG_RELEASE || (!playback && !level) ||
+        loop > 1 || fade_ms > 60000 || (!playback && fade_ms) ||
+        level_ms > 60000 || percent > 100 ||
+        (level != PG_SET && (percent || level_ms)) ||
+        !memchr(file, 0, PG_MEDIA_NAME_CAPACITY)) return false;
+    return playback == PG_CUE_FILE ? file[0] != 0 : (!file[0] && !loop);
+}
+
 static inline bool pg_valid_record(const pg_saved_cue_t *item, uint16_t roster)
 {
-    if (!item || !item->id || !item->targets || (item->targets & ~roster) ||
-        item->osc > PG_CUE_LIMIT || (!item->device != !item->event) ||
-        item->playback > PG_CUE_LIVE || item->level > PG_RELEASE ||
-        (!item->playback && !item->level) || item->loop > 1 || item->confirm > 1 ||
-        item->fade_ms > 60000 || (!item->playback && item->fade_ms) ||
-        item->level_ms > 60000 || item->percent > 100 ||
-        (item->level != PG_SET && (item->percent || item->level_ms)) ||
-        !memchr(item->name, 0, sizeof(item->name)) || !item->name[0] ||
-        !memchr(item->file, 0, sizeof(item->file))) return false;
+    if (!item || item->osc > PG_CUE_LIMIT || (!item->device != !item->event) ||
+        item->confirm > 1 || !memchr(item->name, 0, sizeof(item->name)) || !item->name[0] ||
+        !pg_valid_action_fields(item->id, item->targets, roster, item->fade_ms, item->level_ms,
+            item->playback, item->loop, item->level, item->percent, item->file)) return false;
     for (const unsigned char *p = (const unsigned char *)item->name; *p; ++p)
         if (*p < 32 || *p == 127) return false;
-    return item->playback == PG_CUE_FILE ? item->file[0] != 0 : (!item->file[0] && !item->loop);
+    return true;
 }
 
 static inline bool pg_valid_store(const pg_store_t *store)
