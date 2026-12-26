@@ -42,32 +42,24 @@ static inline pg_output_t pg_output(const pg_saved_cue_t *item)
 
 static inline bool pg_valid_output(const pg_output_t *row, uint16_t roster)
 {
-    pg_saved_cue_t item;
-    memset(&item, 0, sizeof(item));
-    item.name[0] = 'x';
-    item.id = row->id;
-    item.targets = row->targets;
-    item.fade_ms = row->fade_ms;
-    item.level_ms = row->level_ms;
-    item.playback = row->playback;
-    item.loop = row->loop;
-    item.level = row->level;
-    item.percent = row->percent;
-    memcpy(item.file, row->file, sizeof(row->file));
-    return pg_valid_record(&item, roster);
+    return row && pg_valid_action_fields(row->id, row->targets, roster, row->fade_ms,
+        row->level_ms, row->playback, row->loop, row->level, row->percent, row->file);
 }
 
 static inline bool pg_valid_outputs(const pg_store_t *store, const pg_extras_t *extra)
 {
     if (!pg_valid_store(store) || !extra || extra->count > PG_EXTRA_LIMIT) return false;
+    /* Track occupied target slots per cue rather than rescanning all
+     * earlier extra rows. Stable IDs are still resolved against this store;
+     * neither revision nor persisted layout changes. */
+    uint16_t occupied[PG_CUE_LIMIT] = {0};
     for (unsigned i = 0; i < extra->count; ++i) {
         const pg_output_t *a = &extra->rows[i];
         const pg_saved_cue_t *first = pg_resolve(store, PG_WEB, a->id, 0);
-        if (!first || !pg_valid_output(a, store->roster) || (first->targets & a->targets)) return false;
-        for (unsigned j = 0; j < i; ++j) {
-            const pg_output_t *b = &extra->rows[j];
-            if (a->id == b->id && (a->targets & b->targets)) return false;
-        }
+        if (!first || !pg_valid_output(a, store->roster)) return false;
+        const size_t index = (size_t)(first - store->items);
+        if ((first->targets | occupied[index]) & a->targets) return false;
+        occupied[index] |= a->targets;
     }
     return true;
 }

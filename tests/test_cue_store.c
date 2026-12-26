@@ -195,8 +195,82 @@ static void full_library(void)
     assert(!pg_pack_page(last,store.roster,rows,15,index,pages[0],PG_PAGE_BYTES));
 }
 
+/* Keep an independent quadratic oracle for the target-overlap rule.
+ * Compare the compact mask path against interleaved and sparse stable IDs. */
+static bool reference_outputs(const pg_store_t *store, const pg_extras_t *extra)
+{
+    if (!pg_valid_store(store) || !extra || extra->count > PG_EXTRA_LIMIT) return false;
+    for (unsigned i = 0; i < extra->count; ++i) {
+        const pg_output_t *a = &extra->rows[i];
+        const pg_saved_cue_t *first = pg_resolve(store, PG_WEB, a->id, 0);
+        if (!first || !pg_valid_output(a, store->roster) || (first->targets & a->targets)) return false;
+        for (unsigned j = 0; j < i; ++j)
+            if (a->id == extra->rows[j].id && (a->targets & extra->rows[j].targets)) return false;
+    }
+    return true;
+}
+
+static void compact_validation(void)
+{
+    pg_store_t store = {.version = 1, .revision = 101, .roster = UINT16_MAX, .count = 4};
+    pg_extras_t extra = {.count = PG_EXTRA_LIMIT};
+    for (unsigned i = 0; i < store.count; ++i) {
+        pg_saved_cue_t *cue = &store.items[i];
+        cue->id = 101 - i * 17;
+        cue->targets = 1;
+        cue->playback = PG_CUE_LIVE;
+        cue->name[0] = 'x';
+    }
+    for (unsigned i = 0; i < extra.count; ++i) {
+        pg_output_t *row = &extra.rows[i];
+        row->id = store.items[i % store.count].id;
+        row->targets = (uint16_t)(2u << (i / store.count));
+        row->playback = PG_CUE_BLANK;
+    }
+    assert(pg_valid_outputs(&store, &extra));
+    assert(!pg_valid_output(NULL, store.roster));
+    const pg_extras_t original = extra;
+    for (unsigned i = 0; i < extra.count; ++i) {
+        extra = original;
+        for (unsigned j = 0; j < 16; ++j) {
+            extra.rows[i].targets = (uint16_t)(1u << j);
+            assert(pg_valid_outputs(&store, &extra) == reference_outputs(&store, &extra));
+        }
+        extra.rows[i].id = 9; /* Unknown stable ID, not an index. */
+        assert(!pg_valid_outputs(&store, &extra));
+    }
+    extra = original;
+    extra.rows[0].fade_ms = 60001;
+    assert(!pg_valid_outputs(&store, &extra));
+    extra = original;
+    extra.rows[0].loop = 1;
+    assert(!pg_valid_outputs(&store, &extra));
+    extra = original;
+    extra.rows[0].playback = PG_CUE_NONE;
+    assert(!pg_valid_outputs(&store, &extra));
+    extra.rows[0].level = PG_SET;
+    extra.rows[0].percent = 100;
+    extra.rows[0].level_ms = 60000;
+    assert(pg_valid_outputs(&store, &extra));
+    extra.rows[0].percent = 101;
+    assert(!pg_valid_outputs(&store, &extra));
+    extra = original;
+    extra.rows[0].level = PG_RELEASE;
+    extra.rows[0].percent = 1;
+    assert(!pg_valid_outputs(&store, &extra));
+    extra = original;
+    extra.rows[0].playback = PG_CUE_FILE;
+    memset(extra.rows[0].file, 'x', sizeof(extra.rows[0].file));
+    assert(!pg_valid_outputs(&store, &extra));
+    extra.rows[0].file[sizeof(extra.rows[0].file)-1] = 0;
+    assert(pg_valid_outputs(&store, &extra));
+    extra.count++;
+    assert(!pg_valid_outputs(&store, &extra));
+}
+
 int main(void)
 {
+    compact_validation();
     full_library();
     multi_controller();
     pg_store_t a = {0}, b;
