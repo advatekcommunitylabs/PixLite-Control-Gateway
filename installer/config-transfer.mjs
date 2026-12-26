@@ -189,6 +189,8 @@ export function previewGateway(text, destination, options = {}) {
   label(destination.unitId)
   check(Number.isSafeInteger(destination.revision) && destination.revision > 0)
   check(typeof text === 'string' && text.length <= 524288 && encoder.encode(text).length <= 524288)
+  check(Array.isArray(destination.inputIds))
+  const inputIds = new Set(destination.inputIds)
   const file = JSON.parse(text)
   fields(file, ['format', 'version', 'board', 'settings', 'network', 'protected', 'salt'])
   check(file.format === format && file.version === version, 'Choose a Gateway version 2 backup.')
@@ -219,6 +221,7 @@ export function previewGateway(text, destination, options = {}) {
       const key = mac.toUpperCase()
       checkController(key, ip)
       check(!inventory.has(key), 'Duplicate mac.')
+      check(files === undefined || (Array.isArray(files) && files.every(name => typeof name === 'string')))
       inventory.set(key, {ip, files})
       if (!ownersByIp.has(ip)) ownersByIp.set(ip, [])
       ownersByIp.get(ip).push(key)
@@ -261,7 +264,7 @@ export function previewGateway(text, destination, options = {}) {
     fields(link, ['id', 'cueId'])
     id(link.cueId)
     label(link.id, 128)
-    if (!destination.inputIds.includes(link.id)) { unresolved.push(link); return false }
+    if (!inputIds.has(link.id)) { unresolved.push(link); return false }
     return keep(link)
   })
   if (cross && settings.inputs.length)
@@ -290,7 +293,15 @@ export function previewGateway(text, destination, options = {}) {
   // The caller receives plaintext only for the independently selected stage.
   // A bad tag aborts the entire stage before any value can be applied.
   const selectedOwners = new Set(draft.credentials)
-  return {draft, addressIssues, async unlock(password) {
+  // Edits can remove a cue or change a binding after the preview filtered
+  // unresolved links. Reject these edits instead of silently losing a trigger.
+  function checkAssignments(settings, cueIds) {
+    for (const link of settings.inputs)
+      check(inputIds.has(link.id) && cueIds.has(link.cueId), 'Check the input assignment for ' + link.id + '.')
+    for (const link of settings.osc?.mappings ?? [])
+      check(cueIds.has(link.cueId), 'Check the OSC assignment for cue number ' + link.number + '.')
+  }
+  return {draft, addressIssues, checkAssignments, async unlock(password) {
     const result = new Map()
     if (!selectedOwners.size) return result
     const key = await keyFor(password, bytes(file.salt, 16))
@@ -311,7 +322,8 @@ export function previewGateway(text, destination, options = {}) {
 export async function applyGatewaySettings(preview, adapter) {
   const {expectedRevision, settings, unitId, board} = preview.draft
   const copy = structuredClone(settings)
-  validate(copy)
+  const {cues} = validate(copy)
+  preview.checkAssignments(copy, cues)
   // Recheck the edited draft against the original scan before device I/O.
   const issues = preview.addressIssues(copy.controllers)
   check(!issues.length, issues[0])
