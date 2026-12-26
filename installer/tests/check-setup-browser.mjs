@@ -25,6 +25,12 @@ function installSerialFixture() {
     devices: [{ id: learned, n: 'Hall switch' }],
     inputs: [{ d: 0, e: 0x01060100, n: 'On', a: { kind: 'live' } }],
   }
+  if (location.search === '?learned-only') {
+    delete saved.single
+    delete saved.button
+    delete saved.osc
+    delete saved.inputs[0].a
+  }
   const rows = [
     { name: 'Lobby PixLite', mac: saved.mac, ip: '192.0.2.43' },
     { name: 'Stage PixLite', mac: '001122334466', ip: '192.0.2.44' },
@@ -78,7 +84,7 @@ function installSerialFixture() {
 for (const [engine,launcher] of Object.entries({chromium,firefox,webkit})) {
   const browser = await launcher.launch()
   try {
-    for (const width of [390,1440]) {
+    for (const width of [320,390,768,1440]) {
       const context = await browser.newContext({viewport:{width,height:960},serviceWorkers:'block'})
       try {
         const errors = []
@@ -127,6 +133,18 @@ for (const [engine,launcher] of Object.entries({chromium,firefox,webkit})) {
         assert.equal(await page.locator('#button').inputValue(),'')
         assert.equal(await page.locator('#ntp').inputValue(),'')
         assert(!await page.locator('#osc').isChecked())
+        await page.goto(origin+'/install/setup.html?learned-only')
+        await page.getByRole('button',{name:'Connect USB',exact:true}).click()
+        await expectText(saved, 'On → No action')
+        const progress = page.locator('#setup-progress')
+        await progress.locator('li[data-done=true] a[href="#setup-inputs"]').waitFor()
+        const next = progress.locator('li[data-done=false] a[href="#learned-setup"]')
+        await next.focus()
+        await page.keyboard.press('Enter')
+        await page.waitForURL('**#learned-setup')
+        await page.getByRole('button',{name:'Learn a press',exact:true}).waitFor()
+        assert.equal(await progress.getByText(/Trigger a cue/).count(), 0)
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
         assert.deepEqual(errors,[])
         assert((await page.evaluate(()=>window.setupFixture.commands)).every(command=>!/^PixLiteConfig|^ZbBind|^NtpServer1 /.test(command)))
         console.log(engine+' '+width+': connection, mappings, changed address and stale-device recovery passed')

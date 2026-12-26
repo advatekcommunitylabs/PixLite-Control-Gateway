@@ -97,9 +97,10 @@ try {
     await checkLogo('standard')
     await page.locator('#setup-theme').click()
     await checkLogo('white')
-    // A qualified single-board release opens this card by default.
-    const card = page.locator('#sonoff-dongle-m-mg24')
-    if (!await card.evaluate(node => node.open)) await card.locator('summary').click()
+    // Follow the actual hardware card. The setup link moves into its workspace.
+    await page.locator('#sonoff-dongle-m-mg24 .board-action').click()
+    await page.locator('#flash').waitFor()
+    await fits()
     await page.getByRole('link', { name: 'Set up an installed Dongle-M' }).click()
     await page.locator('body.setup-page #setup-theme:not([hidden])').waitFor()
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
