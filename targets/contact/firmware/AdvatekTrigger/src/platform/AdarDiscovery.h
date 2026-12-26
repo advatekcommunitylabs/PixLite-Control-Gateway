@@ -75,13 +75,17 @@ class AdarDiscovery {
   }
 
   void sendRequest(bool broadcast) {
-    char exclusions[50][13]{};
-    const uint8_t excludedCount = count_ < 50 ? count_ : 50;
+    uint8_t exclusions[PG_ADAR_MAX_EXCLUDED][PG_ADAR_MAC];
+    const uint8_t excludedCount = count_ < PG_ADAR_MAX_EXCLUDED ? count_ : PG_ADAR_MAX_EXCLUDED;
     for (uint8_t i = 0; i < excludedCount; ++i) {
-      copyText(exclusions[i], sizeof(exclusions[i]), memory_.devices[i].macAddress);
+      if (!parseMac12(memory_.devices[i].macAddress, exclusions[i])) {
+        log_.add(LogLevel::Warning, "ADAR request skipped: invalid exclusion MAC");
+        return;
+      }
     }
     const size_t length =
-        buildAdarDiscoveryRequest(packet_, sizeof(packet_), exclusions, excludedCount);
+        buildAdarDiscoveryRequest(packet_, sizeof(packet_), reinterpret_cast<const uint8_t *>(exclusions), excludedCount);
+    if (!length) return;
     IPAddress destination;
     if (broadcast) destination = network_.broadcastIP();
     else destination.fromString(ADAR_DEVICE_MULTICAST);

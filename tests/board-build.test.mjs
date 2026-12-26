@@ -83,12 +83,27 @@ test('all SDKs agree on selected module files and the panel consumes the staged 
   }
 });
 
+test('panel shared modules cannot overwrite target overlay source files', async () => {
+  const build = [
+    'import json, sys',
+    'sys.path.insert(0, "targets/panel/firmware/yc-sm43p")',
+    'from prepare_sdk import APP_FILES',
+    'print(json.dumps(APP_FILES))',
+  ].join('\n');
+  const targetFiles = new Set(JSON.parse(execFileSync(python, ['-B','-c',build], {
+    cwd:fileURLToPath(source('')),encoding:'utf8',
+  })));
+  for (const file of boardSources(panelId, 'panel').files) {
+    assert.ok(!targetFiles.has(file), 'Shared source collides with panel overlay: ' + file);
+  }
+});
+
 test('both SDK selectors reject a missing or misplaced prerequisite and a repeated module', async t => {
   const fixture = await mkdtemp(join(tmpdir(), 'pixlite-module-validation-'));
   t.after(() => rm(fixture, {recursive:true,force:true}));
   for (const [name,modules,error] of [
     ['missing',['release','commands','pixlite'],/requires adar earlier/],
-    ['misplaced',['release','adar','pixlite','commands'],/requires commands earlier/],
+    ['misplaced',['release','adar-discovery','adar','pixlite','commands'],/requires commands earlier/],
     ['duplicate',['release','commands','commands'],/Duplicate module commands/],
   ]) {
     const cwd = join(fixture,name);

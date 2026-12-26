@@ -30,6 +30,7 @@ For the Dongle-M editor alone, run `node tests/sonoff-ethernet-browser.mjs --edg
 | Change | Start here |
 | --- | --- |
 | Select hardware | [Board profiles](../core/boards.json) select the target, installer and ordered [modules](../core/modules.json). Keep pin maps, drivers and flash layouts in the target. |
+| Change ADAR discovery | [Shared discovery framing](../core/pg_adar_discovery_wire.h) is used by all four boards; [full ADAR codec](../core/adar_wire.c) handles network changes on supported targets. Keep transport and JSON identity validation in the target. |
 | Change a cue | [Cue definitions](../core/pixlite_cues.h), [storage](../core/pixlite_cue_store.h) and [execution plan](../core/pixlite_cue_plan.h). Preserve stable IDs and reject stale edits. Skip linked intensity if playback fails. |
 | Change the setup screens | [Shared cue editor](../installer/cue-editor.mjs) and [styles](../installer/workspace.css). Show the saved controller, named input and assigned action together. |
 | Commission a Dongle-M | [Setup](../installer/setup.mjs) and [USB transport](../installer/sonoff-usb.mjs). Keep radio setup on USB. |
