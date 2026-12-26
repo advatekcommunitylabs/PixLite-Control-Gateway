@@ -203,3 +203,29 @@ test('check IP ownership after all MAC moves and before any settings I/O',async(
   swapped.draft.settings.controllers[0].ip = '192.0.2.60'
   await assert.rejects(applyGatewaySettings(swapped,{}),/192\.0\.2\.12/)
 })
+
+test('edited trigger assignments must still resolve before reading the gateway', async () => {
+  let reads = 0
+  const adapter = {async readSettings() { reads++ }}
+  for (const board of [dongle, panel]) {
+    for (const edit of [
+      settings => { settings.cues[0].id = 'renamed' },
+      settings => { settings.osc.mappings[0].cueId = 'deleted' },
+      settings => { settings.inputs[0].cueId = 'deleted' },
+      settings => { settings.inputs[0].id = 'later' },
+    ]) {
+      const inputIds = [...destination.inputIds, 'page-1/tile-3']
+      const preview = previewGateway(text, {...destination, board, inputIds})
+      inputIds.push('later')
+      edit(preview.draft.settings)
+      await assert.rejects(applyGatewaySettings(preview, adapter), /input|OSC/)
+    }
+  }
+  assert.equal(reads, 0)
+})
+
+test('an input list or media catalogue cannot match by substring', () => {
+  assert.throws(() => previewGateway(text, {...destination, inputIds:'door/on-2'}))
+  const inventory = [{mac:a, ip:'192.0.2.11', files:'DarkBlue.scn'}]
+  assert.throws(() => previewGateway(text, {...destination, inventory}))
+})
