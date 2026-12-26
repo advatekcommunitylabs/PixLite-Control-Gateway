@@ -66,6 +66,16 @@ function compactMessages(code: string, wireErrors = false) {
 }
 const packedLocales: Record<string, Record<string, string>> = { fr: french, es: spanish };
 
+function catalogArguments(language: string) {
+  const catalog = packedLocales[language];
+  if (Object.keys(catalog).length !== localeKeys.length || localeKeys.some(key => typeof catalog[key] !== 'string'))
+    throw new Error('Embedded locale keys differ.');
+  const marker = '__PANEL_LOCALE_' + language + '__';
+  return [marker, marker + '_WORDS'].map(value => JSON.stringify(value)).join(',');
+}
+const decodeCatalog = `Object.fromEntries(unpack(text,words).split("\\n")
+  .flatMap((value,i) => value ? [[messageKeys[i],value]] : []))`;
+
 export default defineConfig(({ mode }) => {
   const installed = mode === 'panel';
   const embedded = mode === 'embedded' || installed;
@@ -77,12 +87,24 @@ export default defineConfig(({ mode }) => {
   define: { __HOST_PREVIEW__: JSON.stringify(!embedded), __PANEL_PROFILE__: JSON.stringify(installed) },
   plugins: [{ name: 'embedded-host-tools',
     transform(code,id) {
+      // English keys and both translations already share one installed asset.
+      // Decode and cache each language on first use. A dynamic import here
+      // would add a preload helper for a file the browser already fetched.
+      if (installed && id.endsWith('/mock/catalog-loaders.ts')) {
+        const entries = Object.keys(packedLocales).map(language =>
+          JSON.stringify(language) + ':lazy(' + catalogArguments(language) + ')');
+        return `import {messageKeys,unpack} from "./locales/en-US.ts";
+          function lazy(text,words) {
+            let catalog;
+            return async () => catalog ??= ${decodeCatalog};
+          }
+          export const optionalCatalogs = {${entries.join(',')}};`;
+      }
       const locale = /\/mock\/locales\/(fr|es)\.ts$/.exec(id);
       if (embedded && locale) {
-        const catalog = packedLocales[locale[1]];
-        if (Object.keys(catalog).length !== localeKeys.length || localeKeys.some(key => typeof catalog[key] !== 'string')) throw new Error('Embedded locale keys differ.');
-        const marker='__PANEL_LOCALE_'+locale[1]+'__';
-        return `import {messageKeys,unpack} from "./en-US.ts";const values=unpack(${JSON.stringify(marker)},${JSON.stringify(marker+'_WORDS')}).split("\\n");export default Object.fromEntries(values.flatMap((value,i)=>value?[[messageKeys[i],value]]:[]));`;
+        return `import {messageKeys,unpack} from "./en-US.ts";
+          const [text,words]=[${catalogArguments(locale[1])}];
+          export default ${decodeCatalog};`;
       }
       if (embedded && id.endsWith('/mock/locales/en-US.ts')) {
         return `${catalogDecoder()}export const messageKeys=unpack("__PANEL_EN_KEYS__","__PANEL_EN_KEYS___WORDS").split("\\n");const overrides=JSON.parse("__PANEL_EN_OVERRIDES__");export default Object.fromEntries(messageKeys.flatMap((key,i)=>key?[[key,overrides[i]??key]]:[]));`;
@@ -220,7 +242,7 @@ export default defineConfig(({ mode }) => {
         entryFileNames: 'assets/[hash].js',
         chunkFileNames: 'assets/[hash].js',
         assetFileNames: 'assets/[hash][extname]',
-        codeSplitting: {groups: [{name: 'l', test: /\/mock\/locales\/(fr|es)\.ts$/}]},
+        codeSplitting: {groups: [{name: 'l', test: /\/mock\/(catalog-loaders|locales\/en-US)\.ts$/}]},
       } : undefined,
     },
     reportCompressedSize: false

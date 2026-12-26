@@ -137,7 +137,7 @@ test('installed Colour compacts presentation names without rewriting model or wi
   assert.equal(host.transform(source,'/panel-web/output-controls.ts'),source);
 });
 
-test('only the preview bundles the global model and simulated observations', async () => {
+test('only previews bundle simulations and load optional catalogs as separate chunks', async () => {
   const {build}=await import('vite');
   for(const mode of ['panel','embedded','production']) {
     // Inspect real exports after tree shaking. Minified names in JS text
@@ -145,6 +145,16 @@ test('only the preview bundles the global model and simulated observations', asy
     const result=await build({mode,configFile:resolve(__dirname,'../vite.config.mts'),
       logLevel:'silent',build:{write:false}});
     const chunks=result.output.filter(item=>item.type==='chunk');
+    const dynamic = new Set(chunks.flatMap(chunk => chunk.dynamicImports));
+    const chunkFor = name => chunks.find(chunk => Object.keys(chunk.modules)
+      .some(path => path.endsWith('/mock/'+name+'.ts')));
+    if (mode === 'panel') {
+      const grouped = chunkFor('catalog-loaders');
+      assert(grouped && grouped === chunkFor('locales/en-US'));
+      assert(!dynamic.has(grouped.fileName));
+    } else {
+      for (const code of ['fr','es']) assert(dynamic.has(chunkFor('locales/'+code)?.fileName));
+    }
     const rendered=chunks.flatMap(chunk=>Object.entries(chunk.modules)
       .filter(([path])=>path.endsWith('/mock/model-policy.ts'))
       .flatMap(([,mod])=>mod.renderedExports));
@@ -189,6 +199,40 @@ test('packed device catalogs retain every localized value across remapped messag
   }
 });
 
+test('installed language selection decodes each optional catalog once and preserves every message', async () => {
+  const plugin = (await config).default({mode:'panel'}).plugins[0];
+  const {default:english} = await import('../mock/locales/en-US.ts');
+  const keys = Object.keys(english);
+  const bundle = {
+    en: {type:'chunk',fileName:'en.js',code:plugin.transform('', '/mock/locales/en-US.ts')},
+    loaders: {type:'chunk',fileName:'loaders.js',code:plugin.transform('', '/mock/catalog-loaders.ts')},
+  };
+  // Mark every ID used so this test compares the whole source catalog.
+  bundle.en.code += ';' + JSON.stringify(keys.map((_,id) => '\x01'+id));
+  plugin.generateBundle({},bundle);
+  const moduleUrl = text => 'data:text/javascript;base64,' + Buffer.from(text).toString('base64');
+  const en = moduleUrl(bundle.en.code);
+  const measured = moduleUrl(`
+    import {messageKeys,unpack as decode} from "${en}";
+    export {messageKeys};
+    export let calls = 0;
+    export function unpack(...args) { calls++; return decode(...args); }
+  `);
+  const meter = await import(measured);
+  const {optionalCatalogs} = await import(moduleUrl(bundle.loaders.code.replace('./locales/en-US.ts',measured)));
+  assert.equal(meter.calls, 0);
+  assert.deepEqual(Object.keys(optionalCatalogs).sort(), ['es','fr']);
+  for (const code of ['fr','es']) {
+    const {default:source} = await import('../mock/locales/'+code+'.ts');
+    const before = meter.calls;
+    const catalog = await optionalCatalogs[code]();
+    assert.equal(meter.calls, before + 1);
+    assert.strictEqual(await optionalCatalogs[code](), catalog);
+    assert.equal(meter.calls, before + 1);
+    for (const key of keys) assert.equal(catalog[key] ?? english[key], source[key], code+': '+key);
+  }
+});
+
 test('catalog word packing roundtrips escaped tokens, Unicode and formatting without ambiguity',async()=>{
  const {packCatalogText,catalogDecoder}=await import('../tools/pack-catalog-text.mts');
  const {unpack}=await import('data:text/javascript;base64,'+Buffer.from(catalogDecoder()).toString('base64'));
@@ -229,7 +273,8 @@ test('embedded wire error compaction keeps canonical English independently of th
  const dataModule=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
  const {transpileModule,ModuleKind,ScriptTarget}=require('typescript');
  const i18nSource=readFileSync(resolve(__dirname,'../mock/i18n.ts'),'utf8')
-   .replace('./locales/en-US.ts',dataModule(bundle.en.code));
+   .replace('./locales/en-US.ts',dataModule(bundle.en.code))
+   .replace('./catalog-loaders.ts',pathToFileURL(resolve(__dirname,'../mock/catalog-loaders.ts')).href);
  const compiledI18n=dataModule(transpileModule(i18nSource,{compilerOptions:{module:ModuleKind.ESNext,target:ScriptTarget.ES2022}}).outputText);
  const api=await import(dataModule(bundle.api.code.replace('../mock/i18n.ts',compiledI18n)));
  const L=await import(compiledI18n);global.document={documentElement:{}};

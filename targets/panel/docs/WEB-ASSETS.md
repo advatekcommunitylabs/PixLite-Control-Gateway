@@ -32,7 +32,7 @@ The default SPA opens at `/index.html#/overview`. Open `/simulator.html` in a se
 
 Vite 8.3.5 is pinned in package.json and package-lock.json. Relative asset URLs, no source maps, no public source folder copying, one CSS bundle and disabled module-preload polyfill keep the output bounded. There are no browser framework or font dependencies. Existing SVG PrimeIcons are bundled as the selected subset, with their MIT notice retained. Both JavaScript and CSS are minified.
 
-The installed panel build groups the language catalogs into one file to share compression. The firmware serves the built-in Labs screensaver preview from the same firmware image as the LCD artwork.
+The installed panel build groups the language catalogs into one file to share compression. It decodes and caches French and Spanish only when selected, without a second request for that file. Preview builds still load each optional catalog separately. The firmware serves the built-in Labs screensaver preview from the same firmware image as the LCD artwork.
 
 The Node packaging step compares level-9 zlib gzip with build-only `@gfx/zopfli` 1.0.15 (15 iterations) and stores the smaller standard gzip stream. Its WebAssembly compressor runs on the build host and is not included in the browser or embedded assets. Packaging verifies every decompressed file against the production bytes and SHA-256 hash, and rejects unexpected files or missing license notices. It records MIME type, gzip encoding, route, cache policy and byte sizes for every asset. Rebuilds replace only the generated output folders. dist/ and node_modules/ remain ignored by Git.
 
