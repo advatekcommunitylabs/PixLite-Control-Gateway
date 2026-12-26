@@ -200,6 +200,7 @@
             <button id="switch-zigbee-mode" type="button" disabled>Switch mode</button>
             <p id="zigbee-mode-result" class="status" role="status"></p>
             <div id="zigbee-direct-setup">
+            <p class="hint">Pair a new device or choose a paired device below. Pairing alone does not assign a cue.</p>
             <div id="paired-devices" class="device-list"></div>
             <details class="pair-help">
               <summary>IKEA TRÅDFRI E1743 pairing</summary>
@@ -259,7 +260,8 @@
         </div>
 
         <section id="learned-setup" class="surface" aria-labelledby="learned-title" hidden>
-          <h2 id="learned-title">Device actions</h2>
+          <h2 id="learned-title">Assign cues to learned presses</h2>
+          <p class="hint">Select Learn a press, then press the button. Choose an action for each press and save to Dongle-M. Learning does not run a cue.</p>
           <p id="event-result" class="status" role="status" aria-atomic="true"></p>
           <div class="links">
             <button type="button" id="cancel-event" hidden>Cancel learning</button>
@@ -268,7 +270,7 @@
         </section>
 
         <section id="setup-cues" class="surface" aria-labelledby="cues-title">
-          <h2 id="cues-title">Map actions</h2>
+          <h2 id="cues-title">Assign cues</h2>
           <div id="learn-controls" hidden>
             <p class="hint">Learn captures a press without running its action.</p>
             <div class="links commissioning-actions">

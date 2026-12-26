@@ -50,7 +50,7 @@ If the link is missing, check Ethernet and the assigned IP address. If the works
 
 ## Assign the first cue
 
-For a paired button, select **Find paired buttons**. For a new one, select **Pair a device**, follow its pairing instructions, then choose **Finish pairing**. Use **Set up** and **Learn state** where supported. Name each press, then choose its action.
+For a paired button, select **Find paired buttons**. For a new one, select **Pair a device**, follow its pairing instructions, then choose **Finish pairing**. Use **Set up** and **Learn a press** where supported. Give each press a name and choose an action. A learned press with **No action** does not run a cue.
 
 For OSC, enable **OSC input** and enter the sender address and UDP port. Send `/pixlite/cue/1` for the first assignment. Confirm the address shown for each action. Zigbee pairing is optional for OSC.
 

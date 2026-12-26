@@ -273,13 +273,15 @@ function renderOverview(unavailable) {
   if (savedProfile === undefined) return
   // Progress comes only from device readback. Unsaved drafts and imported
   // settings cannot complete setup. The status is not a per-cue receipt.
-  const mapped = Boolean(savedProfile?.inputs?.length ||
+  // Learning stores an event even if no action was selected for it.
+  const hasInput = Boolean(savedProfile?.inputs?.length || savedProfile?.button || savedProfile?.osc)
+  const mapped = Boolean(savedProfile?.inputs?.some(input => input.a) ||
     (savedProfile?.button || savedProfile?.osc) && actionSlots.some(slot => savedProfile[slot]))
   const steps = [
     ...(canName ? [['Name gateway', '#gateway-identity', gatewayName !== 'PixLite Control Gateway']] : []),
     ['Choose PixLite', '#setup-controller', Boolean(savedProfile?.mac)],
-    ['Assign input', '#setup-inputs', mapped],
-    ['Save cue', byId('setup-actions-link').hidden ? '#setup-inputs' : byId('setup-actions-link').hash, Boolean(savedProfile && (savedProfile.inputs?.length || actionSlots.some(slot => savedProfile[slot])))],
+    ['Choose input', '#setup-inputs', hasInput],
+    ['Save cue', byId('setup-actions-link').hidden ? '#setup-inputs' : byId('setup-actions-link').hash, mapped],
   ]
   if (mapped) steps.push(['Trigger a cue, then read status', '#read-status'])
   showProgress(list, steps, 'Saved', 'Set up')
@@ -338,7 +340,7 @@ function renderInventory(unavailable) {
     const wrapper = row(named?.n ?? deviceName(device), `Paired · ${device.ieee.slice(-4)} · ${named ?
       `${count} ${count === 1 ? 'action' : 'actions'}` : original ? 'Original button setup' : 'Ready to set up'}`)
     if (supportsLearned && !original) {
-      const configure = element('button', named ? 'Edit actions' : 'Set up')
+      const configure = element('button', named ? 'Edit cues' : 'Set up')
       wrapper.firstElementChild.id = `paired-${device.ieee}`
       configure.setAttribute('aria-describedby', wrapper.firstElementChild.id)
       configure.type = 'button'
@@ -459,13 +461,14 @@ function rebuildLearned() {
     const label = element('label', 'Device name')
     const name = element('input')
     name.id = `name-${device.id}`
+    name.dir = 'auto'
     name.value = device.n
     name.maxLength = 24
     name.required = true
     name.addEventListener('input', () => { device.n = name.value })
     label.append(name)
     const actions = element('div', '', 'links')
-    const learn = element('button', 'Learn state')
+    const learn = element('button', 'Learn a press')
     learn.type = 'button'
     learn.id = `learn-${device.id}`
     learn.addEventListener('click', () => learnState(device))
@@ -1261,7 +1264,7 @@ switchZigbeeMode.addEventListener('click', () => runUsb(async () => {
 paired.addEventListener('change', () => {
   if (paired.value) manual.value = ''
   manual.setCustomValidity('')
-  showPairing(isIkea() ? 'Use Learn under Map actions to check On and Off.' : '')
+  showPairing(isIkea() ? 'Use Learn button under Assign cues to check On and Off.' : '')
   showLearn('')
   render()
 })
@@ -1425,7 +1428,7 @@ loadMedia.addEventListener('click', () => runUsb(async () => {
     const names = await session.loadMedia(ip, mac, password.value ? await operatorToken(password.value) : undefined)
     if (targetAddress.value.trim() !== ip || targetMacValue() !== mac) return
     displayMedia(names)
-    showMedia(names.length ? `${names.length} ${names.length === 1 ? 'scene or playlist' : 'scenes and playlists'} available under Map actions.` :
+    showMedia(names.length ? `${names.length} ${names.length === 1 ? 'scene or playlist' : 'scenes and playlists'} available under Assign cues.` :
       'This PixLite has no visible scenes or playlists. You can enter a filename manually.')
   } catch (error) { showMedia(error.message) }
 }))
