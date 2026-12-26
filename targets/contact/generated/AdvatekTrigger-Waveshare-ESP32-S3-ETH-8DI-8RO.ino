@@ -143,6 +143,105 @@ static inline size_t pg_encode_cue(const pg_cue_t *cue, uint32_t id, char *outpu
 #endif
 
 // =============================================================================
+// Module: ../../../../core/pg_adar_discovery_wire.h
+// =============================================================================
+/* SPDX-License-Identifier: MIT */
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+/* ADAR V20211022 discovery framing, shared with the single-file Arduino
+ * builds. No allocation, SDK types or native struct layout on the wire. */
+enum {
+    PG_ADAR_HEADER = 12, PG_ADAR_REQUEST = 34, PG_ADAR_MAX_EXCLUDED = 50,
+    PG_ADAR_MAC = 6, PG_ADAR_MAX_RESPONSE = 1400
+};
+
+static inline void pg_adar_write16(uint8_t *out, uint16_t value)
+{
+    out[0] = (uint8_t)(value >> 8);
+    out[1] = (uint8_t)value;
+}
+
+static inline void pg_adar_write32(uint8_t *out, uint32_t value)
+{
+    pg_adar_write16(out, (uint16_t)(value >> 16));
+    pg_adar_write16(out + 2, (uint16_t)value);
+}
+
+static inline bool pg_adar_header(const uint8_t *packet, size_t length, uint16_t id)
+{
+    return packet && length >= PG_ADAR_HEADER && !memcmp(packet, "DiscProt", 8) &&
+        packet[8] == (uint8_t)(id >> 8) && packet[9] == (uint8_t)id &&
+        packet[10] == 1 && packet[11] == 1;
+}
+
+static inline void pg_adar_write_header(uint8_t *packet, uint16_t id)
+{
+    memcpy(packet, "DiscProt", 8);
+    pg_adar_write16(packet + 8, id);
+    pg_adar_write16(packet + 10, 0x0101);
+}
+
+/* Exclusions are packed six-byte addresses, not ASCII and not a native
+ * struct. Validate all bounds before exposing any packet bytes. */
+static inline size_t pg_adar_discovery_request(uint32_t family, uint32_t oem,
+    const uint8_t first[PG_ADAR_MAC], const uint8_t last[PG_ADAR_MAC],
+    const uint8_t *excluded, unsigned count, uint8_t *packet, size_t capacity)
+{
+    if (!packet || !first || !last || count > PG_ADAR_MAX_EXCLUDED ||
+        (count && !excluded) || memcmp(first, last, PG_ADAR_MAC) > 0) return 0;
+    const size_t size = PG_ADAR_REQUEST + (size_t)count * PG_ADAR_MAC;
+    if (capacity < size) return 0;
+    pg_adar_write_header(packet, 0x1201);
+    pg_adar_write32(packet + 12, family);
+    pg_adar_write32(packet + 16, oem);
+    memcpy(packet + 20, first, PG_ADAR_MAC);
+    memcpy(packet + 26, last, PG_ADAR_MAC);
+    pg_adar_write16(packet + 32, (uint16_t)count);
+    if (count) memcpy(packet + PG_ADAR_REQUEST, excluded, (size_t)count * PG_ADAR_MAC);
+    return size;
+}
+
+static inline bool pg_adar_discovery_payload(const uint8_t *packet, size_t length,
+    const uint8_t **payload, size_t *payload_length)
+{
+    if (!payload || !payload_length || length <= PG_ADAR_HEADER ||
+        length > PG_ADAR_MAX_RESPONSE || !pg_adar_header(packet, length, 0x2102)) return false;
+    *payload = packet + PG_ADAR_HEADER;
+    *payload_length = length - PG_ADAR_HEADER;
+    return true;
+}
+
+static inline int pg_adar_hex(uint8_t c)
+{
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+/* Exactly twelve ASCII hex digits; signs, whitespace and prefixes are
+ * not part of a device identity. Never publish a partial decoded MAC. */
+static inline bool pg_adar_mac12(const char *text, uint8_t out[PG_ADAR_MAC])
+{
+    if (!text || !out) return false;
+    uint8_t decoded[PG_ADAR_MAC];
+    for (unsigned i = 0; i < PG_ADAR_MAC; ++i) {
+        int hi = pg_adar_hex((uint8_t)*text++);
+        if (hi < 0) return false;
+        int lo = pg_adar_hex((uint8_t)*text++);
+        if (lo < 0) return false;
+        decoded[i] = (uint8_t)((hi << 4) | lo);
+    }
+    if (*text) return false;
+    memcpy(out, decoded, PG_ADAR_MAC);
+    return true;
+}
+
+// =============================================================================
 // Module: src/core/Versions.h
 // =============================================================================
 namespace advatek {
@@ -2047,81 +2146,35 @@ class LatestActionSlot {
 // =============================================================================
 // Module: src/core/AdarPacket.h
 // =============================================================================
-#include <stddef.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <string.h>
-
 namespace advatek {
 
-inline constexpr char ADAR_MAGIC[] = "DiscProt";
-inline constexpr uint16_t ADAR_DISCOVERY_REQUEST = 0x1201;
-inline constexpr uint16_t ADAR_DISCOVERY_RESPONSE = 0x2102;
-inline constexpr uint16_t ADAR_VERSION_1_1 = 0x0101;
 inline constexpr uint16_t ADAR_PORT = 49151;
 inline constexpr char ADAR_DEVICE_MULTICAST[] = "239.255.251.1";
 inline constexpr char ADAR_CLIENT_MULTICAST[] = "239.255.251.2";
 inline constexpr uint32_t PIXLITE_MK3_FAMILY = 0x50697833UL;  // ASCII "Pix3"
-inline constexpr size_t ADAR_DISCOVERY_BASE_SIZE = 34;
 
-inline void writeBe16(uint8_t *out, uint16_t value) {
-  out[0] = static_cast<uint8_t>(value >> 8U);
-  out[1] = static_cast<uint8_t>(value);
-}
-
-inline void writeBe32(uint8_t *out, uint32_t value) {
-  out[0] = static_cast<uint8_t>(value >> 24U);
-  out[1] = static_cast<uint8_t>(value >> 16U);
-  out[2] = static_cast<uint8_t>(value >> 8U);
-  out[3] = static_cast<uint8_t>(value);
-}
-
-inline uint16_t readBe16(const uint8_t *in) {
-  return static_cast<uint16_t>(in[0] << 8U) | in[1];
-}
-
-inline bool parseMac12(const char *text, uint8_t out[6]) {
-  if (!text || strlen(text) != 12) return false;
-  for (uint8_t i = 0; i < 6; ++i) {
-    char pair[3] = {text[i * 2], text[i * 2 + 1], '\0'};
-    char *end = nullptr;
-    const long value = strtol(pair, &end, 16);
-    if (end != pair + 2 || value < 0 || value > 255) return false;
-    out[i] = static_cast<uint8_t>(value);
-  }
-  return true;
+inline bool parseMac12(const char *text, uint8_t out[PG_ADAR_MAC]) {
+  return pg_adar_mac12(text, out);
 }
 
 inline size_t buildAdarDiscoveryRequest(
     uint8_t *out,
     size_t capacity,
-    const char excluded[][13],
+    const uint8_t *excluded,
     uint8_t excludedCount,
-    const uint8_t rangeStart[6] = nullptr,
-    const uint8_t rangeEnd[6] = nullptr) {
-  if (!out || excludedCount > 50) return 0;
-  const size_t required = ADAR_DISCOVERY_BASE_SIZE + static_cast<size_t>(excludedCount) * 6U;
-  if (capacity < required) return 0;
-  memcpy(out, ADAR_MAGIC, 8);
-  writeBe16(out + 8, ADAR_DISCOVERY_REQUEST);
-  writeBe16(out + 10, ADAR_VERSION_1_1);
-  writeBe32(out + 12, 0xFFFFFFFFUL);
-  writeBe32(out + 16, 0xFFFFFFFFUL);
-  memset(out + 20, 0, 6);
-  memset(out + 26, 0xFF, 6);
-  if (rangeStart) memcpy(out + 20, rangeStart, 6);
-  if (rangeEnd) memcpy(out + 26, rangeEnd, 6);
-  writeBe16(out + 32, excludedCount);
-  for (uint8_t i = 0; i < excludedCount; ++i) {
-    if (!parseMac12(excluded[i], out + 34 + i * 6)) return 0;
-  }
-  return required;
+    const uint8_t rangeStart[PG_ADAR_MAC] = nullptr,
+    const uint8_t rangeEnd[PG_ADAR_MAC] = nullptr) {
+  static constexpr uint8_t first[PG_ADAR_MAC] = {};
+  static constexpr uint8_t last[PG_ADAR_MAC] = {255,255,255,255,255,255};
+  return pg_adar_discovery_request(UINT32_MAX, UINT32_MAX,
+      rangeStart ? rangeStart : first, rangeEnd ? rangeEnd : last,
+      excluded, excludedCount, out, capacity);
 }
 
 inline bool validAdarResponseHeader(const uint8_t *data, size_t length) {
-  return data && length > 12 && memcmp(data, ADAR_MAGIC, 8) == 0 &&
-         readBe16(data + 8) == ADAR_DISCOVERY_RESPONSE &&
-         readBe16(data + 10) == ADAR_VERSION_1_1 && data[12] == '{';
+  const uint8_t *payload = nullptr;
+  size_t payloadLength = 0;
+  return pg_adar_discovery_payload(data, length, &payload, &payloadLength) && payload[0] == '{';
 }
 
 }  // namespace advatek
@@ -5023,13 +5076,17 @@ class AdarDiscovery {
   }
 
   void sendRequest(bool broadcast) {
-    char exclusions[50][13]{};
-    const uint8_t excludedCount = count_ < 50 ? count_ : 50;
+    uint8_t exclusions[PG_ADAR_MAX_EXCLUDED][PG_ADAR_MAC];
+    const uint8_t excludedCount = count_ < PG_ADAR_MAX_EXCLUDED ? count_ : PG_ADAR_MAX_EXCLUDED;
     for (uint8_t i = 0; i < excludedCount; ++i) {
-      copyText(exclusions[i], sizeof(exclusions[i]), memory_.devices[i].macAddress);
+      if (!parseMac12(memory_.devices[i].macAddress, exclusions[i])) {
+        log_.add(LogLevel::Warning, "ADAR request skipped: invalid exclusion MAC");
+        return;
+      }
     }
     const size_t length =
-        buildAdarDiscoveryRequest(packet_, sizeof(packet_), exclusions, excludedCount);
+        buildAdarDiscoveryRequest(packet_, sizeof(packet_), reinterpret_cast<const uint8_t *>(exclusions), excludedCount);
+    if (!length) return;
     IPAddress destination;
     if (broadcast) destination = network_.broadcastIP();
     else destination.fromString(ADAR_DEVICE_MULTICAST);

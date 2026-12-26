@@ -5,7 +5,8 @@
   "osc": { "files": ["pixlite_input.h"] },
   "osc-udp": { "requires": ["osc"], "files": ["pixlite_osc_udp.c", "pixlite_osc_udp.h"] },
   "zigbee": { "files": ["pixlite_zigbee_event.h"] },
-  "adar": { "files": ["adar_wire.c", "adar_wire.h"] },
+  "adar-discovery": { "files": ["pg_adar_discovery_wire.h"] },
+  "adar": { "requires": ["adar-discovery"], "files": ["adar_wire.c", "adar_wire.h"] },
   "pixlite": {
     "requires": ["commands", "adar"],
     "files": ["pixlite_wire.c", "pixlite_wire.h", "pixlite_media.h", "pixlite_colour_math.h"]

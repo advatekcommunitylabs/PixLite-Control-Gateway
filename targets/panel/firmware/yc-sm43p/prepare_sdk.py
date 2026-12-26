@@ -120,7 +120,10 @@ def prepare(sdk: Path) -> None:
     # checkout must compile independently of its location on disk.
     shared_files = board_sources("portworld-yc-sm43p-395hsd", "panel")
     for file in shared_files:
-        updates[f"main/{file.name}"] = file.read_bytes()
+        destination = f"main/{file.name}"
+        if destination in updates:
+            raise ValueError(f"Shared source collides with panel overlay: {destination}")
+        updates[destination] = file.read_bytes()
     source_list = "".join(f'    "{file.name}"\n' for file in shared_files if file.suffix == ".c")
     updates["main/advatek_shared_sources.cmake"] = (
         "# Generated from the selected Gateway board modules.\n"

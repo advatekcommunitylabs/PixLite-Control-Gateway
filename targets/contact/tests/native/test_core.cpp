@@ -133,7 +133,13 @@ static void testMediaRefreshAfterReconnect() {
 
 static void testAdarPacketBytes() {
   uint8_t packet[64]{};
-  char excluded[1][13] = {"AABBCCDDEEFF"};
+  uint8_t excluded[PG_ADAR_MAC]{};
+  assert(parseMac12("AABBCCDDEEFF", excluded));
+  assert(parseMac12("aabbccddeeff", excluded));
+  const char *invalid[] = {"+ABBCCDDEEFF", " A BBCCDDEEF", "AABBCCDDEEF", "AABBCCDDEEFF0", "AABBCCDDEEGG"};
+  for (const char *bad : invalid) {
+    assert(!parseMac12(bad, excluded));
+  }
   const size_t length = buildAdarDiscoveryRequest(packet, sizeof(packet), excluded, 1);
   assert(length == 40);
   assert(memcmp(packet, "DiscProt", 8) == 0);
@@ -146,6 +152,9 @@ static void testAdarPacketBytes() {
   const uint8_t mac[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};
   assert(memcmp(packet + 34, mac, 6) == 0);
   assert(buildAdarDiscoveryRequest(packet, 33, nullptr, 0) == 0);
+  assert(buildAdarDiscoveryRequest(packet, sizeof(packet), nullptr, 1) == 0);
+  const uint8_t low[6] = {}, high[6] = {255,255,255,255,255,255};
+  assert(buildAdarDiscoveryRequest(packet, sizeof(packet), nullptr, 0, high, low) == 0);
   uint8_t response[] = {
       'D','i','s','c','P','r','o','t', 0x21,0x02, 0x01,0x01, '{','}'};
   assert(validAdarResponseHeader(response, sizeof(response)));
