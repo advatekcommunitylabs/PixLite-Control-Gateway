@@ -40,11 +40,11 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
    if(url.pathname==='/api/observations'&&request.method()==='GET')return route.fulfill({json:{revision:7,missingCueSlots:[],controllers:[{mac:profile.controllers[0].mac,phase:'unverified',blocked:false}]}});
    if(url.pathname.startsWith('/api/')){unexpected.push(request.method()+' '+url.pathname);return route.abort();}
    const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)]??'text/plain'});
+   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml'} as Record<string,string>)[extname(file)]??'text/plain'});
   });
   const page=await context.newPage();page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(30000);page.on('pageerror',error=>errors.push(error.message));
   const login=async()=>{await page.locator('#admin-login:not([disabled])').fill('02ABCDEF1234');await page.locator('[data-action="admin-login"]').click();await page.locator('body[data-authorized="true"]').waitFor();};
-  const display=async()=>{await page.locator('[data-action="section"][data-id="display"]').click();await page.locator('[data-action="logo-upload"]:not([disabled])').waitFor();};
+  const display=async()=>{const more=page.locator('nav details:not([open]) > summary');if(await more.isVisible())await more.click();await page.locator('[data-action="section"][data-id="display"]').click();await page.locator('[data-action="logo-upload"]:not([disabled])').waitFor();};
   const save=async()=>{const response=page.waitForResponse(r=>r.url().endsWith('/api/web-logo')&&r.request().method()==='PUT');await page.locator('[data-action="logo-save"]').click();await response;await page.locator('[data-action="logo-read"]:not([disabled])').waitFor();};
   try{
    await page.goto(origin);await page.locator('[data-sign-in-logo]').waitFor();assert(!(await page.locator('[data-sign-in-logo]').getAttribute('src'))!.startsWith('data:'));
