@@ -24,8 +24,8 @@ import {PanelOscUI} from '../panel-web/osc.ts';
 import {importScreensaver, requestScreensaver, screensaverImage,
   screensaverReadError, screensaverSaveError, type Screensaver} from '../panel-web/screensaver.ts';
 /* Shared presentation. Only the installed build enables panel-web requests. */
-const logoWhite = new URL('./assets/advatek-logo-white.webp', import.meta.url).href;
-const logoStandard = new URL('./assets/advatek-logo-standard.webp', import.meta.url).href;
+const logoWhite = new URL('./assets/advatek-logo-white.svg', import.meta.url).href;
+const logoStandard = new URL('./assets/advatek-logo-standard.svg', import.meta.url).href;
 const labsScreensaver = '/api/screensaver/default';
 (() => {
   'use strict';
