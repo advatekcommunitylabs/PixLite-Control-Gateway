@@ -65,7 +65,7 @@ function render(live = false) {
   el('progress').hidden = !!(p && cues.length && linked)
   showProgress(el('progress'), [
     ['PixLite', '#target', !!p], ['Saved cues', '#library', !!cues.length],
-    ['Linked inputs', '#inputs', linked]
+    ['Linked inputs', '#input-title', linked]
   ], 'Saved', 'Not set')
   el('count').textContent = cues.length + ' of 32'
   el('watch').hidden = !state.watch || !p || !cues.length

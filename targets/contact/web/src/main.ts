@@ -1,4 +1,5 @@
 import './style.css';
+import '../../../../installer/device-nav.mjs';
 import {configurationSettings, createConfigurationBackup, isConfigurationBackup} from '../../../../installer/backup-format.mjs';
 
 type Json = Record<string, any>;
