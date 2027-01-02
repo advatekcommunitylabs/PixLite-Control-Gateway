@@ -27,6 +27,11 @@ Maintainers and contributors can continue to the
 
 ## Quick start
 
+These downloads are the historical standalone Contact Trigger v1.0.0-beta.6
+Arduino packages, not current Gateway builds. Browser flashing for both
+Waveshare boards in [PixLite Control Gateway](../../README.md) remains pending
+hardware qualification.
+
 Choose the download that exactly matches the Waveshare hardware:
 
 | Hardware | Matching Arduino download | Input connection |

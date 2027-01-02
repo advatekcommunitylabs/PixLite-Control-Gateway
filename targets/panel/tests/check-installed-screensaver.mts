@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import assert from 'node:assert/strict';
 import {mkdir, readFile} from 'node:fs/promises';
 import {extname, resolve} from 'node:path';
@@ -60,8 +61,7 @@ for (const [name, engine] of Object.entries({chromium, firefox, webkit})) {
       if (url.pathname === '/api/observations') return route.fulfill({json:{revision:1, missingCueSlots:[], controllers:[]}});
       if (url.pathname.startsWith('/api/')) {unexpected.push(url.pathname); return route.abort();}
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-      const types: Record<string,string> = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'};
-      return route.fulfill({body:await readFile(resolve(assets,file)), contentType:types[extname(file)] ?? 'text/plain'});
+      return route.fulfill({body:await readFile(resolve(assets,file)), contentType:mime[extname(file)] ?? 'text/plain'});
     });
     await page.goto(origin);
     await page.locator('#admin-login:not([disabled])').fill('02ABCDEF1234');

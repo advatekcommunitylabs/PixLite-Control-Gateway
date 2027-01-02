@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {extname,resolve} from 'node:path';
@@ -7,7 +8,6 @@ import {installedFixtureOrigin as origin} from './installed-fixture-origin.ts';
 
 // Each browser uses a synthetic panel at an intercepted origin.
 const assets = resolve(process.env.ADVATEK_UI_ASSET_DIR ?? 'dist/device');
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'};
 const accessCode = '02ABCDEF1234';
 const sourcePage = model.defaults().pages[0];
 const cues = sourcePage.cues.slice(0,2).map(cue=>({id:cue.id,label:cue.label,visible:true,icon:cue.icon,accent:cue.accent,accentMode:'theme',playback:null,groupPlayback:null}));
@@ -48,7 +48,7 @@ for (const {engine,launch} of editorEngines) {
           if (url.pathname.startsWith('/api/')) {errors.push(request.method()+' '+url.pathname);return route.abort();}
           const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
           assert(!file.includes('..'));
-          return route.fulfill({body:await readFile(resolve(assets,file)),contentType:mime[extname(file) as keyof typeof mime]});
+          return route.fulfill({body:await readFile(resolve(assets,file)),contentType:mime[extname(file)]});
         });
         const page = await context.newPage();
         page.setDefaultTimeout(12000);

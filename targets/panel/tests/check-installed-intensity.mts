@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -49,12 +50,12 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
         const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
         if (path.includes('..')) return route.abort();
         return route.fulfill({body: await readFile(resolve(process.env.ADVATEK_PANEL_ASSET_DIR ?? 'dist/device', path)),
-          contentType: ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(path)] ?? 'text/plain'});
+          contentType: mime[extname(path)] ?? 'text/plain'});
       });
       try {
         await page.goto(origin); await page.locator('#admin-login:not([disabled])').fill('123456');
         await page.locator('[data-action="admin-login"]').click(); await page.locator('body[data-authorized="true"]').waitFor();
-        await page.getByRole('button', {name: 'Output controls', exact: true}).first().click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Controls', exact: true}).click();
         const web = page.locator('[data-installed-intensity="web"]'), panel = page.locator('[data-installed-intensity="panel"]');
         const dialog = page.locator('[data-installed-intensity-dialog]');
         const confirm = async () => {await dialog.locator('[data-colour-password]').fill('fixture-operator'); await dialog.locator('[data-colour-dialog="confirm"]').click();};

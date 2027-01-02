@@ -40,7 +40,7 @@ test('state size limit includes JSON syntax and preserves the exact boundary', (
   assert.equal(parse({ ...envelope, type: 'profile', value: value + 'x' }), null);
 });
 
-test('bridge rejects bad messages before peer tracking and still receives subsequent state', async () => {
+test('bridge rejects bad messages and stale storage events without losing subsequent state', async () => {
   const { mountPreviewBridge } = await import('../mock/preview-bridge.ts');
   const previous = new Map();
   const install = (name, value) => {
@@ -65,9 +65,10 @@ test('bridge rejects bad messages before peer tracking and still receives subseq
     install('setInterval', () => 0);
     install('clearInterval', () => {});
     const state = { profile: { saved: {} }, runtime: {} };
+    const stored = [];
     mountPreviewBridge({
       capture: () => { captured++; return state; },
-      receive: (...args) => received.push(args), storage() {},
+      receive: (...args) => received.push(args), storage: value => stored.push(value),
     });
     const cycle = {}; cycle.self = cycle;
     for (const value of [undefined, cycle, 1n, 'x'.repeat(3_000_001)]) {
@@ -80,6 +81,22 @@ test('bridge rejects bad messages before peer tracking and still receives subseq
     channel.onmessage({ data: { ...envelope, type: 'runtime', value } });
     assert.deepEqual(received, [['runtime', value, 'simulator']]);
     assert.equal(link.dataset.connected, 'true');
+    const key = 'advatek-touch-offline-mock-v1';
+    const newValue = JSON.stringify({ revision: 2 });
+    const storage = listeners.get('storage');
+    let current = null;
+    const storageArea = { getItem: name => name === key ? current : null };
+    window.localStorage = storageArea;
+    const notify = () => storage({ key, storageArea, newValue });
+    for (current of ['{"revision":3}', null, '{']) notify();
+    current = newValue;
+    storage({ key, storageArea: {}, newValue });
+    Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('denied'); } });
+    assert.doesNotThrow(notify);
+    assert.equal(stored.length, 0, 'Stale, deleted, corrupt, foreign and inaccessible records must be ignored');
+    Object.defineProperty(window, 'localStorage', { value: storageArea });
+    notify();
+    assert.deepEqual(stored, [{ revision: 2 }]);
     listeners.get('pagehide')();
     assert.equal(channel.closed, true);
   } finally {

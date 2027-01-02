@@ -1,7 +1,8 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {extname, resolve} from 'node:path';
 import {chromium, firefox, webkit} from 'playwright';
 import model from '../mock/model.ts';
 import type {PanelConnection} from '../panel-web/observations.ts';
@@ -73,8 +74,7 @@ for (const engine of [chromium, firefox, webkit]) {
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
       if (file !== 'index.html' && !/^assets\/[a-zA-Z0-9_.-]+$/.test(file)) return route.abort();
       const body = await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR ?? 'dist/device',file));
-      const contentType = file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' :
-        file.endsWith('.webp') ? 'image/webp' : 'text/html';
+      const contentType = mime[extname(file)] ?? 'application/octet-stream';
       return route.fulfill({body, contentType});
     });
     const page = await context.newPage();

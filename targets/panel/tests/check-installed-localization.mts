@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
@@ -51,7 +52,7 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
      if(url.pathname==='/api/firmware')return route.fulfill({json:{release:70,state:'ready',runningSlot:'ota_1',bootSlot:'ota_1'}});
      if(url.pathname.startsWith('/api/')){unexpected.push(url.pathname);return route.abort();}
      const path=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!path.includes('..'));
-     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_PANEL_ASSET_DIR ?? 'dist/device',path)),contentType:({'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'} as Record<string,string>)[extname(path)]??'text/plain'});
+     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_PANEL_ASSET_DIR ?? 'dist/device',path)),contentType:mime[extname(path)]??'text/plain'});
     });
     const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
     await page.goto(origin);

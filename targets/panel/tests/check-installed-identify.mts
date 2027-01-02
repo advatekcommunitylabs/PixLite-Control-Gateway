@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 // All requests are intercepted. No device, USB port or controller is contacted.
 import assert from 'node:assert/strict';
@@ -33,7 +34,7 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
    if(url.pathname==='/api/observations'&&request.method()==='GET')return route.fulfill({json:{revision:7,missingCueSlots:[],controllers:[]}});
    if(url.pathname.startsWith('/api/')){unexpected.push(request.method()+' '+url.pathname);return route.abort();}
    const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)]??'text/plain'});
+   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:mime[extname(file)]??'text/plain'});
   });
   const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
   const button=page.locator('[data-action="identify-panel"]');

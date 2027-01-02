@@ -14,6 +14,31 @@ ctest --test-dir .build/host -C Release --output-on-failure
 node --test tests/*.test.mjs installer/tests/sonoff-usb.test.mjs targets/contact/tests/browser-installer.test.mjs
 ```
 
+### Check shared navigation
+
+The Ethernet workspaces use the same task order where capabilities overlap.
+The Touch Panel groups settings under a heading and keeps each destination
+directly accessible. On SONOFF, the Inputs heading is the destination for
+both the sidebar and the checklist. Existing links to `#inputs` still work.
+The two Waveshare profiles use the same embedded page.
+
+Run these after installing the locked dependencies in both targets. The
+navigation check uses Edge with intercepted requests. It exercises keyboard
+focus, active sections, back and forward navigation, and the legacy Inputs
+link on both packaged pages. It rejects unexpected writes.
+
+```powershell
+pnpm --dir targets/contact run build
+pnpm --dir targets/contact run check:generated
+node tests/shared-navigation.mts
+npm --prefix targets/panel run test:installed
+```
+
+The installed panel simulations and the package builder use the same static
+file types in `targets/panel/tools/web-mime.mts`. That table does not grant
+permission to upload SVG artwork. Keep the approved wordmark checks and
+customer image validation separate.
+
 ### Check both cue editors in Edge on Windows
 
 Run these after the Release build, with Edge installed and Python on your path.

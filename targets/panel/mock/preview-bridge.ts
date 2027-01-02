@@ -47,6 +47,10 @@ export function mountPreviewBridge(adapter: PreviewAdapter) {
   document.addEventListener('click',schedule);
   window.addEventListener('storage',event=>{
     if(event.key!=='advatek-touch-offline-mock-v1'||!event.newValue) return;
+    // A queued notification can outlive a replacement, deletion or clear.
+    try {
+      if (event.storageArea !== window.localStorage || window.localStorage.getItem(event.key) !== event.newValue) return;
+    } catch { return; }
     receiving=true;
     try {adapter.storage(JSON.parse(event.newValue));remember();} catch { /* Keep this session and its draft. */ }
     finally {receiving=false;decorate();}

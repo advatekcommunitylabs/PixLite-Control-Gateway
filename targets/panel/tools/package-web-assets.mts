@@ -1,3 +1,4 @@
+import {mime} from './web-mime.mts';
 interface Asset { route:string; file:string; contentType:string; contentEncoding:string; cacheControl:string; vary:string; rawBytes:number; gzipBytes:number; sha256:string }
 interface AssetManifest {schemaVersion:number;indexAlias:string;rawBytes:number;gzipBytes:number;assets:Asset[]}
 // Static packaging only. No firmware, device transport, credentials or user state.
@@ -13,7 +14,12 @@ const output=await assetOutput(root,process.env.ADVATEK_BUILD_DIR);
 const web = resolve(output, 'device'), embedded = resolve(output, 'embedded');
 const installed = process.argv.includes('--panel');
 const rawBudget = (installed ? 420 : 384) * 1024, storageBudget = 128 * 1024;
-const mime: Record<string,string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp' };
+// Only the two reviewed, static brand assets may be served as SVG.
+// This does not extend the customer logo formats.
+const wordmarks = new Set([
+  'd4e47d8dd56d0c781efb11ce1a0b66bc253f414729500b224e65e26c931bc488',
+  'bab495ec50cc0082b81d059bd6ec689dc3809f17282a50386684a498248d134e',
+]);
 const sha256 = (data: import('node:crypto').BinaryLike) => createHash('sha256').update(data).digest('hex');
 function within(base: string, path: string) {
   const rel = relative(base, path);
@@ -50,15 +56,19 @@ async function verify() {
   const manifestData = await readFile(resolve(embedded, 'asset-manifest.json'));
   const manifest = JSON.parse(manifestData.toString('utf8')) as AssetManifest;
   if (manifest.schemaVersion !== 1 || manifest.indexAlias !== '/index.html') throw Error('Invalid asset manifest.');
+  const missingMarks = new Set(wordmarks);
   const expected = [];
   let rawBytes = 0, gzipBytes = 0;
   for (const asset of manifest.assets) {
     if (!asset.route.startsWith('/') || asset.file !== asset.route.slice(1) + '.gz' || asset.contentEncoding !== 'gzip' || asset.contentType !== mime[extname(asset.route)] || asset.vary !== 'Accept-Encoding' || asset.cacheControl !== (asset.route.startsWith('/assets/')?'public, max-age=31536000, immutable':'no-cache')) throw Error('Invalid asset route or response headers.');
+    if (asset.route.endsWith('.svg') && !missingMarks.delete(asset.sha256))
+      throw Error('Unexpected or duplicate SVG wordmark.');
     const source = await readFile(within(web, resolve(web, asset.route.slice(1))));
     const packed = await readFile(within(embedded, resolve(embedded, asset.file)));
     if (!gunzipSync(packed).equals(source) || sha256(source) !== asset.sha256 || source.length !== asset.rawBytes || packed.length !== asset.gzipBytes) throw Error('Asset verification failed: ' + asset.route);
     rawBytes += source.length; gzipBytes += packed.length; expected.push(asset.file);
   }
+  if (missingMarks.size) throw Error('Missing SVG wordmark.');
   if (!expected.includes('index.html.gz') || !expected.includes(noticePath + '.gz') || !(await readFile(resolve(web, noticePath))).equals(await notices()) || !expected.some(p => p.endsWith('.js.gz')) || !expected.some(p => p.endsWith('.css.gz'))) throw Error('Missing runtime asset or license.');
   if (rawBytes !== manifest.rawBytes || gzipBytes !== manifest.gzipBytes || new Set(expected).size !== expected.length) throw Error('Asset totals or duplicate paths are invalid.');
   if (JSON.stringify((await filesIn(embedded)).sort()) !== JSON.stringify([...expected, 'asset-manifest.json'].sort())) throw Error('Unexpected embedded files.');

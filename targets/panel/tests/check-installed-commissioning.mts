@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -46,7 +47,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
      throw Error('Unexpected API '+request.method()+' '+url.pathname);
     }
     const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-    return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'}as Record<string,string>)[extname(file)]??'text/plain'});
+    return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',file)),contentType:mime[extname(file)]??'text/plain'});
    });
    const page=await context.newPage();await page.clock.install();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));
    const login=async()=>{await page.locator('#admin-login:not([disabled])').waitFor();await page.locator('#admin-login').fill('02ABCDEF1234');await page.locator('[data-action="admin-login"]').click();await page.locator('body[data-authorized="true"]').waitFor();};

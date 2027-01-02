@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 // Exercise the packaged UI with a gateway profile. Intercept every request,
 // including unexpected ones, so this test cannot contact a live controller.
 import assert from 'node:assert/strict';
@@ -59,8 +60,7 @@ for (const {engine,launch} of editorEngines) {
         }
         const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
         assert(!path.includes('..'));
-        const types: Record<string,string> = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'};
-        return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR ?? 'dist/device',path)),contentType:types[extname(path)]});
+        return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR ?? 'dist/device',path)),contentType:mime[extname(path)]});
       });
       try {
         await page.goto(origin);
@@ -127,7 +127,7 @@ for (const {engine,launch} of editorEngines) {
           await page.locator('#admin-login').fill('123456');
           await page.locator('[data-action="admin-login"]').click();
         }
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         await page.locator('[data-action="select-cue"]').filter({hasText:'Opening'}).click();
         assert.equal(await confirmation.isChecked(),false);
         await page.waitForFunction(()=>[...document.querySelectorAll<HTMLSelectElement>('[data-member-mac]')]

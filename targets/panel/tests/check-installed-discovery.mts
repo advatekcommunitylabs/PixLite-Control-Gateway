@@ -1,7 +1,8 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {extname, resolve} from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 import model from '../mock/model.ts';
 
@@ -209,8 +210,7 @@ try {
     const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     if (file !== 'index.html' && !/^assets\/[a-zA-Z0-9_.-]+$/.test(file)) return route.abort();
     const body = await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR ?? 'dist/device',file));
-    const contentType = file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' :
-      file.endsWith('.webp') ? 'image/webp' : 'text/html';
+    const contentType = mime[extname(file)] ?? 'application/octet-stream';
     return route.fulfill({body, contentType});
   });
 
@@ -441,7 +441,7 @@ try {
   await password.fill('fixture-operator');
   await page.getByRole('button', {name: 'Verify controller'}).click();
   await page.getByText('Identity verified. PixLite API v1.9.', {exact: true}).waitFor();
-  await page.getByRole('button', {name: 'Output controls', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Controls', exact: true}).click();
   const media = page.getByLabel('Scene or playlist');
   assert.equal(await media.locator('option').count(), 1);
   const previousRequests = requests.length;
@@ -460,7 +460,7 @@ try {
   await password.fill('fixture-operator');
   await page.getByRole('button', {name: 'Verify controller'}).click();
   await page.getByText('The controller reports no microSD card.', {exact: true}).waitFor();
-  await page.getByRole('button', {name: 'Output controls', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Controls', exact: true}).click();
   const modeRequests = requests.length;
   await page.getByRole('button', {name: 'Blank outputs', exact: true}).click();
   await page.getByRole('heading', {name: 'Confirm Blank', exact: true}).waitFor();
@@ -476,7 +476,7 @@ try {
   await password.fill('fixture-operator');
   await page.getByRole('button', {name: 'Verify controller'}).click();
   await page.getByText('After hours.pl', {exact: false}).first().waitFor();
-  await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
   await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
   const bindingRequests = requests.length;
   await page.getByLabel('Playback target').selectOption(manual.mac);
@@ -496,7 +496,7 @@ try {
   await page.locator('#admin-login').fill('27182818');
   await page.locator('[data-action="admin-login"]').click();
   await page.locator('body[data-authorized="true"]').waitFor();
-  await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
   await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
   assert.equal(await page.getByLabel('Playback target').inputValue(), manual.mac);
   assert.equal(await files.inputValue(), 'Rainbow.scn');
@@ -506,7 +506,7 @@ try {
   await password.fill('fixture-operator');
   await page.getByRole('button', {name: 'Verify controller'}).click();
   await page.getByText('Show.pl', {exact: true}).waitFor({state: 'attached'});
-  await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
   await page.locator('[data-action="add-page"]').click();
   await page.locator('[data-field="page-name"]').fill('Venue cues');
   await page.locator('[data-action="add-profile-playback-cue"]').click();
@@ -529,7 +529,7 @@ try {
   await page.locator('#admin-login').fill('27182818');
   await page.locator('[data-action="admin-login"]').click();
   await page.locator('body[data-authorized="true"]').waitFor();
-  await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
   await page.locator('[data-field="editor-page"]').selectOption(pageId);
   assert.equal(await page.getByLabel('Button label').inputValue(), 'Evening show');
   assert.equal(await files.inputValue(), 'Show.pl');
@@ -640,7 +640,7 @@ try {
       : 'Controller unavailable in fixture.').waitFor();
   }
   const savePowerVisibility = async (enabled: boolean) => {
-    await page.getByRole('button', {name: 'Panel pages', exact: true}).first().click();
+    await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
     await page.locator('[data-power-page]').setChecked(enabled);
     expectedPowerPage = enabled;
     const saved = page.waitForResponse(response => response.url().endsWith('/api/profile') &&
@@ -763,7 +763,7 @@ try {
   catalogueFilePresent = false;
   await verifySnapshot();
   assert.equal(await boundTile.count(), 0);
-  await page.getByRole('button', {name: 'Panel pages', exact: true}).first().click();
+  await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
   await page.locator('[data-field="editor-page"]').selectOption(boundPage.id);
   await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
   await page.getByRole('status').filter({hasText: 'Missing media: Rainbow.scn'}).waitFor();
