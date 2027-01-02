@@ -250,7 +250,11 @@ describe('repository contracts', () => {
 
   it('ships a beginner download path, pinout, and self-contained release guide', () => {
     const readme = readFileSync('README.md', 'utf8');
-    const release = readFileSync('.github/workflows/release.yml', 'utf8');
+    // Contact's historical standalone release remains a manual Arduino route.
+    // The Gateway installer is the current distribution gate, not copied CI.
+    const release = JSON.parse(readFileSync('../../installer/release.json', 'utf8'));
+    const catalog = JSON.parse(readFileSync('docs-site/installer/catalog.json', 'utf8'));
+    const gatewayReadme = readFileSync('../../README.md', 'utf8');
     const startHere = readFileSync('docs/RELEASE-START-HERE.md', 'utf8');
     expect(readme).toContain(
       'advatekcommunitylabs/PixLite-Mk3-Contact-Trigger/releases/download/v1.0.0-beta.6/AdvatekTrigger-Waveshare-ESP32-S3-ETH.zip',
@@ -260,8 +264,25 @@ describe('repository contracts', () => {
     );
     expect(readme).toContain('docs/HARDWARE.md');
     expect(existsSync('docs/waveshare-esp32-s3-eth-project-pinout.svg')).toBe(true);
-    expect(release).toContain('docs/RELEASE-START-HERE.md');
-    expect(release).toContain('waveshare-esp32-s3-eth-project-pinout.svg');
+    expect(readme).toContain('historical standalone Contact Trigger v1.0.0-beta.6');
+    expect(readme).toContain('remains pending');
+    expect(release.schemaVersion).toBe(1);
+    expect(release.scope).toBe('sonoff-only');
+    expect(Object.keys(release.boards)).toEqual(['sonoff-dongle-m-mg24']);
+    for (const board of manifest.boards) {
+      expect(catalog.boards.find((candidate: {id: string}) => candidate.id === board.id))
+        .toMatchObject({id: board.id, status: 'pending'});
+      expect(gatewayReadme.split(/\r?\n/).find(row => row.includes(board.name + ']')))
+        .toMatch(/\| Pending \|$/);
+      const artifactName = board.artifact.replace(/\.ino$/, '');
+      expect(readFileSync('generated/' + board.artifact))
+        .toEqual(readFileSync('generated/' + artifactName + '/' + board.artifact));
+    }
+    expect(startHere).toContain('waveshare-esp32-s3-eth-project-pinout.svg');
+    const industrialStart = readFileSync('docs/RELEASE-START-8DI-8RO.md', 'utf8');
+    expect(industrialStart).toContain('waveshare-esp32-s3-eth-8di-8ro-inputs.svg');
+    expect(existsSync('docs/waveshare-esp32-s3-eth-8di-8ro-inputs.svg')).toBe(true);
+    expect(industrialStart).toContain('ESP32S3 Dev Module');
     expect(startHere).toContain('ESP32S3 Dev Module');
     expect(startHere).toContain('100 ms');
     const directDiagram = readFileSync(
@@ -376,14 +397,23 @@ describe('repository contracts', () => {
 
   it('keeps the required PixLite v1 operation vocabulary in the codec', () => {
     const protocol = readFileSync('firmware/AdvatekTrigger/src/core/PixLiteProtocol.h', 'utf8');
-    for (const operation of ['fileList', 'modePlayback', 'modeLive', 'modeTestData', 'setColor', 'colorFade', 'Blank', 'progInt', 'HiSet', 'Lo', 'statusRead']) {
+    const shared = readFileSync('../../core/pixlite_commands.h', 'utf8');
+    // File, Blank and Live moved to the shared encoder. The host-native
+    // adapter tests also execute the actual serialization (pnpm test:native).
+    for (const operation of ['fileList', 'modeTestData', 'setColor', 'colorFade', 'progInt', 'HiSet', 'Lo', 'statusRead']) {
       expect(protocol).toContain(operation);
     }
-    expect(protocol).not.toContain('\\"req\\":\\"modeCtrl\\"');
-    expect(protocol).toContain('\\"op\\":\\"File\\"');
-    expect(protocol).toContain('\\"op\\":\\"Blank\\"');
-    expect(protocol).not.toContain('\\"mode\\":\\"File\\"');
-    expect(protocol).not.toContain('\\"mode\\":\\"Blank\\"');
+    expect(protocol).toContain('pg_encode_cue(&cue, id, buffer, sizeof(buffer))');
+    expect(protocol).toContain('PG_CUE_BLANK : PG_CUE_FILE');
+    expect(protocol).toContain('cue.kind = PG_CUE_LIVE');
+    for (const operation of ['modePlayback', 'modeLive']) expect(shared).toContain(operation);
+    for (const source of [protocol, shared]) {
+      expect(source).not.toContain('\\"req\\":\\"modeCtrl\\"');
+      expect(source).not.toContain('\\"mode\\":\\"File\\"');
+      expect(source).not.toContain('\\"mode\\":\\"Blank\\"');
+    }
+    expect(shared).toContain('\\"op\\":\\"File\\"');
+    expect(shared).toContain('\\"op\\":\\"Blank\\"');
     expect(protocol).toContain('PixLite v1.9 rejects Lo');
     const releaseGuard = protocol.indexOf('if (strcmp(operation, "Lo") != 0) {');
     const durationField = protocol.indexOf('if (fadeMs) body += ",\\"durMs\\":"');

@@ -11,6 +11,7 @@
 #include "../../firmware/AdvatekTrigger/src/core/MediaOrderPolicy.h"
 #include "../../firmware/AdvatekTrigger/src/core/PixLiteStatusPolicy.h"
 #include "../../firmware/AdvatekTrigger/src/core/PixLiteResponsePolicy.h"
+#include "../../firmware/AdvatekTrigger/src/core/PixLiteProtocol.h"
 #include "../../firmware/AdvatekTrigger/src/core/RuntimePolicy.h"
 #include "../../firmware/AdvatekTrigger/src/core/RecoveryPolicy.h"
 #include "../../firmware/AdvatekTrigger/src/core/SceneStepPolicy.h"
@@ -405,6 +406,40 @@ static void testPixLiteApiErrorResponse() {
   assert(!inspectPixLiteResponse("{\"result\":", tokens, 48, error));
 }
 
+// Exercise the Contact adapter, not only the shared encoder. Exact JSON also
+// rejects legacy mode/Stop fields and unexpected duration or ordering changes.
+static void testPixLiteProtocolAdapter() {
+  ActionConfig action{};
+  action.kind = ActionKind::PlayScene;
+  strcpy(action.mediaName, "Entry \"red\".scn");
+  action.repeat = PlaybackRepeat::Once;
+  assert(strcmp(pixLitePlaybackRequest(action, 7).c_str(),
+      R"({"req":"modePlayback","id":7,"params":{"op":"File","file":"Entry \"red\".scn","cnt":1}})") == 0);
+  action.kind = ActionKind::PlayPlaylist;
+  strcpy(action.mediaName, "Entry.pl");
+  action.repeat = PlaybackRepeat::Forever;
+  assert(strcmp(pixLitePlaybackRequest(action, 8).c_str(),
+      R"({"req":"modePlayback","id":8,"params":{"op":"File","file":"Entry.pl","cnt":0}})") == 0);
+  action.kind = ActionKind::BlankOutputs;
+  assert(strcmp(pixLitePlaybackRequest(action, 9).c_str(),
+      R"({"req":"modePlayback","id":9,"params":{"op":"Blank"}})") == 0);
+  assert(strcmp(pixLiteStopRequest(10).c_str(),
+      R"({"req":"modeLive","id":10,"params":{"fadeMs":0}})") == 0);
+  assert(strcmp(pixLiteStopRequest(0).c_str(), "") == 0);
+  action.kind = ActionKind::PlayScene;
+  action.mediaName[0] = 0;
+  assert(strcmp(pixLitePlaybackRequest(action, 11).c_str(), "") == 0);
+  action.kind = ActionKind::ReleaseIntensityOverride;
+  action.intensityPercent = 50;
+  action.fadeMs = 300;
+  action.outputSelection = OutputSelection::PixelsAndAllAux;
+  assert(strcmp(pixLiteIntensityRequest(action, 12, 3).c_str(),
+      R"({"req":"progInt","id":12,"params":{"item":[{"out":"Pix","op":"Lo"},{"out":"Aux:1","op":"Lo"},{"out":"Aux:2","op":"Lo"}]}})") == 0);
+  action.kind = ActionKind::SetIntensity;
+  assert(strcmp(pixLiteIntensityRequest(action, 13, 3).c_str(),
+      R"({"req":"progInt","id":13,"params":{"item":[{"out":"Pix","op":"HiSet","fc":128,"durMs":300},{"out":"Aux:1","op":"HiSet","fc":128,"durMs":300},{"out":"Aux:2","op":"HiSet","fc":128,"durMs":300}]}})") == 0);
+}
+
 int main() {
   testDebounceAndEdges();
   testMillisRollover();
@@ -423,6 +458,7 @@ int main() {
   testBoundedEthernetRetries();
   testPixLiteProgramPriority();
   testPixLiteApiErrorResponse();
+  testPixLiteProtocolAdapter();
   testRecoveryHoldZones();
   return 0;
 }
