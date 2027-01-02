@@ -1,3 +1,4 @@
+import {mime} from './web-mime.mts';
 interface Asset { route:string; file:string; contentType:string; contentEncoding:string; cacheControl:string; vary:string; rawBytes:number; gzipBytes:number; sha256:string }
 interface AssetManifest {schemaVersion:number;indexAlias:string;rawBytes:number;gzipBytes:number;assets:Asset[]}
 // Static packaging only. No firmware, device transport, credentials or user state.
@@ -13,7 +14,6 @@ const output=await assetOutput(root,process.env.ADVATEK_BUILD_DIR);
 const web = resolve(output, 'device'), embedded = resolve(output, 'embedded');
 const installed = process.argv.includes('--panel');
 const rawBudget = (installed ? 420 : 384) * 1024, storageBudget = 128 * 1024;
-const mime: Record<string,string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 // Only the two reviewed, static brand assets may be served as SVG.
 // This does not extend the customer logo formats.
 const wordmarks = new Set([

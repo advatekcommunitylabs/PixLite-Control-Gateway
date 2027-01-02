@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 // Offline only: profile writes are intercepted, with no controller transport.
 import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
    if(url.pathname==='/api/observations')return route.fulfill({json:{revision:profile.revision,missingCueSlots:[],controllers:[{mac:profile.controllers[0].mac,phase:'unverified',blocked:false}]}});
    if(url.pathname.startsWith('/api/')){unexpected.push(request.method()+' '+url.pathname);return route.abort();}
    const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)]??'text/plain'});
+   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:mime[extname(file)]??'text/plain'});
   });
   const page=await context.newPage();page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(30000);page.on('pageerror',error=>errors.push(error.message));
   const login=async()=>{await page.locator('#admin-login:not([disabled])').fill('02ABCDEF1234');await page.locator('[data-action="admin-login"]').click();await page.locator('body[data-authorized="true"]').waitFor();};

@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -32,7 +33,7 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
       mutations.push('Unexpected API '+url.pathname);return route.abort();
      }
      const path=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!path.includes('..'));
-     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',path)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(path)]??'text/plain'});
+     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',path)),contentType:mime[extname(path)]??'text/plain'});
     });
     const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));await page.clock.install();
     const section=async(id:string)=>{await page.locator('[data-action="section"][data-id="'+id+'"]').first().click();await page.locator('[data-section="'+id+'"]').waitFor();};

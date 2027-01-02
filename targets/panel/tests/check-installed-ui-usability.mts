@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 // No device connection: every response is supplied before navigation.
 import assert from 'node:assert/strict';
@@ -33,7 +34,7 @@ for(const [engine, launcher] of Object.entries({chromium,firefox,webkit})){
       unexpected.push('Unexpected API '+url.pathname);return route.abort();
      }
      const path=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!path.includes('..'));
-     return route.fulfill({body:await readFile(resolve(assets,path)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(path)]??'text/plain'});
+     return route.fulfill({body:await readFile(resolve(assets,path)),contentType:mime[extname(path)]??'text/plain'});
     });
     const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));
     await page.goto(origin);await page.locator('#admin-login').fill('02ABCDEF1234');await page.locator('#admin-login').press('Enter');

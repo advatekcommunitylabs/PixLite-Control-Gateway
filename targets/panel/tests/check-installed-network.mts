@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {extname, resolve} from 'node:path';
@@ -89,7 +90,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
         const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
         assert(!path.includes('..'));
         return route.fulfill({body: await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device', path)), contentType:
-          ({'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'} as Record<string,string>)[extname(path)] ?? 'text/plain'});
+          mime[extname(path)] ?? 'text/plain'});
       });
       const signIn = async (page: Page) => {
         assert.equal(await page.locator('#admin-login').inputValue(), '');

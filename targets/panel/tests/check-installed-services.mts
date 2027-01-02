@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 // Every request is intercepted. No USB, controller, NTP server or panel access.
 import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ for(const [engine,launcher]of Object.entries({chromium,firefox,webkit})){
    }
    if(url.pathname.startsWith('/api/')){unexpected.push(request.method()+' '+url.pathname);return route.abort();}
    const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)]??'text/plain'});
+   return route.fulfill({body:await readFile(resolve(assets,file)),contentType:mime[extname(file)]??'text/plain'});
   });
   const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
   const login=async()=>{await page.locator('#admin-login:not([disabled])').fill('02ABCDEF1234');await page.locator('[data-action="admin-login"]').click();await page.locator('body[data-authorized="true"]').waitFor();await page.getByRole('button',{name:'Network',exact:true}).click();};

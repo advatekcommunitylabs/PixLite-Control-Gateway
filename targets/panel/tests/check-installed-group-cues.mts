@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -64,7 +65,7 @@ for (const {engine,launch} of editorEngines) {
           const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
           assert(!path.includes('..'));
           return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',path)),contentType:
-            ({'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'} as Record<string,string>)[extname(path)] ?? 'text/plain'});
+            mime[extname(path)] ?? 'text/plain'});
         });
         const signIn = async () => {
           await page.locator('#admin-login').fill('02ABCDEF1234');
@@ -76,7 +77,7 @@ for (const {engine,launch} of editorEngines) {
         await page.locator('[data-action="installed-group-remove"]').click();
         await page.getByText('Change cues that use this group before removing it.',{exact:true}).waitFor();
         assert.equal(await page.locator('[data-installed-group-name]').count(),1);
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         await page.locator('[data-action="select-cue"][data-id="cue-0000000000000001"]').click();
         assert.equal(await page.locator('[data-action="select-cue"]').first().locator('small').innerText(),'Lobby · Scene');
         assert.equal(await page.locator('[data-action="select-cue"][data-id="welcome"] small').innerText(),'Unassigned playback');
@@ -111,7 +112,7 @@ for (const {engine,launch} of editorEngines) {
           await page.reload(); await signIn();
         };
         await reload();
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         await page.locator('[data-action="select-cue"][data-id="cue-0000000000000001"]').click();
         assert.equal(await page.locator('[data-field="profile-playback-group-kind"]').inputValue(),'blank');
         await page.locator('[data-field="profile-playback-group-kind"]').selectOption('file');
@@ -146,7 +147,7 @@ for (const {engine,launch} of editorEngines) {
         profile.controllers.push({mac:third,ip:'192.0.2.46',model:'PixLite Mk3',whiteOrder:'unassigned'},
           {mac:fourth,ip:'192.0.2.47',model:'PixLite Mk3',whiteOrder:'unassigned'});
         await reload();
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         const savedGroupCue=page.locator('[data-action="select-cue"][data-id="cue-0000000000000001"]');
         await savedGroupCue.click();
         const kind=page.locator('[data-field="profile-playback-group-kind"]');
@@ -171,7 +172,7 @@ for (const {engine,launch} of editorEngines) {
         assert.deepEqual(profile.groups[1].members,[first,third]);
         assert.equal(profile.pages[0].cues[0].groupPlayback?.kind,'blank');
         await reload();
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();await welcome.click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();await welcome.click();
         assert.equal(await target.inputValue(),'group:'+profile.groups[1].id);
         assert.equal(await page.locator('[data-member-mac="'+third+'"]').inputValue(),'Bar.scn');
         assert.equal(await page.locator('[data-member-mac="'+first+'"]').inputValue(),'Lobby.scn');
@@ -215,7 +216,7 @@ for (const {engine,launch} of editorEngines) {
           ['Lobby.scn','Bar.scn','Bar.scn','Lobby.scn']);
         for (let i=3;i<8;i++) profile.groups.push({id:'zone-'+i,name:'Zone '+i,members:[third]});
         await reload();
-        await page.getByRole('button',{name:'Panel pages',exact:true}).click();await welcome.click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();await welcome.click();
         // The saved four-controller cue survives reload. Selecting a
         // member retains that controller's file, even at the group limit.
         await target.selectOption(second);

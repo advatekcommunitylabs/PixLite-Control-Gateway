@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 // Offline native-layout comparison. Every API response is supplied before navigation.
 import assert from 'node:assert/strict';
@@ -42,7 +43,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
           const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
           assert(!file.includes('..'));
           return route.fulfill({body: await readFile(resolve(process.env.ADVATEK_PANEL_ASSET_DIR ?? 'dist/device', file)), contentType:
-            ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)] ?? 'text/plain'});
+            mime[extname(file)] ?? 'text/plain'});
         });
         const page = await context.newPage(); page.setDefaultTimeout(10_000);
         page.on('pageerror', error => errors.push(error.message));

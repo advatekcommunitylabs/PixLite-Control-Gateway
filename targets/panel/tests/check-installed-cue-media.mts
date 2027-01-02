@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -50,13 +51,13 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       unexpected.push(request.method()+' '+url.pathname);return route.fulfill({status:500});
      }
      const file=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!file.includes('..'));
-     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',file)),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'} as Record<string,string>)[extname(file)]??'text/plain'});
+     return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device',file)),contentType:mime[extname(file)]??'text/plain'});
     });
     const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));
     await page.goto(origin);
     const login=async()=>{await page.locator('#admin-login').fill('02ABCDEF1234');await page.locator('[data-action="admin-login"]').click();await page.locator('body[data-authorized="true"]').waitFor();};
     await login();assert.equal(reads.length,0,'No catalogue reads on boot or login to Overview');
-    await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+    await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
     const target=page.locator('[data-field="profile-playback-controller"]'),files=page.locator('[data-field="profile-playback-file"]');
     await page.getByText('Loading…',{exact:true}).waitFor();await started.promise;
     assert.equal(await files.inputValue(),'Retained.scn','Loading preserves saved raw binding');

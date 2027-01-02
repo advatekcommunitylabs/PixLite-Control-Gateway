@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -37,11 +38,11 @@ for (const [engine, launcher] of Object.entries({chromium,firefox,webkit})) {
    if(url.pathname.startsWith('/api/')||request.method()!=='GET'){unexpected.push(request.method()+' '+url.pathname);return route.abort();}
    const path=url.pathname==='/'?'index.html':url.pathname.slice(1);assert(!path.includes('..'));
    return route.fulfill({body:await readFile(resolve(process.env.ADVATEK_PANEL_ASSET_DIR??'dist/device',path)),contentType:
-    ({'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'} as Record<string,string>)[extname(path)]??'application/octet-stream'});
+    mime[extname(path)]??'application/octet-stream'});
   });
   try {
    await page.goto(origin); await page.waitForFunction(()=>!document.getElementById('editor')?.inert);await page.locator('#admin-login').fill('123456');await page.locator('[data-action="admin-login"]').click();
-   await page.locator('body[data-authorized="true"]').waitFor();await page.getByRole('button',{name:'Panel pages',exact:true}).click();
+   await page.locator('body[data-authorized="true"]').waitFor();await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
    await page.locator('[data-action="select-cue"][data-id="cue-0123456789abcdef"]').click();
    const picker=page.locator('[data-installed-cue-colour="web"]'),use=picker.getByRole('button',{name:'Use colour',exact:true});
    const read=async()=>{

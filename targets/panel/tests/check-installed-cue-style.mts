@@ -1,3 +1,4 @@
+import {mime} from '../tools/web-mime.mts';
 import {installedFixtureOrigin} from './installed-fixture-origin.ts';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -42,7 +43,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
         const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
         assert(!path.includes('..'));
         return route.fulfill({body: await readFile(resolve(process.env.ADVATEK_UI_ASSET_DIR??'dist/device', path)), contentType:
-          ({'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp'} as Record<string,string>)[extname(path)] ?? 'text/plain'});
+          mime[extname(path)] ?? 'text/plain'});
       });
       const signIn = async () => {
         await page.locator('#admin-login').fill('123456');
@@ -53,7 +54,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
         await page.locator('body[data-authorized="true"]').waitFor();
         if (!await page.locator('body[data-preview="true"]').count()) await page.locator('[data-action="toggle-preview"]').click();
         await page.locator('.preview:not([data-preview-pending])').waitFor({state: 'visible'});
-        await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
         await page.locator('[data-action="preview-draft"]').click();
         const icon = page.locator('[data-field="cue-icon"]'), accent = page.locator('[data-field="cue-accent"]');
@@ -81,7 +82,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
         assert.equal(await page.locator('body').getAttribute('data-preview'),'false');
         await page.reload(); await signIn();
         await page.locator('body[data-authorized="true"]').waitFor();
-        await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+        await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
         await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
         assert.equal(await icon.inputValue(), 'cog'); assert.equal(await accent.inputValue(), '#E8E8E8');
         for (const schemaVersion of [6, 7, 8]) {
@@ -89,7 +90,7 @@ for (const [engine, launcher] of Object.entries({chromium, firefox, webkit})) {
             cues: page.cues.map(({icon, accent, accentMode, ...cue}) => cue)}))};
           await page.reload(); await signIn();
           await page.locator('body[data-authorized="true"]').waitFor();
-          await page.getByRole('button', {name: 'Panel pages', exact: true}).click();
+          await page.getByRole('navigation', {name: 'Configuration', exact: true}).getByRole('button', {name: 'Cues', exact: true}).click();
           await page.locator('[data-action="select-cue"][data-id="welcome"]').click();
           assert.equal(await icon.inputValue(), model.defaults().pages[0].cues[0].icon);
         }
